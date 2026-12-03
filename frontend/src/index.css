@@ -1198,6 +1198,8 @@ h6 {
 .about-photo-wrapper {
   position: relative;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
 }
 
@@ -1225,8 +1227,11 @@ h6 {
 .photo-badge {
   position: absolute;
   bottom: -15px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: calc(100% - 24px);
   white-space: nowrap;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
@@ -1234,10 +1239,12 @@ h6 {
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   font-size: 0.85rem;
   font-weight: 600;
   box-shadow: var(--shadow-sm);
+  z-index: 2;
 }
 
 .about-text {
@@ -1417,6 +1424,7 @@ h6 {
 /* ================= Projects Section ================= */
 .project-filters {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
   margin-bottom: 40px;
@@ -2194,6 +2202,33 @@ h6 {
   }
   .contact-item {
     word-break: break-word;
+  }
+  .project-filters {
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .filter-btn {
+    padding: 7px 14px;
+    font-size: 0.82rem;
+  }
+  .skill-category-card {
+    padding: 20px;
+  }
+  .cert-modal-backdrop {
+    padding: 12px;
+  }
+  .cert-modal-header {
+    padding: 14px 16px;
+  }
+  .cert-modal-body {
+    padding: 16px;
+    gap: 16px;
+  }
+  .cert-modal-title {
+    font-size: 1.05rem;
+  }
+  .cert-category-tabs {
+    flex-wrap: wrap;
   }
 }
 
