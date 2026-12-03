@@ -1,0 +1,122 @@
+/* ==========================================================================
+   AJIT KUMAR SAINI — MODERN REACT PORTFOLIO DESIGN SYSTEM
+   Theme: Midnight Emerald (Dark) & Pearl Emerald (Light)
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  /* Dark Theme Tokens (Specified Palette) */
+  --bg-main: #0b1020;
+  --bg-surface: #0f1629;
+  --bg-elevated: #162038;
+  --bg-card: #141b2d;
+  --bg-card-hover: #1a243d;
+  --bg-glass: rgba(20, 27, 45, 0.85);
+  --border-color: #1e293b;
+  --border-card: #283554;
+  --border-focus: #8b5cf6;
+  --border-subtle: #1c253b;
+
+  --primary: #8b5cf6;
+  --primary-glow: rgba(139, 92, 246, 0.35);
+  --primary-dark: #7c3aed;
+  --secondary: #22d3ee;
+  --secondary-glow: rgba(34, 211, 238, 0.35);
+  --accent: #22d3ee;
+  --accent-cyan: #22d3ee;
+  --accent-indigo: #8b5cf6;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f87171;
+
+  --text-main: #f8fafc;
+  --text-sub: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --text-link: #a78bfa;
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --info: #38bdf8;
+  --error: #f87171;
+
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 30px rgba(139, 92, 246, 0.25);
+  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Certifications specific tokens */
+  --cert-bg: #0b1020;
+  --cert-card-bg: #141b2d;
+  --cert-card-border: rgba(139, 92, 246, 0.22);
+  --cert-card-border-hover: rgba(34, 211, 238, 0.5);
+  --cert-primary: #8b5cf6;
+  --cert-secondary: #22d3ee;
+  --cert-text-main: #f8fafc;
+  --cert-text-muted: #94a3b8;
+  --cert-pill-bg: rgba(139, 92, 246, 0.14);
+  --cert-pill-border: rgba(139, 92, 246, 0.28);
+  --cert-modal-bg: #141b2d;
+  --cert-modal-overlay: rgba(5, 8, 20, 0.85);
+}
+
+[data-theme="light"] {
+  /* Light Theme Tokens (Specified Palette) */
+  --bg-main: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --bg-glass: rgba(255, 255, 255, 0.95);
+  --border-color: #e2e8f0;
+  --border-card: #cbd5e1;
+  --border-focus: #6d28d9;
+  --border-subtle: #e2e8f0;
+
+  --primary: #6d28d9;
+  --primary-glow: rgba(109, 40, 217, 0.22);
+  --primary-dark: #5b21b6;
+  --secondary: #0891b2;
+  --secondary-glow: rgba(8, 145, 178, 0.22);
+  --accent: #0891b2;
+  --accent-cyan: #0891b2;
+  --accent-indigo: #6d28d9;
+  --accent-emerald: #059669;
+  --accent-amber: #d97706;
+  --accent-rose: #dc2626;
+
+  --text-main: #0f172a;
+  --text-sub: #1e293b;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+  --text-link: #6d28d9;
+
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-glow: 0 0 30px rgba(109, 40, 217, 0.15);
+  --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
+
+  /* Certifications specific tokens */
+  --cert-bg: #f8fafc;
+  --cert-card-bg: #ffffff;
+  --cert-card-border: rgba(109, 40, 217, 0.16);
+  --cert-card-border-hover: rgba(109, 40, 217, 0.38);
+  --cert-primary: #6d28d9;
+  --cert-secondary: #0891b2;
+  --cert-text-main: #0f172a;
+  --cert-text-muted: #64748b;
+  --cert-pill-bg: rgba(109, 40, 217, 0.08);
+  --cert-pill-border: rgba(109, 40, 217, 0.2);
+  --cert-modal-bg: #ffffff;
+  --cert-modal-overlay: rgba(15, 23, 42, 0.65);
+}
