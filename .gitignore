@@ -46,3 +46,13 @@ Thumbs.db
 # Temporary & backup files
 *.bak
 *.tmp
+
+# Andrej Karpathy Skills & AI Agent Rules
+.agents/
+.claude-plugin/
+.cursor/
+skills/
+CLAUDE.md
+CURSOR.md
+EXAMPLES.md
+README.zh.md

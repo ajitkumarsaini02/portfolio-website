@@ -975,7 +975,7 @@ h6 {
 }
 
 .hero-title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: clamp(1.95rem, 5.5vw, 4rem);
   line-height: 1.1;
   font-weight: 800;
 }
@@ -1187,8 +1187,10 @@ h6 {
 
 .photo-frame {
   position: relative;
-  width: 320px;
-  height: 380px;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 320 / 380;
+  height: auto;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 2px solid var(--border-color);
@@ -2017,8 +2019,14 @@ h6 {
   .hero-actions {
     justify-content: center;
   }
+  .hero-socials {
+    justify-content: center;
+  }
   .hero-stats {
     width: 100%;
+  }
+  .profile-chip-glow {
+    right: 12px;
   }
   .about-grid {
     grid-template-columns: 1fr;
@@ -2063,23 +2071,93 @@ h6 {
 }
 
 @media (max-width: 768px) {
+  .section {
+    padding: 64px 0;
+  }
+  .section-header {
+    margin-bottom: 36px;
+  }
+  .hero {
+    min-height: auto;
+    padding-top: 92px;
+    padding-bottom: 48px;
+  }
+  .hero-grid {
+    gap: 32px;
+  }
   .skills-grid {
     grid-template-columns: 1fr;
   }
   .projects-grid {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
   .contact-grid {
     grid-template-columns: 1fr;
   }
+  .contact-info-card,
+  .contact-form {
+    padding: 22px;
+  }
+  .footer {
+    padding: 48px 0 24px;
+  }
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
   .profiles-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .hero-stats {
     grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .container {
+    padding: 0 16px;
+  }
+  .section {
+    padding: 52px 0;
+  }
+  .terminal-body {
+    padding: 14px;
+    font-size: 0.78rem;
+  }
+  .profile-chip-glow {
+    position: static;
+    margin-top: 14px;
+    align-self: center;
+  }
+  .achievements-grid,
+  .profiles-grid {
+    grid-template-columns: 1fr;
+  }
+  .timeline-container::before {
+    left: 12px;
+  }
+  .timeline-item {
+    padding-left: 36px;
+  }
+  .timeline-dot {
+    left: 4px;
+    width: 16px;
+    height: 16px;
+  }
+  .timeline-card {
+    padding: 20px;
+  }
+  .contact-item {
+    word-break: break-word;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: none !important;
   }
 }
 
