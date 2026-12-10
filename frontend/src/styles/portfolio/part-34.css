@@ -35,7 +35,8 @@
 .mp-about-profile-handle {
   font-family: var(--font-mono, monospace);
   font-size: 0.7rem;
-  padding: 3px 7px;
+  padding: 3px 8px;
+  border-radius: 6px;
   border: 1px solid var(--mp-border);
   color: var(--mp-text-muted);
 }

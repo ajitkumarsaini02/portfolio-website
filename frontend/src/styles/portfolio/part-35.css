@@ -1,5 +1,7 @@
 .mp-about-portrait-frame {
   margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
   border: 1px solid var(--mp-border);
   background: var(--mp-surface);
 }
