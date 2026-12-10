@@ -26,7 +26,7 @@ const personalInfo = {
     "Open Source Contributor (GSSoC)",
   ],
   bio: [
-    "I am a Computer Science undergraduate (B.Tech, CGPA 8.48) with hands-on experience building full-stack MERN applications and high-performance, responsive front-end projects.",
+    "I am a pre-final (3rd year) Computer Science undergraduate (B.Tech, CGPA 8.48) with hands-on experience building full-stack MERN applications and high-performance, responsive front-end projects.",
     "My key full-stack creation is CodeTrack — a DSA tracking platform syncing data from 5 coding platforms through a JWT-secured REST API. I have solved 710+ LeetCode problems (Contest Rating: 1664, Peak: 1679), achieved 2-Star status on CodeChef (Rating 1455), and contributed 20+ pull requests to open-source organizations in GSSoC 2026.",
     "I am actively looking for software engineering internships and developer opportunities where I can build reliable, scalable web applications.",
   ],
@@ -35,7 +35,7 @@ const personalInfo = {
 const stats = [
   { label: "LeetCode Problems", value: 711, suffix: "+", icon: "Code", highlight: "Contest Rating 1664" },
   { label: "CodeChef Rating", value: 1455, suffix: "", icon: "Crown", highlight: "2★ Coder (Peak 1461)" },
-  { label: "B.Tech CGPA", value: 8.48, isFloat: true, suffix: "/10", icon: "GraduationCap", highlight: "ABES Engg College" },
+  { label: "B.Tech CGPA", value: 8.48, isFloat: true, suffix: "/10", icon: "GraduationCap", highlight: "Pre-final (3rd Year) • ABES" },
   { label: "Open Source PRs", value: 20, suffix: "+", icon: "GitPullRequest", highlight: "GSSoC 2026 Contributor" },
 ];
 
@@ -44,7 +44,7 @@ const education = [
     degree: "Bachelor of Technology (B.Tech) – Computer Science & Engineering",
     institution: "ABES Engineering College, Ghaziabad (AKTU)",
     period: "2024 — Present",
-    score: "CGPA: 8.48 / 10",
+    score: "Pre-final (3rd Year) • CGPA: 8.48 / 10",
     details: "Key focus on Full Stack Development, Data Structures & Algorithms, Database Systems, and Operating Systems.",
   },
   {

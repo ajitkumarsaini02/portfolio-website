@@ -47,7 +47,7 @@ const MinimalAbout = () => {
       value: "8.48",
       suffix: "/10",
       label: "B.Tech CGPA",
-      sub: "ABES Engg College",
+      sub: "Pre-final (3rd Year) • ABES",
     },
     {
       value: `${stats?.totalSolvedAll ?? 1572}`,
@@ -85,7 +85,7 @@ const MinimalAbout = () => {
 
         <div className="mp-about-text">
           <p style={{ marginBottom: "14px" }}>
-            I&rsquo;m a <strong>{personalInfo.degree}</strong> undergraduate (CGPA{" "}
+            I&rsquo;m a pre-final (3rd year) <strong>{personalInfo.degree}</strong> undergraduate (CGPA{" "}
             <strong>{personalInfo.cgpa}</strong>) at <strong>{personalInfo.college}</strong>,
             with hands-on experience building full-stack MERN &amp; Spring Boot applications.
           </p>

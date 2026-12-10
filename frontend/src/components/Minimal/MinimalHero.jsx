@@ -101,7 +101,7 @@ const MinimalHero = () => {
             </div>
 
             <p className="mp-hero-subtitle">
-              Computer Science undergraduate building full-stack MERN applications and
+              Pre-final (3rd year) Computer Science undergraduate building full-stack MERN applications and
               solving complex DSA problems ({totalSolved}+ solved across LeetCode,
               CodeChef, Codeforces &amp; GFG).
             </p>
@@ -155,7 +155,7 @@ const MinimalHero = () => {
               />
             </div>
             <div className="mp-portrait-role">
-              {personalInfo.name} / B.TECH CSE ({personalInfo.cgpa})
+              {personalInfo.name} / PRE-FINAL (3RD YR) B.TECH CSE ({personalInfo.cgpa})
             </div>
             <div className="mp-portrait-sub">
               ABES ENGINEERING COLLEGE • MERN &amp; DSA

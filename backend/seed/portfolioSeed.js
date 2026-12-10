@@ -27,7 +27,7 @@ const portfolioSeed = {
       degree: "Bachelor of Technology (B.Tech) – Computer Science & Engineering",
       institution: "ABES Engineering College, Ghaziabad (AKTU)",
       period: "2024 — Present",
-      score: "CGPA: 8.48 / 10",
+      score: "Pre-final (3rd Year) • CGPA: 8.48 / 10",
       details:
         "Key focus on Full Stack Development, Data Structures & Algorithms, Database Systems, and Operating Systems.",
     },
