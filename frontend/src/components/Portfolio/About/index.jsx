@@ -1,6 +1,5 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { User } from "lucide-react";
 import { useLiveStats } from "../../../context/LiveStatsContext";
 import { usePortfolio } from "../../../context/PortfolioContext";
 import { getAboutHighlights, getLiveProfileStats } from "./aboutConfig";
@@ -16,20 +15,24 @@ const About = () => {
   const liveProfileStats = getLiveProfileStats(stats);
 
   return (
-    <section id="about" className="mp-section">
+    <section id="about" className="mp-section mp-about-editorial">
       <motion.div
         className="mp-container"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
+        viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="mp-section-header">
-          <div className="mp-pill-badge">
-            <User size={13} />
-            <span>Know About Me And My Tech Stack</span>
+        <div className="mp-about-header">
+          <div>
+            <span className="mp-about-eyebrow">02 / A LITTLE ABOUT ME</span>
+            <h2 className="mp-about-heading">
+              Beyond the <em>code.</em>
+            </h2>
           </div>
-          <h2 className="mp-section-title">About Me</h2>
+          <p className="mp-about-sub">
+            The engineer behind the projects, algorithms, and full-stack systems.
+          </p>
         </div>
 
         <AboutBioCards personalInfo={personalInfo} stats={stats} />

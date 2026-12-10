@@ -1,51 +1,59 @@
 import React from "react";
-import { Layout, ArrowUpRight } from "lucide-react";
-import { CATEGORY_ICONS, PRINCIPLES } from "./aboutConfig";
+import { ArrowUpRight } from "lucide-react";
+import { PRINCIPLES } from "./aboutConfig";
 
 const AboutSkillsAndProfiles = ({ highlights, skillCategories, codingProfiles, liveProfileStats }) => (
   <>
-    <div className="mp-stats-grid">
+    <div className="mp-about-subhead">
+      <span className="mp-about-eyebrow">PROOF OF PRACTICE</span>
+    </div>
+    <div className="mp-about-metrics-strip">
       {highlights.map((item) => (
-        <div key={item.label} className="mp-stat-card">
-          <div className="mp-stat-value">
+        <div key={item.label} className="mp-about-metric-cell">
+          <span className="mp-about-metric-label">{item.label}</span>
+          <div className="mp-about-metric-val">
             {item.value}
             {item.suffix && <span>{item.suffix}</span>}
           </div>
-          <div className="mp-stat-label">{item.label}</div>
-          <div className="mp-stat-sub">{item.sub}</div>
+          <span className="mp-about-metric-sub">{item.sub}</span>
         </div>
       ))}
     </div>
 
-    <div className="mp-skills-categories">
-      {skillCategories.map((cat) => {
-        const Icon = CATEGORY_ICONS[cat.icon] || Layout;
-        return (
-          <div key={cat.category} className="mp-skill-cat-card">
-            <h3 className="mp-skill-cat-title">
-              <Icon size={15} />
-              <span>{cat.category}</span>
-            </h3>
-            <div className="mp-skill-cat-pills">
-              {cat.skills.map((skill) => (
-                <span key={skill.name} className="mp-tech-pill">{skill.name}</span>
-              ))}
-            </div>
+    <div className="mp-about-subhead">
+      <span className="mp-about-eyebrow">TECHNICAL EXPERTISE</span>
+    </div>
+    <div className="mp-about-skills-rows">
+      {skillCategories.map((cat, idx) => (
+        <div key={cat.category} className="mp-about-skill-row">
+          <div className="mp-about-skill-cat">
+            <span className="mp-about-row-idx">{String(idx + 1).padStart(2, "0")}</span>
+            <span>{cat.category.toUpperCase()}</span>
           </div>
-        );
-      })}
+          <div className="mp-about-skill-list">
+            {cat.skills.map((skill) => (
+              <span key={skill.name} className="mp-about-skill-chip">{skill.name}</span>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
 
-    <div className="mp-profiles-grid">
+    <div className="mp-about-subhead">
+      <span className="mp-about-eyebrow">COMPETITIVE PROFILES</span>
+    </div>
+    <div className="mp-about-profiles-grid">
       {codingProfiles.map((profile) => (
-        <a key={profile.name} href={profile.url} target="_blank" rel="noopener noreferrer" className="mp-profile-link-card">
-          <div>
-            <div className="mp-profile-name">
-              {profile.name} <span style={{ color: "var(--mp-text-muted)", fontWeight: 400 }}>({profile.handle})</span>
-            </div>
-            <div className="mp-profile-stats">{liveProfileStats[profile.name] || profile.stats}</div>
+        <a key={profile.name} href={profile.url} target="_blank" rel="noopener noreferrer" className="mp-about-profile-cell">
+          <div className="mp-about-profile-top">
+            <span className="mp-about-profile-title">{profile.name}</span>
+            <span className="mp-about-profile-handle">{profile.handle}</span>
           </div>
-          <ArrowUpRight size={15} className="mp-profile-arrow" />
+          <div className="mp-about-profile-stat">{liveProfileStats[profile.name] || profile.stats}</div>
+          <div className="mp-about-profile-cta">
+            <span>{profile.name.toUpperCase()} PROFILE</span>
+            <ArrowUpRight size={13} />
+          </div>
         </a>
       ))}
     </div>

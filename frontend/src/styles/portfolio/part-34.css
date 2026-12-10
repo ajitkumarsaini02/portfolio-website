@@ -1,0 +1,68 @@
+.mp-about-profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--mp-border);
+  background: var(--mp-surface);
+  margin-bottom: 24px;
+}
+
+.mp-about-profile-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px;
+  border-right: 1px solid var(--mp-border);
+  border-bottom: 1px solid var(--mp-border);
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+
+.mp-about-profile-cell:hover {
+  background: var(--mp-surface-elevated);
+}
+
+.mp-about-profile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mp-about-profile-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--mp-text);
+}
+
+.mp-about-profile-handle {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  padding: 3px 7px;
+  border: 1px solid var(--mp-border);
+  color: var(--mp-text-muted);
+}
+
+.mp-about-profile-stat {
+  font-size: 0.84rem;
+  color: var(--mp-text-secondary);
+}
+
+.mp-about-profile-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--mp-accent);
+}
+
+@media (max-width: 860px) {
+  .mp-about-profiles-grid {
+    grid-template-columns: 1fr;
+  }
+  .mp-about-profile-cell {
+    border-right: none;
+  }
+}

@@ -1,0 +1,49 @@
+.mp-about-portrait-frame {
+  margin: 0;
+  border: 1px solid var(--mp-border);
+  background: var(--mp-surface);
+}
+
+.mp-about-portrait-box {
+  aspect-ratio: 4 / 4.6;
+  overflow: hidden;
+  background: var(--mp-surface-elevated);
+}
+
+.mp-about-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.mp-about-portrait-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-top: 1px solid var(--mp-border);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--mp-text-muted);
+}
+
+.mp-about-portrait-caption strong {
+  color: var(--mp-text);
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .mp-about-intro-grid,
+  .mp-about-skill-row {
+    grid-template-columns: 1fr;
+  }
+  .mp-about-metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mp-about-metric-cell {
+    border-bottom: 1px solid var(--mp-border);
+  }
+}

@@ -1,0 +1,95 @@
+.mp-about-subhead {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--mp-border);
+  margin-bottom: 18px;
+}
+
+.mp-about-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--mp-border);
+  background: var(--mp-surface);
+  margin-bottom: 40px;
+}
+
+.mp-about-metric-cell {
+  padding: 20px 18px;
+  border-right: 1px solid var(--mp-border);
+}
+
+.mp-about-metric-cell:last-child {
+  border-right: none;
+}
+
+.mp-about-metric-label {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mp-text-muted);
+  margin-bottom: 8px;
+}
+
+.mp-about-metric-val {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--mp-text);
+  line-height: 1.1;
+}
+
+.mp-about-metric-val span {
+  font-size: 1rem;
+  color: var(--mp-accent);
+  margin-left: 2px;
+}
+
+.mp-about-metric-sub {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--mp-text-secondary);
+  margin-top: 6px;
+}
+
+.mp-about-skills-rows {
+  margin-bottom: 40px;
+}
+
+.mp-about-skill-row {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--mp-border);
+}
+
+.mp-about-skill-cat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--mp-text);
+}
+
+.mp-about-row-idx {
+  color: var(--mp-accent);
+}
+
+.mp-about-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mp-about-skill-chip {
+  padding: 5px 11px;
+  border: 1px solid var(--mp-border);
+  background: var(--mp-surface);
+  font-size: 0.8rem;
+  color: var(--mp-text-secondary);
+}

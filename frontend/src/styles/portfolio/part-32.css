@@ -1,60 +1,74 @@
-.mp-about-bento {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  max-width: 920px;
-  margin: 0 auto 32px;
-}
-
-.mp-about-card {
-  padding: 20px 22px;
-  border-radius: 14px;
-  background: var(--mp-surface);
-  border: 1px solid var(--mp-border);
-  text-align: left;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.mp-about-card:hover {
-  border-color: var(--mp-border-hover);
-  background: var(--mp-surface-elevated);
-}
-
-.mp-about-card--wide {
-  grid-column: 1 / -1;
-  border-left: 3px solid var(--mp-accent);
-}
-
-.mp-about-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.mp-about-eyebrow {
+  display: inline-block;
   font-family: var(--font-mono, monospace);
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--mp-accent);
-  margin-bottom: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mp-text-muted);
 }
 
-.mp-about-card-copy {
-  margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.65;
+.mp-about-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--mp-border);
+  margin-bottom: 36px;
+}
+
+.mp-about-heading {
+  font-family: var(--mp-font);
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--mp-text);
+  margin: 8px 0 0;
+}
+
+.mp-about-heading em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
   color: var(--mp-text-secondary);
 }
 
-.mp-about-card-copy strong {
+.mp-about-sub {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--mp-text-secondary);
+  max-width: 340px;
+  margin: 0;
+}
+
+.mp-about-intro-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.75fr;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 44px;
+}
+
+.mp-about-name {
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--mp-text);
+  margin: 10px 0 16px;
+}
+
+.mp-about-para {
+  font-size: 0.97rem;
+  line-height: 1.75;
+  color: var(--mp-text-secondary);
+  max-width: 64ch;
+  margin: 0 0 14px;
+}
+
+.mp-about-para strong {
   color: var(--mp-text);
   font-weight: 600;
-}
-
-[data-bg-theme="light"] .mp-about-card {
-  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05);
-}
-
-@media (max-width: 720px) {
-  .mp-about-bento {
-    grid-template-columns: 1fr;
-  }
 }
