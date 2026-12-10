@@ -4,8 +4,7 @@ const SPHERE = buildGeodesicSphere();
 const ORBITS = [
   { pts: createOrbitalRing(1.18, 96, 1.15, 0.22), mulX: 0.72, mulY: 0.92, speed: 1.0, width: 1.6, topA: 0.88, sideA: 0.14 },
   { pts: createOrbitalRing(1.29, 96, -0.78, -0.42), mulX: -0.6, mulY: 0.74, speed: -0.8, width: 1.35, topA: 0.74, sideA: 0.11 },
-  { pts: createOrbitalRing(1.41, 96, 0.52, -0.68), mulX: 0.5, mulY: -0.65, speed: 0.65, width: 1.45, topA: 0.8, sideA: 0.12 },
-  { pts: createOrbitalRing(1.54, 96, -1.05, 0.55), mulX: -0.45, mulY: 0.55, speed: -0.5, width: 1.2, topA: 0.68, sideA: 0.09 },
+  { pts: createOrbitalRing(1.42, 96, 0.52, -0.68), mulX: 0.5, mulY: -0.65, speed: 0.65, width: 1.45, topA: 0.8, sideA: 0.12 },
 ];
 
 const drawOrbit = (ctx, orbit, { cx, cy, scale, ax, ay, angleY, lineRgb, hoverBoost, isLight, idx }) => {
