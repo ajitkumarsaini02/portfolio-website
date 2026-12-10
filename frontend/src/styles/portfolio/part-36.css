@@ -7,29 +7,7 @@
   z-index: 0;
 }
 
-.mp-glass-backdrop {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(circle at 18% 18%, rgba(224, 90, 71, 0.09) 0%, transparent 44%),
-    radial-gradient(circle at 82% 22%, rgba(255, 255, 255, 0.08) 0%, transparent 48%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.01) 45%, rgba(0, 0, 0, 0.22) 100%);
-  -webkit-backdrop-filter: blur(4px) saturate(135%);
-  backdrop-filter: blur(4px) saturate(135%);
-}
-
-[data-bg-theme="light"] .mp-glass-backdrop {
-  background:
-    radial-gradient(circle at 18% 18%, rgba(217, 74, 56, 0.08) 0%, transparent 44%),
-    radial-gradient(circle at 82% 22%, rgba(255, 255, 255, 0.55) 0%, transparent 50%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.14) 50%, rgba(228, 228, 232, 0.24) 100%);
-  -webkit-backdrop-filter: blur(4px) saturate(140%);
-  backdrop-filter: blur(4px) saturate(140%);
-}
-
-.mp-app > *:not(.mp-bg-3d):not(.mp-glass-backdrop):not(.mp-nav-wrapper):not(.mp-scroll-progress) {
+.mp-app > *:not(.mp-bg-3d):not(.mp-nav-wrapper):not(.mp-scroll-progress) {
   position: relative;
   z-index: 1;
 }

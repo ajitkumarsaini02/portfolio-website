@@ -44,7 +44,6 @@ const App = () => {
       <LiveStatsProvider>
         <div className="mp-app">
         <Background3D bgTheme={bgTheme} />
-        <div className="mp-glass-backdrop" aria-hidden="true" />
         {isAdminPage ? (
           <>
             <AdminDashboard onBackToHome={navigateToHome} bgTheme={bgTheme} onToggleTheme={toggleTheme} />
