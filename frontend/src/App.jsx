@@ -43,7 +43,7 @@ const App = () => {
         <div className="mp-app">
         {isAdminPage ? (
           <>
-            <AdminDashboard onBackToHome={navigateToHome} />
+            <AdminDashboard onBackToHome={navigateToHome} bgTheme={bgTheme} onToggleTheme={toggleTheme} />
             <MinimalFooter />
           </>
         ) : isCertificatesPage ? (

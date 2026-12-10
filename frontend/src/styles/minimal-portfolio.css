@@ -1938,6 +1938,45 @@ body {
   --cert-modal-overlay: rgba(0, 0, 0, 0.82);
 }
 
+[data-theme="light"],
+[data-bg-theme="light"] {
+  --bg-main: #f0f7f4;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e4f1eb;
+  --bg-card: #ffffff;
+  --bg-card-hover: #d5eae0;
+  --primary: #059669;
+  --primary-hover: #047857;
+  --secondary: #059669;
+  --accent: #059669;
+  --text-main: #062c22;
+  --text-sub: #335c50;
+  --text-muted: #5c8276;
+  --text-dim: #5c8276;
+  --border: rgba(6, 78, 59, 0.12);
+  --border-strong: rgba(5, 150, 105, 0.35);
+  --border-card: rgba(6, 78, 59, 0.12);
+  --border-subtle: rgba(6, 78, 59, 0.08);
+  --input-bg: #e4f1eb;
+  --input-border: rgba(6, 78, 59, 0.16);
+  --cert-bg: #f0f7f4;
+  --cert-card-bg: #ffffff;
+  --cert-card-border: rgba(6, 78, 59, 0.12);
+  --cert-card-border-hover: rgba(5, 150, 105, 0.35);
+  --cert-primary: #059669;
+  --cert-secondary: #059669;
+  --cert-text-main: #062c22;
+  --cert-text-muted: #5c8276;
+  --cert-pill-bg: rgba(5, 150, 105, 0.12);
+  --cert-pill-border: rgba(5, 150, 105, 0.28);
+  --cert-modal-bg: #ffffff;
+  --cert-modal-overlay: rgba(6, 44, 34, 0.55);
+}
+
+[data-bg-theme="light"] .mp-app .glass-card {
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05) !important;
+}
+
 .mp-app .glass-card {
   background: var(--mp-surface) !important;
   border: 1px solid var(--mp-border) !important;
@@ -1953,7 +1992,7 @@ body {
 }
 
 .mp-app .form-input:focus {
-  border-color: rgba(255, 255, 255, 0.28) !important;
+  border-color: var(--mp-border-hover) !important;
   outline: none;
 }
 
@@ -2065,7 +2104,7 @@ body {
 
 .mp-admin-tab:hover {
   color: var(--mp-text);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--mp-surface-elevated);
 }
 
 .mp-admin-tab.active {
@@ -2313,7 +2352,7 @@ body {
   width: 100%;
   max-width: 28px;
   border-radius: 6px 6px 2px 2px;
-  background: linear-gradient(180deg, var(--mp-accent), rgba(224, 90, 71, 0.45));
+  background: linear-gradient(180deg, var(--mp-accent), var(--mp-accent-soft));
   min-height: 6px;
   transition: height 0.3s ease;
 }

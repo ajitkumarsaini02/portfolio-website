@@ -46,13 +46,13 @@ const AdminReplyModal = ({ message, token, apiBase, onClose, onSuccess }) => {
 
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(0,0,0,0.7)", backdropFilter: "blur(6px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
-      <div className="glass-card" style={{ width: "100%", maxWidth: "560px", padding: "24px", borderRadius: "16px", background: "#0f172a", border: "1px solid rgba(255,255,255,0.1)" }}>
+      <div className="glass-card" style={{ width: "100%", maxWidth: "560px", padding: "24px", borderRadius: "16px", background: "var(--mp-surface)", border: "1px solid var(--mp-border)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
           <div>
-            <h3 style={{ fontSize: "1.2rem", fontWeight: "600", color: "#f8fafc" }}>Reply to {message.name}</h3>
+            <h3 style={{ fontSize: "1.2rem", fontWeight: "600", color: "var(--mp-text)" }}>Reply to {message.name}</h3>
             <span style={{ fontSize: "0.82rem", color: "var(--primary)" }}>{message.email}</span>
           </div>
-          <button onClick={onClose} style={{ background: "transparent", border: "none", color: "#94a3b8", cursor: "pointer" }}><X size={20} /></button>
+          <button onClick={onClose} style={{ background: "transparent", border: "none", color: "var(--mp-text-muted)", cursor: "pointer" }}><X size={20} /></button>
         </div>
 
         {error && <p style={{ color: "#ef4444", fontSize: "0.82rem", marginBottom: "12px" }}>{error}</p>}
@@ -62,14 +62,16 @@ const AdminReplyModal = ({ message, token, apiBase, onClose, onSuccess }) => {
             type="text"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            style={{ width: "100%", padding: "10px 12px", borderRadius: "8px", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff", fontSize: "0.88rem" }}
+            className="form-input"
+            style={{ width: "100%", fontSize: "0.88rem" }}
             placeholder="Subject"
           />
           <textarea
             rows={5}
             value={replyText}
             onChange={(e) => setReplyText(e.target.value)}
-            style={{ width: "100%", padding: "12px", borderRadius: "8px", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff", fontSize: "0.88rem", resize: "vertical" }}
+            className="form-input"
+            style={{ width: "100%", fontSize: "0.88rem", resize: "vertical" }}
             placeholder={`Type your reply to ${message.name}...`}
             required
           />

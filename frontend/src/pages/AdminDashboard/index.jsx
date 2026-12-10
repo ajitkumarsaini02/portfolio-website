@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { ArrowLeft, LogOut, RefreshCw, BarChart3, Inbox, Database, Activity } from "lucide-react";
+import { ArrowLeft, LogOut, RefreshCw, BarChart3, Inbox, Database, Activity, Sun, Moon } from "lucide-react";
 import { useAdminAuth } from "./useAdminAuth";
 import AdminLogin from "./AdminLogin";
 import AdminStatsBar from "./AdminStatsBar";
@@ -11,7 +11,7 @@ import AdminReplyModal from "./AdminReplyModal";
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-const AdminDashboard = ({ onBackToHome }) => {
+const AdminDashboard = ({ onBackToHome, bgTheme = "dark", onToggleTheme }) => {
   const { token, isAuthenticated, loading: authLoading, error: authError, login, logout } = useAdminAuth();
   const [activeTab, setActiveTab] = useState("overview");
   const [messages, setMessages] = useState([]);
@@ -50,7 +50,16 @@ const AdminDashboard = ({ onBackToHome }) => {
   };
 
   if (!isAuthenticated) {
-    return <AdminLogin onLogin={login} loading={authLoading} error={authError} onBackToHome={onBackToHome} />;
+    return (
+      <AdminLogin
+        onLogin={login}
+        loading={authLoading}
+        error={authError}
+        onBackToHome={onBackToHome}
+        bgTheme={bgTheme}
+        onToggleTheme={onToggleTheme}
+      />
+    );
   }
 
   const unreadCount = analytics?.unreadMessages ?? messages.filter((m) => m.status === "unread").length;
@@ -76,6 +85,18 @@ const AdminDashboard = ({ onBackToHome }) => {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          {onToggleTheme && (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="btn btn-outline btn-sm"
+              title={`Switch to ${bgTheme === "light" ? "Dark" : "Light"} Mode`}
+              aria-label={`Switch to ${bgTheme === "light" ? "Dark" : "Light"} Mode`}
+            >
+              {bgTheme === "light" ? <Moon size={14} /> : <Sun size={14} />}
+              {bgTheme === "light" ? "Dark" : "Light"}
+            </button>
+          )}
           <button onClick={fetchData} disabled={loading} className="btn btn-outline btn-sm">
             <RefreshCw size={14} className={loading ? "mp-spin" : ""} /> {loading ? "Syncing..." : "Refresh"}
           </button>

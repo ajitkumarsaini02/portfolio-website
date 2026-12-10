@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Lock, Eye, EyeOff, ShieldCheck, ArrowLeft } from "lucide-react";
+import { Lock, Eye, EyeOff, ShieldCheck, ArrowLeft, Sun, Moon } from "lucide-react";
 
-const AdminLogin = ({ onLogin, loading, error, onBackToHome }) => {
+const AdminLogin = ({ onLogin, loading, error, onBackToHome, bgTheme = "dark", onToggleTheme }) => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
@@ -57,10 +57,20 @@ const AdminLogin = ({ onLogin, loading, error, onBackToHome }) => {
           </button>
         </form>
 
-        <div style={{ marginTop: "20px", textAlign: "center" }}>
+        <div style={{ marginTop: "20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
           <button onClick={onBackToHome} style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: "0.85rem", display: "inline-flex", alignItems: "center", gap: "6px" }}>
             <ArrowLeft size={14} /> Back to Portfolio
           </button>
+          {onToggleTheme && (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: "0.82rem", display: "inline-flex", alignItems: "center", gap: "6px" }}
+            >
+              {bgTheme === "light" ? <Moon size={14} /> : <Sun size={14} />}
+              {bgTheme === "light" ? "Dark Mode" : "Light Mode"}
+            </button>
+          )}
         </div>
       </motion.div>
     </div>
