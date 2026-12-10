@@ -1,27 +1,30 @@
-const createOrbitalRing = (radius, count = 96, tiltX = 0, tiltZ = 0) => {
-  const pts = [];
-  for (let i = 0; i < count; i++) {
-    const a = (i / count) * Math.PI * 2;
-    const x = Math.cos(a) * radius;
-    const y0 = Math.sin(a) * radius;
-    const y = y0 * Math.cos(tiltX);
-    const z = y0 * Math.sin(tiltX);
-    pts.push([x * Math.cos(tiltZ) - y * Math.sin(tiltZ), x * Math.sin(tiltZ) + y * Math.cos(tiltZ), z]);
-  }
-  return pts;
-};
+const buildCuboid = (hw = 0.72, hh = 1.08, hd = 0.72) => ({
+  verts: [
+    [-hw, -hh, -hd], [hw, -hh, -hd], [hw, hh, -hd], [-hw, hh, -hd],
+    [-hw, -hh, hd], [hw, -hh, hd], [hw, hh, hd], [-hw, hh, hd],
+  ],
+  faces: [
+    [0, 3, 2, 1], // back
+    [4, 5, 6, 7], // front
+    [0, 1, 5, 4], // top
+    [2, 3, 7, 6], // bottom
+    [0, 4, 7, 3], // left
+    [1, 2, 6, 5], // right
+  ],
+});
 
-const rotate3D = ([x, y, z], ax, ay) => {
+const rotate3D = ([x, y, z], ax, ay, az = 0) => {
+  const cosZ = Math.cos(az), sinZ = Math.sin(az);
+  const xz = x * cosZ - y * sinZ, yz = x * sinZ + y * cosZ;
   const cosY = Math.cos(ay), sinY = Math.sin(ay);
-  const x1 = x * cosY - z * sinY;
-  const z1 = x * sinY + z * cosY;
+  const x1 = xz * cosY - z * sinY, z1 = xz * sinY + z * cosY;
   const cosX = Math.cos(ax), sinX = Math.sin(ax);
-  return [x1, y * cosX - z1 * sinX, y * sinX + z1 * cosX];
+  return [x1, yz * cosX - z1 * sinX, yz * sinX + z1 * cosX];
 };
 
-const project3D = ([x, y, z], cx, cy, scale, fov = 3.6) => {
+const project3D = ([x, y, z], cx, cy, scale, fov = 3.8) => {
   const factor = fov / (fov - z);
   return { x: cx + x * scale * factor, y: cy + y * scale * factor, z };
 };
 
-export { createOrbitalRing, rotate3D, project3D };
+export { buildCuboid, rotate3D, project3D };
