@@ -71,8 +71,9 @@ const Hero = () => {
 
             <div className="mp-social-row">
               {socials.map(({ label, href, icon: Icon }) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="mp-social-btn" aria-label={label} title={label}>
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="mp-social-btn" aria-label={label}>
                   <Icon size={16} />
+                  <span className="mp-social-label">{label}</span>
                 </a>
               ))}
             </div>
