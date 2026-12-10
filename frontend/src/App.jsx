@@ -14,6 +14,7 @@ import Workflow from "./components/Portfolio/Workflow";
 import Faq from "./components/Portfolio/Faq";
 import Contact from "./components/Portfolio/Contact";
 import Footer from "./components/Portfolio/Footer";
+import Background3D from "./components/Portfolio/Background3D";
 import CertificationsPage from "./pages/CertificationsPage";
 import AdminDashboard from "./pages/AdminDashboard";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -41,6 +42,7 @@ const App = () => {
     <PortfolioProvider>
       <LiveStatsProvider>
         <div className="mp-app">
+        <Background3D bgTheme={bgTheme} />
         {isAdminPage ? (
           <>
             <AdminDashboard onBackToHome={navigateToHome} bgTheme={bgTheme} onToggleTheme={toggleTheme} />
