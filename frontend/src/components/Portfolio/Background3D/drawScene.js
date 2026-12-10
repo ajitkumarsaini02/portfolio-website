@@ -4,38 +4,42 @@ const SPHERE = buildGeodesicSphere();
 const RING_1 = createOrbitalRing(1.26, 96, 1.18, 0.24);
 const RING_2 = createOrbitalRing(1.36, 96, -0.78, -0.42);
 
-const drawRing = (ctx, ring, cx, cy, scale, ax, ay, lineRgb, topAlpha, sideAlpha, width) => {
+const drawRing = (ctx, ring, cx, cy, scale, ax, ay, lineRgb, topAlpha, sideAlpha, width, glow = false) => {
   const proj = ring.map((v) => project3D(rotate3D(v, ax, ay), cx, cy, scale));
   const grad = ctx.createLinearGradient(cx, cy - scale * 1.1, cx, cy + scale * 1.1);
-  grad.addColorStop(0, `rgba(${lineRgb}, ${topAlpha})`);
+  grad.addColorStop(0, `rgba(${lineRgb}, ${Math.min(1, topAlpha)})`);
   grad.addColorStop(0.5, `rgba(${lineRgb}, ${sideAlpha})`);
   grad.addColorStop(1, `rgba(${lineRgb}, ${(sideAlpha * 0.4).toFixed(3)})`);
+  ctx.save();
+  if (glow) {
+    ctx.shadowColor = `rgba(${lineRgb}, 0.75)`;
+    ctx.shadowBlur = 12;
+  }
   ctx.strokeStyle = grad;
   ctx.lineWidth = width;
   ctx.beginPath();
   proj.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
   ctx.closePath();
   ctx.stroke();
+  ctx.restore();
 };
 
 const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hoverBoost, isLight }) => {
   ctx.clearRect(0, 0, w, h);
   const lineRgb = isLight ? "6, 78, 59" : "255, 255, 255";
   const scrollShift = (window.scrollY || 0) * 0.0005;
-  const isMobile = w <= 560;
-  const isTablet = w > 560 && w <= 960;
+  const isMobile = w <= 560, isTablet = w > 560 && w <= 960;
   const cx = (isMobile ? w * 0.5 : isTablet ? w * 0.68 : w * 0.72) + mouseX * (isMobile ? 8 : 18);
   const cy = (isMobile ? h * 0.44 : h * 0.5) + mouseY * (isMobile ? 8 : 14);
-  const baseScale = isMobile ? 0.30 : isTablet ? 0.36 : 0.41;
-  const scale = Math.min(w, h) * baseScale * (1 + hoverBoost * 0.03);
+  const scale = Math.min(w, h) * (isMobile ? 0.30 : isTablet ? 0.36 : 0.41) * (1 + hoverBoost * 0.03);
   const ax = angleX + mouseY * 0.9 + scrollShift;
   const ay = angleY + mouseX * 0.9;
 
-  const lx = 0.45 + mouseX * 1.2, ly = -0.55 + mouseY * 1.2, lz = 0.7;
+  const lx = 0.45 + mouseX * 1.25, ly = -0.55 + mouseY * 1.25, lz = 0.7;
   const lLen = Math.hypot(lx, ly, lz) || 1;
   const lightDir = [lx / lLen, ly / lLen, lz / lLen];
 
-  drawRing(ctx, RING_2, cx, cy, scale, -ax * 0.6, ay * 0.7, lineRgb, isLight ? 0.16 : 0.14, isLight ? 0.06 : 0.05, 1.0);
+  drawRing(ctx, RING_2, cx, cy, scale, -ax * 0.6, ay * 0.7, lineRgb, isLight ? 0.24 : 0.22, isLight ? 0.07 : 0.06, 1.0);
 
   const rotated = SPHERE.verts.map((v) => rotate3D(v, ax, ay));
   const projected = rotated.map((v) => project3D(v, cx, cy, scale));
@@ -55,31 +59,38 @@ const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hove
     .sort((f1, f2) => f1.zAvg - f2.zAvg)
     .forEach(({ a, b, c, dotLight }) => {
       const pa = projected[a], pb = projected[b], pc = projected[c];
-      const sheen = dotLight > 0.72 ? Math.pow((dotLight - 0.72) / 0.28, 1.8) * (0.24 + hoverBoost * 0.1) : 0;
+      const sheen = dotLight > 0.56 ? Math.pow((dotLight - 0.56) / 0.44, 1.5) * (0.72 + hoverBoost * 0.2) : 0;
 
+      ctx.save();
       ctx.beginPath();
       ctx.moveTo(pa.x, pa.y);
       ctx.lineTo(pb.x, pb.y);
       ctx.lineTo(pc.x, pc.y);
       ctx.closePath();
 
-      if (sheen > 0.005) {
+      if (sheen > 0.01) {
         const grad = ctx.createLinearGradient(pa.x, pa.y, pc.x, pc.y);
-        grad.addColorStop(0, `rgba(${lineRgb}, ${(isLight ? sheen * 0.7 : sheen).toFixed(3)})`);
+        grad.addColorStop(0, `rgba(${lineRgb}, ${Math.min(0.92, isLight ? sheen * 0.75 : sheen).toFixed(3)})`);
+        grad.addColorStop(0.55, `rgba(${lineRgb}, ${(sheen * 0.22).toFixed(3)})`);
         grad.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = grad;
         ctx.fill();
       } else if (!isLight) {
-        ctx.fillStyle = "rgba(0, 0, 0, 0.38)";
+        ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
         ctx.fill();
       }
 
-      ctx.strokeStyle = `rgba(${lineRgb}, ${(isLight ? 0.11 : 0.085 + (sheen > 0 ? 0.08 : 0)).toFixed(3)})`;
-      ctx.lineWidth = 0.85;
+      if (dotLight > 0.68) {
+        ctx.shadowColor = `rgba(${lineRgb}, ${isLight ? 0.45 : 0.85})`;
+        ctx.shadowBlur = 14 + hoverBoost * 8;
+      }
+      ctx.strokeStyle = `rgba(${lineRgb}, ${Math.min(0.95, isLight ? 0.14 + sheen * 0.6 : 0.1 + sheen * 0.75).toFixed(3)})`;
+      ctx.lineWidth = dotLight > 0.68 ? 1.45 : 0.85;
       ctx.stroke();
+      ctx.restore();
     });
 
-  drawRing(ctx, RING_1, cx, cy, scale, ax * 0.75, ay * 0.9, lineRgb, isLight ? 0.45 : 0.52 + hoverBoost * 0.15, isLight ? 0.12 : 0.09, 1.4);
+  drawRing(ctx, RING_1, cx, cy, scale, ax * 0.75, ay * 0.9, lineRgb, isLight ? 0.7 : 0.85 + hoverBoost * 0.15, isLight ? 0.16 : 0.14, 1.6, true);
 };
 
 export { drawBackground3DScene };
