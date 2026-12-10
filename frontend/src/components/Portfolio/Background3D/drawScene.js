@@ -1,27 +1,45 @@
 import { buildGeodesicSphere, createOrbitalRing, rotate3D, project3D } from "./geometry3d";
 
 const SPHERE = buildGeodesicSphere();
-const RING_1 = createOrbitalRing(1.26, 96, 1.18, 0.24);
-const RING_2 = createOrbitalRing(1.36, 96, -0.78, -0.42);
+const ORBITS = [
+  { pts: createOrbitalRing(1.18, 96, 1.15, 0.22), mulX: 0.72, mulY: 0.92, speed: 1.0, width: 1.6, topA: 0.88, sideA: 0.14 },
+  { pts: createOrbitalRing(1.29, 96, -0.78, -0.42), mulX: -0.6, mulY: 0.74, speed: -0.8, width: 1.35, topA: 0.74, sideA: 0.11 },
+  { pts: createOrbitalRing(1.41, 96, 0.52, -0.68), mulX: 0.5, mulY: -0.65, speed: 0.65, width: 1.45, topA: 0.8, sideA: 0.12 },
+  { pts: createOrbitalRing(1.54, 96, -1.05, 0.55), mulX: -0.45, mulY: 0.55, speed: -0.5, width: 1.2, topA: 0.68, sideA: 0.09 },
+];
 
-const drawRing = (ctx, ring, cx, cy, scale, ax, ay, lineRgb, topAlpha, sideAlpha, width, glow = false) => {
-  const proj = ring.map((v) => project3D(rotate3D(v, ax, ay), cx, cy, scale));
-  const grad = ctx.createLinearGradient(cx, cy - scale * 1.1, cx, cy + scale * 1.1);
-  grad.addColorStop(0, `rgba(${lineRgb}, ${Math.min(1, topAlpha)})`);
-  grad.addColorStop(0.5, `rgba(${lineRgb}, ${sideAlpha})`);
-  grad.addColorStop(1, `rgba(${lineRgb}, ${(sideAlpha * 0.4).toFixed(3)})`);
+const drawOrbit = (ctx, orbit, { cx, cy, scale, ax, ay, angleY, lineRgb, hoverBoost, isLight, idx }) => {
+  const proj = orbit.pts.map((v) => project3D(rotate3D(v, ax * orbit.mulX, ay * orbit.mulY), cx, cy, scale));
+  const grad = ctx.createLinearGradient(cx, cy - scale * 1.25, cx, cy + scale * 1.25);
+  grad.addColorStop(0, `rgba(${lineRgb}, ${Math.min(1, isLight ? orbit.topA * 0.75 : orbit.topA + hoverBoost * 0.12).toFixed(3)})`);
+  grad.addColorStop(0.5, `rgba(${lineRgb}, ${orbit.sideA})`);
+  grad.addColorStop(1, `rgba(${lineRgb}, ${(orbit.sideA * 0.35).toFixed(3)})`);
+
   ctx.save();
-  if (glow) {
-    ctx.shadowColor = `rgba(${lineRgb}, 0.75)`;
-    ctx.shadowBlur = 12;
-  }
+  ctx.shadowColor = `rgba(${lineRgb}, ${isLight ? 0.35 : 0.8})`;
+  ctx.shadowBlur = 12 + hoverBoost * 6;
   ctx.strokeStyle = grad;
-  ctx.lineWidth = width;
+  ctx.lineWidth = orbit.width;
   ctx.beginPath();
   proj.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
   ctx.closePath();
   ctx.stroke();
-  ctx.restore();
+
+  const len = proj.length;
+  const head = Math.floor(((angleY * 22 * Math.abs(orbit.speed) + idx * 23) % len + len) % len);
+  const beamGrad = ctx.createRadialGradient(proj[head].x, proj[head].y, 1, proj[head].x, proj[head].y, 85);
+  beamGrad.addColorStop(0, `rgba(${lineRgb}, ${isLight ? 0.75 : 0.95})`);
+  beamGrad.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.strokeStyle = beamGrad;
+  ctx.shadowBlur = 18;
+  ctx.lineWidth = orbit.width + 1.2;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  for (let t = 0; t <= 16; t++) {
+    const p = proj[(head - t + len) % len];
+    if (t === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+  }
+  ctx.stroke(); ctx.restore();
 };
 
 const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hoverBoost, isLight }) => {
@@ -39,7 +57,7 @@ const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hove
   const lLen = Math.hypot(lx, ly, lz) || 1;
   const lightDir = [lx / lLen, ly / lLen, lz / lLen];
 
-  drawRing(ctx, RING_2, cx, cy, scale, -ax * 0.6, ay * 0.7, lineRgb, isLight ? 0.24 : 0.22, isLight ? 0.07 : 0.06, 1.0);
+  ORBITS.slice(2).forEach((o, i) => drawOrbit(ctx, o, { cx, cy, scale, ax, ay, angleY, lineRgb, hoverBoost, isLight, idx: i + 2 }));
 
   const rotated = SPHERE.verts.map((v) => rotate3D(v, ax, ay));
   const projected = rotated.map((v) => project3D(v, cx, cy, scale));
@@ -60,37 +78,23 @@ const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hove
     .forEach(({ a, b, c, dotLight }) => {
       const pa = projected[a], pb = projected[b], pc = projected[c];
       const sheen = dotLight > 0.56 ? Math.pow((dotLight - 0.56) / 0.44, 1.5) * (0.72 + hoverBoost * 0.2) : 0;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(pa.x, pa.y);
-      ctx.lineTo(pb.x, pb.y);
-      ctx.lineTo(pc.x, pc.y);
+      ctx.save(); ctx.beginPath();
+      ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.lineTo(pc.x, pc.y);
       ctx.closePath();
-
       if (sheen > 0.01) {
         const grad = ctx.createLinearGradient(pa.x, pa.y, pc.x, pc.y);
         grad.addColorStop(0, `rgba(${lineRgb}, ${Math.min(0.92, isLight ? sheen * 0.75 : sheen).toFixed(3)})`);
         grad.addColorStop(0.55, `rgba(${lineRgb}, ${(sheen * 0.22).toFixed(3)})`);
         grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = grad;
-        ctx.fill();
-      } else if (!isLight) {
-        ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
-        ctx.fill();
-      }
-
-      if (dotLight > 0.68) {
-        ctx.shadowColor = `rgba(${lineRgb}, ${isLight ? 0.45 : 0.85})`;
-        ctx.shadowBlur = 14 + hoverBoost * 8;
-      }
+        ctx.fillStyle = grad; ctx.fill();
+      } else if (!isLight) { ctx.fillStyle = "rgba(0, 0, 0, 0.42)"; ctx.fill(); }
+      if (dotLight > 0.68) { ctx.shadowColor = `rgba(${lineRgb}, ${isLight ? 0.45 : 0.85})`; ctx.shadowBlur = 14 + hoverBoost * 8; }
       ctx.strokeStyle = `rgba(${lineRgb}, ${Math.min(0.95, isLight ? 0.14 + sheen * 0.6 : 0.1 + sheen * 0.75).toFixed(3)})`;
       ctx.lineWidth = dotLight > 0.68 ? 1.45 : 0.85;
-      ctx.stroke();
-      ctx.restore();
+      ctx.stroke(); ctx.restore();
     });
 
-  drawRing(ctx, RING_1, cx, cy, scale, ax * 0.75, ay * 0.9, lineRgb, isLight ? 0.7 : 0.85 + hoverBoost * 0.15, isLight ? 0.16 : 0.14, 1.6, true);
+  ORBITS.slice(0, 2).forEach((o, i) => drawOrbit(ctx, o, { cx, cy, scale, ax, ay, angleY, lineRgb, hoverBoost, isLight, idx: i }));
 };
 
 export { drawBackground3DScene };
