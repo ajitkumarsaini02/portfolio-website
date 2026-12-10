@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Github, Linkedin, Code2, Crown, Terminal, BookMarked, Mail, ArrowDown, ArrowUpRight,
 } from "lucide-react";
@@ -11,7 +11,7 @@ const Hero = () => {
   const { portfolio } = usePortfolio();
   const { stats } = useLiveStats();
   const { personalInfo } = portfolio;
-  const { typedText, activeRole } = useTypewriter();
+  const { activeRole } = useTypewriter();
 
   const socials = [
     { label: "GitHub", href: personalInfo.socials?.github, icon: Github },
@@ -42,17 +42,20 @@ const Hero = () => {
             </div>
 
             <h1 className="mp-hero-title">
-              Engineering<br />Scalable <span className="mp-hero-accent">Web Apps</span> &amp;<br />Algorithmic Systems<span className="mp-hero-dot">.</span>
+              Hi, I&rsquo;m Ajit,
+              <span className="mp-hero-role-rotator">
+                <AnimatePresence mode="wait">
+                  <motion.span key={activeRole} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className="mp-hero-role-serif">
+                    {activeRole}
+                  </motion.span>
+                </AnimatePresence>
+              </span>
             </h1>
 
-            <div className="mp-hero-typewriter" aria-label={activeRole}>
-              <span>&gt; {typedText}</span>
-              <span className="mp-cursor-blink" aria-hidden="true" />
-            </div>
-
             <p className="mp-hero-subtitle">
-              Pre-final (3rd year) Computer Science undergraduate building full-stack MERN applications and
-              solving complex DSA problems ({totalSolved}+ solved across LeetCode, CodeChef, Codeforces &amp; GFG).
+              I&rsquo;m a pre-final (3rd year) Computer Science undergraduate passionate about building
+              full-stack applications, solving complex problems ({totalSolved}+ DSA solved) and exploring
+              creative technology.
             </p>
 
             <div className="mp-hero-actions">

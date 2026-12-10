@@ -71,23 +71,18 @@
   color: var(--mp-accent);
 }
 
-.mp-hero-typewriter {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono, monospace);
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--mp-accent);
-  margin-bottom: 16px;
-  min-height: 1.5em;
+.mp-hero-role-rotator {
+  display: block;
+  min-height: 1.2em;
+  margin-top: 2px;
 }
 
-.mp-cursor-blink {
+.mp-hero-role-serif {
   display: inline-block;
-  width: 2px;
-  height: 1.1em;
-  background: var(--mp-accent);
-  animation: mpBlink 0.9s steps(2, start) infinite;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--mp-text-secondary);
 }
 
