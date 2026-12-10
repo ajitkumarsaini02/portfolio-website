@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { Save, Plus, Trash2, CheckCircle2, AlertCircle, Database } from "lucide-react";
+import AdminCertificationsManager from "./AdminCertificationsManager";
 
 const AdminPortfolioEditor = ({ token, apiBase }) => {
   const [personal, setPersonal] = useState(null);
   const [projects, setProjects] = useState([]);
+  const [certifications, setCertifications] = useState([]);
   const [saving, setSaving] = useState(false);
   const [statusMsg, setStatusMsg] = useState({ type: "", text: "" });
   const [newProj, setNewProj] = useState({
@@ -23,6 +25,7 @@ const AdminPortfolioEditor = ({ token, apiBase }) => {
         if (data?.success && data?.portfolio) {
           setPersonal(data.portfolio.personalInfo || {});
           setProjects(data.portfolio.projects || []);
+          setCertifications(data.portfolio.certifications || []);
         }
       })
       .catch(() => {});
@@ -44,7 +47,7 @@ const AdminPortfolioEditor = ({ token, apiBase }) => {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ personalInfo: personal, projects }),
+        body: JSON.stringify({ personalInfo: personal, projects, certifications }),
       });
       const data = await res.json().catch(() => null);
       if (res.ok && data?.success) {
@@ -263,6 +266,11 @@ const AdminPortfolioEditor = ({ token, apiBase }) => {
           ))}
         </div>
       </div>
+
+      <AdminCertificationsManager
+        certifications={certifications}
+        setCertifications={setCertifications}
+      />
     </form>
   );
 };
