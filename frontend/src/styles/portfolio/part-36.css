@@ -7,9 +7,22 @@
   z-index: 0;
 }
 
-.mp-app > *:not(.mp-bg-3d) {
+.mp-app > *:not(.mp-bg-3d):not(.mp-nav-wrapper):not(.mp-scroll-progress) {
   position: relative;
   z-index: 1;
+}
+
+.mp-nav-wrapper {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+}
+
+.mp-scroll-progress {
+  position: fixed !important;
+  z-index: 130;
 }
 
 .mp-hero-footer-meta {
