@@ -1,89 +1,81 @@
-import { buildCuboid, rotate3D, project3D } from "./geometry3d";
+import { createLatitudeRing, createLongitudeRing, rotate3D, project3D } from "./geometry3d";
 
-const OUTER_CUBOID = buildCuboid(0.76, 1.12, 0.76);
-const INNER_CUBOID = buildCuboid(0.32, 0.48, 0.32);
-
-const renderCuboid = (ctx, cuboid, opts) => {
-  const { cx, cy, scale, ax, ay, az, lightDir, spotX, spotY, glassRgb, lineRgb, accentRgb, hoverBoost, isLight, isInner } = opts;
-  const rotated = cuboid.verts.map((v) => rotate3D(v, ax, ay, az));
-  const projected = rotated.map((v) => project3D(v, cx, cy, scale));
-
-  const sorted = cuboid.faces
-    .map((idxList) => {
-      const va = rotated[idxList[0]], vb = rotated[idxList[1]], vc = rotated[idxList[2]];
-      const ux = vb[0] - va[0], uy = vb[1] - va[1], uz = vb[2] - va[2];
-      const vx = vc[0] - va[0], vy = vc[1] - va[1], vz = vc[2] - va[2];
-      const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-      const nLen = Math.hypot(nx, ny, nz) || 1;
-      const dotLight = Math.max(0, (nx * lightDir[0] + ny * lightDir[1] + nz * lightDir[2]) / nLen);
-      const zAvg = idxList.reduce((acc, i) => acc + rotated[i][2], 0) / 4;
-      return { idxList, front: nz / nLen > -0.02, zAvg, dotLight };
-    })
-    .sort((a, b) => a.zAvg - b.zAvg);
-
-  sorted.forEach(({ idxList, front, dotLight }) => {
-    const pts = idxList.map((i) => projected[i]);
-    const spec = Math.pow(dotLight, 3.2);
-    const fillA = isInner
-      ? (isLight ? 0.08 + spec * 0.25 : 0.06 + spec * 0.28)
-      : front
-        ? (isLight ? 0.06 + spec * 0.34 : 0.03 + spec * (0.36 + hoverBoost * 0.14))
-        : 0.015;
-    const edgeA = front ? (isLight ? 0.22 + dotLight * 0.35 : 0.16 + dotLight * (0.42 + hoverBoost * 0.2)) : 0.06;
-
-    ctx.save();
-    ctx.beginPath();
-    pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-    ctx.closePath();
-
-    const grad = ctx.createLinearGradient(spotX, spotY, pts[2].x, pts[2].y);
-    const tint = isInner ? accentRgb : glassRgb;
-    grad.addColorStop(0, `rgba(${tint}, ${Math.min(0.65, fillA * 1.55).toFixed(3)})`);
-    grad.addColorStop(0.55, `rgba(${tint}, ${(fillA * 0.45).toFixed(3)})`);
-    grad.addColorStop(1, `rgba(0, 0, 0, ${isLight ? 0.02 : 0.28})`);
-    ctx.fillStyle = grad;
-    ctx.fill();
-
-    if (front && dotLight > 0.55) {
-      ctx.shadowColor = `rgba(${tint}, ${isLight ? 0.35 : 0.65})`;
-      ctx.shadowBlur = 14 + hoverBoost * 8;
-    }
-    ctx.strokeStyle = `rgba(${isInner ? accentRgb : lineRgb}, ${Math.min(0.9, edgeA).toFixed(3)})`;
-    ctx.lineWidth = front ? (dotLight > 0.65 ? 1.8 : 1.15) : 0.65;
-    ctx.stroke();
-    ctx.restore();
-  });
-};
+const LAT_RINGS = [-0.75, -0.38, 0, 0.38, 0.75].map((a) => createLatitudeRing(a, 72));
+const LON_RINGS = [0, 1, 2, 3].map((i) => createLongitudeRing((i * Math.PI) / 4, 72));
+const ALL_RINGS = [...LAT_RINGS, ...LON_RINGS];
 
 const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hoverBoost, isLight }) => {
   ctx.clearRect(0, 0, w, h);
   const lineRgb = isLight ? "6, 78, 59" : "255, 255, 255";
-  const glassRgb = isLight ? "167, 243, 208" : "220, 236, 255";
+  const glassRgb = isLight ? "167, 243, 208" : "225, 238, 255";
   const accentRgb = isLight ? "5, 150, 105" : "224, 90, 71";
   const scrollShift = (window.scrollY || 0) * 0.0005;
   const cx = (w > 860 ? w * 0.74 : w * 0.5) + mouseX * 28;
   const cy = h * 0.5 + mouseY * 22;
-  const scale = Math.min(w, h) * (w > 860 ? 0.32 : 0.27) * (1 + hoverBoost * 0.055);
+  const r = Math.min(w, h) * (w > 860 ? 0.36 : 0.31) * (1 + hoverBoost * 0.05);
   const ax = angleX + mouseY * 1.1 + scrollShift;
   const ay = angleY + mouseX * 1.1;
 
-  const lx = 0.55 + mouseX * 1.4, ly = -0.65 + mouseY * 1.4, lz = 0.52;
-  const lLen = Math.hypot(lx, ly, lz) || 1;
-  const lightDir = [lx / lLen, ly / lLen, lz / lLen];
-  const spotX = cx + lightDir[0] * scale * 1.15, spotY = cy + lightDir[1] * scale * 1.15;
+  const lx = 0.52 + mouseX * 1.2, ly = -0.58 + mouseY * 1.2;
+  const spotX = cx + lx * r * 0.65, spotY = cy + ly * r * 0.65;
 
-  const spot = ctx.createRadialGradient(spotX, spotY, 6, cx, cy, scale * 1.65);
-  spot.addColorStop(0, `rgba(${glassRgb}, ${isLight ? 0.24 : 0.2 + hoverBoost * 0.1})`);
-  spot.addColorStop(0.5, `rgba(${accentRgb}, ${isLight ? 0.06 : 0.05})`);
-  spot.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = spot;
+  const outerHalo = ctx.createRadialGradient(spotX, spotY, r * 0.1, cx, cy, r * 1.55);
+  outerHalo.addColorStop(0, `rgba(${glassRgb}, ${isLight ? 0.2 : 0.14 + hoverBoost * 0.08})`);
+  outerHalo.addColorStop(0.55, `rgba(${accentRgb}, ${isLight ? 0.05 : 0.04})`);
+  outerHalo.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = outerHalo;
   ctx.beginPath();
-  ctx.arc(cx, cy, scale * 1.65, 0, Math.PI * 2);
+  ctx.arc(cx, cy, r * 1.55, 0, Math.PI * 2);
   ctx.fill();
 
-  const shared = { cx, cy, scale, lightDir, spotX, spotY, glassRgb, lineRgb, accentRgb, hoverBoost, isLight };
-  renderCuboid(ctx, INNER_CUBOID, { ...shared, ax: -ax * 1.2, ay: -ay * 1.35, az: 0.35, isInner: true });
-  renderCuboid(ctx, OUTER_CUBOID, { ...shared, ax, ay, az: 0.22, isInner: false });
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.clip();
+
+  const orbGrad = ctx.createRadialGradient(spotX, spotY, r * 0.04, cx, cy, r * 1.12);
+  orbGrad.addColorStop(0, `rgba(${glassRgb}, ${isLight ? 0.42 : 0.28 + hoverBoost * 0.1})`);
+  orbGrad.addColorStop(0.35, `rgba(${glassRgb}, ${isLight ? 0.14 : 0.07})`);
+  orbGrad.addColorStop(0.75, `rgba(0, 0, 0, ${isLight ? 0.04 : 0.42})`);
+  orbGrad.addColorStop(1, `rgba(${glassRgb}, ${isLight ? 0.18 : 0.14})`);
+  ctx.fillStyle = orbGrad;
+  ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+
+  ALL_RINGS.forEach((ring) => {
+    const proj = ring.map((v) => project3D(rotate3D(v, ax, ay), cx, cy, r * 0.99));
+    for (let i = 0; i < proj.length; i++) {
+      const p1 = proj[i], p2 = proj[(i + 1) % proj.length];
+      const front = (p1.z + p2.z) * 0.5 > 0;
+      ctx.strokeStyle = `rgba(${lineRgb}, ${front ? (isLight ? 0.22 : 0.18 + hoverBoost * 0.12) : (isLight ? 0.05 : 0.035)})`;
+      ctx.lineWidth = front ? 1.15 : 0.65;
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+    }
+  });
+
+  const gloss = ctx.createRadialGradient(spotX, spotY, 2, spotX, spotY, r * 0.55);
+  gloss.addColorStop(0, `rgba(255, 255, 255, ${isLight ? 0.55 : 0.42 + hoverBoost * 0.16})`);
+  gloss.addColorStop(0.4, `rgba(${glassRgb}, ${isLight ? 0.16 : 0.1})`);
+  gloss.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = gloss;
+  ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+  ctx.restore();
+
+  const rimGrad = ctx.createLinearGradient(spotX, spotY, cx - (spotX - cx), cy - (spotY - cy));
+  rimGrad.addColorStop(0, `rgba(${glassRgb}, ${isLight ? 0.65 : 0.62 + hoverBoost * 0.2})`);
+  rimGrad.addColorStop(0.5, `rgba(${lineRgb}, ${isLight ? 0.18 : 0.14})`);
+  rimGrad.addColorStop(1, `rgba(${accentRgb}, ${isLight ? 0.22 : 0.22})`);
+  ctx.save();
+  ctx.strokeStyle = rimGrad;
+  ctx.shadowColor = `rgba(${glassRgb}, ${isLight ? 0.35 : 0.5})`;
+  ctx.shadowBlur = 14 + hoverBoost * 8;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
 };
 
 export { drawBackground3DScene };
