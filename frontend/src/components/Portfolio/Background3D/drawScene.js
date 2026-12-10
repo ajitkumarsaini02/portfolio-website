@@ -11,9 +11,9 @@ const RINGS = [
 
 const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hoverBoost, isLight }) => {
   ctx.clearRect(0, 0, w, h);
-  const lineRgb = isLight ? "37, 99, 235" : "56, 189, 248";
-  const glassRgb = isLight ? "96, 165, 250" : "147, 197, 253";
-  const accentRgb = isLight ? "29, 78, 216" : "59, 130, 246";
+  const lineRgb = isLight ? "6, 78, 59" : "255, 255, 255";
+  const glassRgb = isLight ? "52, 211, 153" : "240, 248, 255";
+  const accentRgb = isLight ? "5, 150, 105" : "224, 90, 71";
   const scrollShift = (window.scrollY || 0) * 0.00045;
   const cx = (w > 860 ? w * 0.72 : w * 0.5) + mouseX * 30;
   const cy = h * 0.5 + mouseY * 24;
@@ -24,8 +24,8 @@ const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hove
   const spotY = cy + (-0.6 + mouseY * 1.3) * scale * 0.9;
 
   const coreGlow = ctx.createRadialGradient(spotX, spotY, 8, cx, cy, scale * 1.7);
-  coreGlow.addColorStop(0, `rgba(${glassRgb}, ${isLight ? 0.16 : 0.13 + hoverBoost * 0.08})`);
-  coreGlow.addColorStop(0.5, `rgba(${accentRgb}, ${isLight ? 0.05 : 0.04})`);
+  coreGlow.addColorStop(0, `rgba(${glassRgb}, ${isLight ? 0.18 : 0.16 + hoverBoost * 0.1})`);
+  coreGlow.addColorStop(0.5, `rgba(${accentRgb}, ${isLight ? 0.06 : 0.05})`);
   coreGlow.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = coreGlow;
   ctx.beginPath();
@@ -35,14 +35,16 @@ const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hove
   RINGS.forEach((ring, idx) => {
     const proj = ring.pts.map((v) => project3D(rotate3D(v, ax * ring.tiltMul, ay * ring.speed + idx * 0.6), cx, cy, scale));
     const grad = ctx.createLinearGradient(spotX, spotY, cx - (spotX - cx), cy - (spotY - cy));
-    grad.addColorStop(0, `rgba(${glassRgb}, ${(isLight ? 0.42 : 0.48 + hoverBoost * 0.22).toFixed(3)})`);
-    grad.addColorStop(0.5, `rgba(${lineRgb}, ${(isLight ? 0.14 : 0.11).toFixed(3)})`);
-    grad.addColorStop(1, `rgba(${lineRgb}, 0.03)`);
+    grad.addColorStop(0, `rgba(${glassRgb}, ${(isLight ? 0.55 : 0.65 + hoverBoost * 0.25).toFixed(3)})`);
+    grad.addColorStop(0.45, `rgba(${lineRgb}, ${(isLight ? 0.18 : 0.14).toFixed(3)})`);
+    grad.addColorStop(1, `rgba(${lineRgb}, 0.04)`);
 
     ctx.save();
     if (ring.dashed) ctx.setLineDash([8, 12]);
     ctx.lineWidth = ring.width;
     ctx.strokeStyle = grad;
+    ctx.shadowColor = `rgba(${glassRgb}, ${isLight ? 0.25 : 0.45})`;
+    ctx.shadowBlur = 10 + hoverBoost * 8;
     ctx.beginPath();
     proj.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
     ctx.closePath();
@@ -50,24 +52,34 @@ const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hove
     ctx.restore();
 
     const len = proj.length;
-    const nodeIdx = Math.floor(((angleY * 18 * Math.abs(ring.speed) + idx * 19) % len + len) % len);
-    const trailGrad = ctx.createRadialGradient(proj[nodeIdx].x, proj[nodeIdx].y, 1, proj[nodeIdx].x, proj[nodeIdx].y, 68);
-    trailGrad.addColorStop(0, `rgba(${ring.accent ? accentRgb : glassRgb}, 0.75)`);
+    const nodeIdx = Math.floor(((angleY * 22 * Math.abs(ring.speed) + idx * 19) % len + len) % len);
+    const beamRgb = ring.accent ? accentRgb : glassRgb;
+    const np = proj[nodeIdx];
+    const trailGrad = ctx.createRadialGradient(np.x, np.y, 2, np.x, np.y, 110);
+    trailGrad.addColorStop(0, `rgba(${beamRgb}, 0.95)`);
+    trailGrad.addColorStop(0.45, `rgba(${beamRgb}, 0.45)`);
     trailGrad.addColorStop(1, "rgba(0,0,0,0)");
+
+    ctx.save();
+    if (!isLight) ctx.globalCompositeOperation = "lighter";
     ctx.strokeStyle = trailGrad;
-    ctx.lineWidth = ring.width + 1.4;
+    ctx.shadowColor = `rgba(${beamRgb}, 0.85)`;
+    ctx.shadowBlur = 18;
+    ctx.lineWidth = ring.width + 2.2;
+    ctx.lineCap = "round";
     ctx.beginPath();
-    for (let t = 0; t <= 16; t++) {
+    for (let t = 0; t <= 24; t++) {
       const p = proj[(nodeIdx - t + len) % len];
       if (t === 0) ctx.moveTo(p.x, p.y);
       else ctx.lineTo(p.x, p.y);
     }
     ctx.stroke();
 
-    ctx.fillStyle = `rgba(${ring.accent ? accentRgb : glassRgb}, 0.95)`;
+    ctx.fillStyle = `rgba(255, 255, 255, 0.95)`;
     ctx.beginPath();
-    ctx.arc(proj[nodeIdx].x, proj[nodeIdx].y, ring.accent ? 4.4 : 3.2, 0, Math.PI * 2);
+    ctx.arc(np.x, np.y, ring.accent ? 4.6 : 3.4, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
   });
 };
 
