@@ -1,0 +1,60 @@
+.mp-about-bento {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 920px;
+  margin: 0 auto 32px;
+}
+
+.mp-about-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-border);
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.mp-about-card:hover {
+  border-color: var(--mp-border-hover);
+  background: var(--mp-surface-elevated);
+}
+
+.mp-about-card--wide {
+  grid-column: 1 / -1;
+  border-left: 3px solid var(--mp-accent);
+}
+
+.mp-about-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--mp-accent);
+  margin-bottom: 10px;
+}
+
+.mp-about-card-copy {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--mp-text-secondary);
+}
+
+.mp-about-card-copy strong {
+  color: var(--mp-text);
+  font-weight: 600;
+}
+
+[data-bg-theme="light"] .mp-about-card {
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05);
+}
+
+@media (max-width: 720px) {
+  .mp-about-bento {
+    grid-template-columns: 1fr;
+  }
+}
