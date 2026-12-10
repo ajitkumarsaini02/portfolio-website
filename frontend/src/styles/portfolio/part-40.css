@@ -1,0 +1,72 @@
+/* Comprehensive Responsive Rules (Tablet & Mobile) */
+html,
+body,
+.mp-app {
+  overflow-x: hidden;
+}
+
+@media (max-width: 960px) {
+  .mp-about-profiles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .mp-section {
+    padding: 64px 0;
+  }
+  .mp-about-header {
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    gap: 12px;
+  }
+  .mp-about-portrait-frame {
+    max-width: 300px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .mp-about-profiles-grid {
+    grid-template-columns: 1fr;
+  }
+  .mp-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mp-hero-cta-primary,
+  .mp-hero-cta-secondary {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .mp-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .mp-hero {
+    padding-top: 96px;
+    padding-bottom: 48px;
+  }
+  .mp-hero-title {
+    font-size: clamp(1.85rem, 8.5vw, 2.4rem);
+  }
+  .mp-about-metrics-strip {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .mp-about-metric-cell {
+    padding: 16px 14px;
+  }
+  .mp-edu-row {
+    padding: 16px;
+    gap: 8px;
+  }
+  .mp-edu-score {
+    white-space: normal;
+    text-align: left;
+  }
+  .mp-about-profile-top {
+    flex-wrap: wrap;
+  }
+}

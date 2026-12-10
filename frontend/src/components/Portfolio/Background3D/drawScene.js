@@ -22,9 +22,12 @@ const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hove
   ctx.clearRect(0, 0, w, h);
   const lineRgb = isLight ? "6, 78, 59" : "255, 255, 255";
   const scrollShift = (window.scrollY || 0) * 0.0005;
-  const cx = (w > 860 ? w * 0.72 : w * 0.5) + mouseX * 18;
-  const cy = h * 0.5 + mouseY * 14;
-  const scale = Math.min(w, h) * (w > 860 ? 0.41 : 0.34) * (1 + hoverBoost * 0.03);
+  const isMobile = w <= 560;
+  const isTablet = w > 560 && w <= 960;
+  const cx = (isMobile ? w * 0.5 : isTablet ? w * 0.68 : w * 0.72) + mouseX * (isMobile ? 8 : 18);
+  const cy = (isMobile ? h * 0.44 : h * 0.5) + mouseY * (isMobile ? 8 : 14);
+  const baseScale = isMobile ? 0.30 : isTablet ? 0.36 : 0.41;
+  const scale = Math.min(w, h) * baseScale * (1 + hoverBoost * 0.03);
   const ax = angleX + mouseY * 0.9 + scrollShift;
   const ay = angleY + mouseX * 0.9;
 
