@@ -9,6 +9,7 @@ import About from "./components/Portfolio/About";
 import Services from "./components/Portfolio/Services";
 import Projects from "./components/Portfolio/Projects";
 import Experience from "./components/Portfolio/Experience";
+import Education from "./components/Portfolio/Education";
 import Certifications from "./components/Portfolio/Certifications";
 import Workflow from "./components/Portfolio/Workflow";
 import Faq from "./components/Portfolio/Faq";
@@ -71,6 +72,7 @@ const App = () => {
               <Services />
               <Projects />
               <Experience />
+              <Education />
               <Certifications />
               <Workflow />
               <Faq />

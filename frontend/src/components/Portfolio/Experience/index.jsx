@@ -1,33 +1,24 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { GraduationCap } from "lucide-react";
+import { Briefcase } from "lucide-react";
 import { usePortfolio } from "../../../context/PortfolioContext";
 import ExperienceItem from "./ExperienceItem";
 
 const Experience = () => {
   const { portfolio } = usePortfolio();
-  const { experience, education } = portfolio;
+  const { experience } = portfolio;
 
-  const TIMELINE_ITEMS = [
-    ...experience.map((exp) => ({
-      badge: exp.badge ? `${exp.type} • ${exp.badge}` : exp.type,
-      title: exp.role,
-      org: exp.organization,
-      period: exp.period,
-      bullets: exp.points,
-      links: [
-        exp.github ? { label: exp.certificateId ? `GitHub Repo • ID: ${exp.certificateId}` : "View Repository", href: exp.github } : null,
-        exp.certificate ? { label: "Certificate", href: exp.certificate } : null,
-      ].filter(Boolean),
-    })),
-    ...education.map((edu) => ({
-      badge: edu.score,
-      title: edu.degree,
-      org: edu.institution,
-      period: edu.period,
-      summary: edu.details,
-    })),
-  ];
+  const TIMELINE_ITEMS = experience.map((exp) => ({
+    badge: exp.badge ? `${exp.type} • ${exp.badge}` : exp.type,
+    title: exp.role,
+    org: exp.organization,
+    period: exp.period,
+    bullets: exp.points,
+    links: [
+      exp.github ? { label: exp.certificateId ? `GitHub Repo • ID: ${exp.certificateId}` : "View Repository", href: exp.github } : null,
+      exp.certificate ? { label: "Certificate", href: exp.certificate } : null,
+    ].filter(Boolean),
+  }));
 
   return (
     <section id="experience" className="mp-section">
@@ -40,10 +31,10 @@ const Experience = () => {
       >
         <div className="mp-section-header">
           <div className="mp-pill-badge">
-            <GraduationCap size={13} />
-            <span>Overview Of My Career &amp; Academic Journey</span>
+            <Briefcase size={13} />
+            <span>Internships &amp; Open Source Journey</span>
           </div>
-          <h2 className="mp-section-title">Experience &amp; Education</h2>
+          <h2 className="mp-section-title">Experience</h2>
         </div>
 
         <div className="mp-timeline">

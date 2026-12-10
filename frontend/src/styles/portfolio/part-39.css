@@ -1,0 +1,92 @@
+.mp-edu-list {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075) 0%, rgba(16, 16, 22, 0.48) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 14px 36px rgba(0, 0, 0, 0.3);
+}
+
+[data-bg-theme="light"] .mp-edu-list {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 100%);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 30px rgba(6, 78, 59, 0.08);
+}
+
+.mp-edu-row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 20px;
+  align-items: start;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--mp-border);
+}
+
+.mp-edu-row:last-child {
+  border-bottom: none;
+}
+
+.mp-edu-idx {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mp-accent);
+  padding-top: 3px;
+}
+
+.mp-edu-degree {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--mp-text);
+  margin: 0 0 4px;
+}
+
+.mp-edu-inst {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--mp-text-secondary);
+  margin: 0 0 6px;
+}
+
+.mp-edu-details {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: var(--mp-text-muted);
+  margin: 0;
+}
+
+.mp-edu-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  text-align: right;
+}
+
+.mp-edu-period {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  color: var(--mp-text-muted);
+}
+
+.mp-edu-score {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--mp-accent-soft);
+  color: var(--mp-accent);
+}
+
+@media (max-width: 720px) {
+  .mp-edu-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .mp-edu-meta {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
