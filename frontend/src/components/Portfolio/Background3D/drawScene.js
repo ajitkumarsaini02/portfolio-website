@@ -1,12 +1,12 @@
 import { createOrbitalRing, rotate3D, project3D } from "./geometry3d";
 
 const RINGS = [
-  { pts: createOrbitalRing(0.52, 96, 0.24, 0.12), speed: 1.2, tiltMul: 0.45, dashed: false, accent: true, width: 1.8 },
-  { pts: createOrbitalRing(0.84, 108, -0.34, 0.24), speed: -0.9, tiltMul: 0.6, dashed: true, accent: false, width: 1.4 },
-  { pts: createOrbitalRing(1.18, 120, 0.44, -0.18), speed: 0.72, tiltMul: 0.72, dashed: false, accent: true, width: 2.0 },
-  { pts: createOrbitalRing(1.52, 132, -0.26, -0.30), speed: -0.52, tiltMul: 0.52, dashed: false, accent: false, width: 1.5 },
-  { pts: createOrbitalRing(1.88, 144, 0.36, 0.24), speed: 0.38, tiltMul: 0.65, dashed: true, accent: true, width: 1.8 },
-  { pts: createOrbitalRing(2.24, 156, -0.18, 0.10), speed: -0.26, tiltMul: 0.35, dashed: false, accent: false, width: 1.4 },
+  { pts: createOrbitalRing(0.52, 96, 0.24, 0.12), speed: 1.2, tiltMul: 0.45, dashed: false, accent: true, width: 3.4 },
+  { pts: createOrbitalRing(0.84, 108, -0.34, 0.24), speed: -0.9, tiltMul: 0.6, dashed: true, accent: false, width: 2.6 },
+  { pts: createOrbitalRing(1.18, 120, 0.44, -0.18), speed: 0.72, tiltMul: 0.72, dashed: false, accent: true, width: 3.8 },
+  { pts: createOrbitalRing(1.52, 132, -0.26, -0.30), speed: -0.52, tiltMul: 0.52, dashed: false, accent: false, width: 2.8 },
+  { pts: createOrbitalRing(1.88, 144, 0.36, 0.24), speed: 0.38, tiltMul: 0.65, dashed: true, accent: true, width: 3.2 },
+  { pts: createOrbitalRing(2.24, 156, -0.18, 0.10), speed: -0.26, tiltMul: 0.35, dashed: false, accent: false, width: 2.6 },
 ];
 
 const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hoverBoost, isLight }) => {
@@ -35,7 +35,7 @@ const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hove
     const proj = ring.pts.map((v) => project3D(rotate3D(v, rAx, rAy), cx, cy, scale));
 
     ctx.save();
-    if (ring.dashed) ctx.setLineDash([6, 10]);
+    if (ring.dashed) ctx.setLineDash([8, 12]);
     ctx.lineWidth = ring.width;
     ctx.strokeStyle = `rgba(${lineRgb}, ${(isLight ? 0.14 : 0.12) + hoverBoost * 0.08})`;
     ctx.beginPath();
@@ -48,7 +48,7 @@ const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hove
     const node = proj[nodeIdx];
     ctx.fillStyle = ring.accent ? `rgba(${accentRgb}, ${0.8 + hoverBoost * 0.2})` : `rgba(${lineRgb}, 0.6)`;
     ctx.beginPath();
-    ctx.arc(node.x, node.y, ring.accent ? 3.2 : 2.3, 0, Math.PI * 2);
+    ctx.arc(node.x, node.y, ring.accent ? 4.4 : 3.2, 0, Math.PI * 2);
     ctx.fill();
   });
 
