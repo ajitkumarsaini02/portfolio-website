@@ -34,7 +34,7 @@ const RecruiterHeader = ({ onExit }) => {
           >
             <FileDown size={17} /> Download Resume
           </a>
-          <a href={`mailto:${personalInfo.email}`} className="btn btn-outline">
+          <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}&su=Portfolio+Inquiry`} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
             <Mail size={17} /> {personalInfo.email}
           </a>
         </div>

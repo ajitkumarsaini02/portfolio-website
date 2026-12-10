@@ -59,7 +59,7 @@ const MinimalHero = () => {
     { label: "CodeChef", href: personalInfo.socials?.codechef, icon: Crown },
     { label: "Codeforces", href: personalInfo.socials?.codeforces, icon: Terminal },
     { label: "GeeksforGeeks", href: personalInfo.socials?.geeksforgeeks, icon: BookMarked },
-    { label: "Email", href: `mailto:${personalInfo.email}`, icon: Mail },
+    { label: "Email", href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}&su=Portfolio+Inquiry`, icon: Mail },
   ].filter((s) => s.href);
 
   const scrollTo = (e, id) => {
@@ -134,8 +134,8 @@ const MinimalHero = () => {
                 <a
                   key={label}
                   href={href}
-                  target={label === "Email" ? undefined : "_blank"}
-                  rel={label === "Email" ? undefined : "noopener noreferrer"}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mp-social-btn"
                   aria-label={label}
                   title={label}

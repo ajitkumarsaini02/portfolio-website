@@ -21,7 +21,7 @@ const MinimalFooter = () => {
     { label: "LeetCode", href: personalInfo.socials?.leetcode },
     { label: "CodeChef", href: personalInfo.socials?.codechef },
     { label: "Codeforces", href: personalInfo.socials?.codeforces },
-    { label: "Email", href: `mailto:${personalInfo.email}` },
+    { label: "Email", href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}&su=Portfolio+Inquiry` },
   ].filter((item) => item.href);
 
   const scrollToTop = () => {
@@ -60,8 +60,8 @@ const MinimalFooter = () => {
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    target={item.label === "Email" ? undefined : "_blank"}
-                    rel={item.label === "Email" ? undefined : "noopener noreferrer"}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight size={12} />

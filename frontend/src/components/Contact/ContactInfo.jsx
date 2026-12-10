@@ -49,7 +49,7 @@ const ContactInfo = () => {
                 <span style={{ fontSize: "0.75rem", color: "var(--text-dim)", display: "block", fontFamily: "var(--font-mono)" }}>
                   EMAIL
                 </span>
-                <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>
+                <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}&su=Portfolio+Inquiry`} target="_blank" rel="noopener noreferrer">{personalInfo.email}</a>
               </div>
             </li>
 

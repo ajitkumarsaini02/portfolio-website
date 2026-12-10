@@ -65,7 +65,7 @@ const MinimalContact = () => {
             </div>
 
             <div className="mp-contact-meta-list">
-              <a href={`mailto:${personalInfo.email}`} className="mp-contact-info-item">
+              <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}&su=Portfolio+Inquiry`} target="_blank" rel="noopener noreferrer" className="mp-contact-info-item">
                 <Mail size={15} />
                 <span>{personalInfo.email}</span>
               </a>
