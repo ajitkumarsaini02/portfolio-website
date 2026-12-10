@@ -1,6 +1,12 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Lock, Eye, EyeOff, ShieldCheck, ArrowLeft, Sun, Moon } from "lucide-react";
+import { Lock, Eye, EyeOff, ArrowRight, ArrowLeft, Sun, Moon, BarChart3, Database, MailCheck } from "lucide-react";
+
+const FEATURES = [
+  { icon: BarChart3, text: "Real-Time Visitor & Resume Analytics" },
+  { icon: Database, text: "MongoDB Portfolio CMS Editor" },
+  { icon: MailCheck, text: "Direct Recruiter Inquiry & Gmail Replies" },
+];
 
 const AdminLogin = ({ onLogin, loading, error, onBackToHome, bgTheme = "dark", onToggleTheme }) => {
   const [password, setPassword] = useState("");
@@ -13,67 +19,87 @@ const AdminLogin = ({ onLogin, loading, error, onBackToHome, bgTheme = "dark", o
   };
 
   return (
-    <div style={{ minHeight: "80vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "20px" }}>
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-card" style={{ maxWidth: "420px", width: "100%", padding: "32px", borderRadius: "16px" }}>
-        <div style={{ textAlign: "center", marginBottom: "24px" }}>
-          <div style={{ width: "52px", height: "52px", margin: "0 auto 12px", background: "var(--mp-accent-soft)", borderRadius: "14px", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--mp-accent)" }}>
-            <Lock size={26} />
-          </div>
-          <h2 style={{ fontSize: "1.4rem", fontWeight: "700", marginBottom: "6px" }}>Admin Access</h2>
-          <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Enter your security password to view portfolio analytics and messages.</p>
-        </div>
+    <section className="mp-admin-login-shell">
+      <div className="mp-admin-login-topbar">
+        <button type="button" onClick={onBackToHome} className="mp-admin-login-brand">
+          <span className="mp-nav-brand-arrow">&gt;</span>
+          <span>ajit.dev</span>
+          <span className="mp-admin-login-tag">Admin</span>
+        </button>
 
-        <form onSubmit={handleSubmit}>
-          <div className="form-group" style={{ marginBottom: "16px" }}>
-              <label htmlFor="admin-password" style={{ display: "block", fontSize: "0.85rem", marginBottom: "6px", fontWeight: "500" }}>Password</label>
-              <div style={{ position: "relative" }}>
-                <input
-                  id="admin-password"
-                  name="password"
-                  type={showPassword ? "text" : "password"}
-                  className="form-input"
-                  style={{ width: "100%", paddingRight: "40px" }}
-                  placeholder="Enter admin password"
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoFocus
-                  required
-                />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                style={{ position: "absolute", right: "12px", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer" }}
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-          </div>
-
-          {error && <p style={{ color: "#EF4444", fontSize: "0.8rem", marginBottom: "16px" }}>{error}</p>}
-
-          <button type="submit" className="btn btn-primary btn-full" disabled={loading}>
-            {loading ? "Authenticating..." : <><ShieldCheck size={18} /> Unlock Dashboard</>}
-          </button>
-        </form>
-
-        <div style={{ marginTop: "20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
-          <button onClick={onBackToHome} style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: "0.85rem", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-            <ArrowLeft size={14} /> Back to Portfolio
-          </button>
+        <div className="mp-admin-login-top-actions">
           {onToggleTheme && (
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: "0.82rem", display: "inline-flex", alignItems: "center", gap: "6px" }}
-            >
+            <button type="button" onClick={onToggleTheme} className="btn btn-outline btn-sm" aria-label="Toggle theme">
               {bgTheme === "light" ? <Moon size={14} /> : <Sun size={14} />}
-              {bgTheme === "light" ? "Dark Mode" : "Light Mode"}
+              {bgTheme === "light" ? "Dark" : "Light"}
             </button>
           )}
+          <button type="button" onClick={onBackToHome} className="btn btn-outline btn-sm">
+            <ArrowLeft size={14} /> Portfolio
+          </button>
         </div>
-      </motion.div>
-    </div>
+      </div>
+
+      <div className="mp-admin-login-grid">
+        <motion.div className="mp-admin-login-hero" initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4 }}>
+          <span className="mp-admin-login-pill">SECURE PORTFOLIO CONSOLE</span>
+          <h1 className="mp-admin-login-title">
+            Manage. Analyze. <span>Respond.</span>
+          </h1>
+          <p className="mp-admin-login-sub">
+            All your portfolio analytics, live CMS updates, uptime monitoring, and recruiter inquiries in one unified workspace.
+          </p>
+
+          <ul className="mp-admin-login-features">
+            {FEATURES.map(({ icon: Icon, text }) => (
+              <li key={text}>
+                <span className="mp-admin-login-feat-icon"><Icon size={15} /></span>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mp-admin-login-note">Built for ajit.dev &middot; Protected Admin Session</p>
+        </motion.div>
+
+        <motion.div className="mp-admin-login-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.08 }}>
+          <div className="mp-admin-login-card-head">
+            <h2>Welcome Back</h2>
+            <p>Sign in to access your portfolio console</p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="mp-admin-login-form">
+            <label htmlFor="admin-password" className="mp-cms-label">Admin Password</label>
+            <div className="mp-admin-login-input-wrap">
+              <Lock size={16} className="mp-admin-login-input-icon" />
+              <input
+                id="admin-password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                className="form-input mp-admin-login-input"
+                placeholder="Enter your security password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoFocus
+                required
+              />
+              <button type="button" onClick={() => setShowPassword((prev) => !prev)} className="mp-admin-login-eye" aria-label="Toggle password visibility">
+                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+              </button>
+            </div>
+
+            {error && <p className="mp-admin-login-error">{error}</p>}
+
+            <button type="submit" className="mp-admin-login-submit" disabled={loading}>
+              {loading ? "Authenticating..." : <><span>Unlock Dashboard</span><ArrowRight size={16} /></>}
+            </button>
+          </form>
+
+          <p className="mp-admin-login-foot">Protected by Bearer token authentication</p>
+        </motion.div>
+      </div>
+    </section>
   );
 };
 
