@@ -4,7 +4,7 @@ import { Award, Calendar, Clock, ArrowUpRight } from "lucide-react";
 import { usePortfolio } from "../../context/PortfolioContext";
 import CertificateModal from "../CertificateModal";
 
-const MinimalCertifications = () => {
+const Certifications = () => {
   const { portfolio } = usePortfolio();
   const featuredCerts = portfolio.certifications;
   const [selectedCert, setSelectedCert] = useState(null);
@@ -95,4 +95,4 @@ const MinimalCertifications = () => {
   );
 };
 
-export default MinimalCertifications;
+export default Certifications;

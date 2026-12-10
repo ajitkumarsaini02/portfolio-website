@@ -38,7 +38,7 @@ const HOW_IT_WORKS = [
   },
 ];
 
-const MinimalWorkflow = () => {
+const Workflow = () => {
   return (
     <section id="workflow" className="mp-section">
       <motion.div
@@ -90,4 +90,4 @@ const MinimalWorkflow = () => {
   );
 };
 
-export default MinimalWorkflow;
+export default Workflow;

@@ -6,7 +6,7 @@ import { usePortfolio } from "../../../context/PortfolioContext";
 import { getAboutHighlights, getLiveProfileStats } from "./aboutConfig";
 import AboutSkillsAndProfiles from "./AboutSkillsAndProfiles";
 
-const MinimalAbout = () => {
+const About = () => {
   const { stats } = useLiveStats();
   const { portfolio } = usePortfolio();
   const { personalInfo, skillCategories, codingProfiles } = portfolio;
@@ -63,4 +63,4 @@ const MinimalAbout = () => {
   );
 };
 
-export default MinimalAbout;
+export default About;

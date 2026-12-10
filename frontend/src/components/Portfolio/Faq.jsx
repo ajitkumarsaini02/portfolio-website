@@ -15,7 +15,7 @@ const ZIP_FAQS = [
   },
 ];
 
-const MinimalFaq = () => {
+const Faq = () => {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
@@ -59,4 +59,4 @@ const MinimalFaq = () => {
   );
 };
 
-export default MinimalFaq;
+export default Faq;

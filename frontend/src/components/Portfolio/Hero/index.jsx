@@ -7,7 +7,7 @@ import { usePortfolio } from "../../../context/PortfolioContext";
 import { useLiveStats } from "../../../context/LiveStatsContext";
 import { useTypewriter } from "./useTypewriter";
 
-const MinimalHero = () => {
+const Hero = () => {
   const { portfolio } = usePortfolio();
   const { stats } = useLiveStats();
   const { personalInfo } = portfolio;
@@ -88,4 +88,4 @@ const MinimalHero = () => {
   );
 };
 
-export default MinimalHero;
+export default Hero;

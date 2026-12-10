@@ -6,7 +6,7 @@ import { API_BASE, CATEGORY_LABELS } from "./projectConstants";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
 
-const MinimalProjects = () => {
+const Projects = () => {
   const { portfolio } = usePortfolio();
   const { projects: ALL_PROJECTS, personalInfo } = portfolio;
   const [filter, setFilter] = useState("all");
@@ -77,4 +77,4 @@ const MinimalProjects = () => {
   );
 };
 
-export default MinimalProjects;
+export default Projects;

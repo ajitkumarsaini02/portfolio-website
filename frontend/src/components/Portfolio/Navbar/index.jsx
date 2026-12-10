@@ -7,7 +7,7 @@ import { API_BASE, NAV_ITEMS, THEME_META, getJumpOptions } from "./navConfig";
 import { useNavbarEffects } from "./useNavbarEffects";
 import NavJumpModal from "./NavJumpModal";
 
-const MinimalNavbar = ({ bgTheme = "dark", onCycleTheme }) => {
+const Navbar = ({ bgTheme = "dark", onCycleTheme }) => {
   const { portfolio } = usePortfolio();
   const { loading: statsLoading, refreshStats } = useLiveStats();
   const { personalInfo } = portfolio;
@@ -81,4 +81,4 @@ const MinimalNavbar = ({ bgTheme = "dark", onCycleTheme }) => {
   );
 };
 
-export default MinimalNavbar;
+export default Navbar;

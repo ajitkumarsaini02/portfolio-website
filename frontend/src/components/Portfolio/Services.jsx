@@ -29,7 +29,7 @@ const SERVICES = [
   },
 ];
 
-const MinimalServices = () => {
+const Services = () => {
   return (
     <section id="services" className="mp-section">
       <motion.div
@@ -65,4 +65,4 @@ const MinimalServices = () => {
   );
 };
 
-export default MinimalServices;
+export default Services;

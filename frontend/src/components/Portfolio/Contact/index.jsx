@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { MessageCircle, Send } from "lucide-react";
-import { useContactForm } from "../../Contact/useContactForm";
+import { useContactForm } from "./useContactForm";
 import { usePortfolio } from "../../../context/PortfolioContext";
 import ContactInfoCard from "./ContactInfoCard";
 
-const MinimalContact = () => {
+const Contact = () => {
   const { portfolio } = usePortfolio();
   const { personalInfo } = portfolio;
   const { formData, submitted, error, loading, handleChange, handleSubmit } = useContactForm();
@@ -58,4 +58,4 @@ const MinimalContact = () => {
   );
 };
 
-export default MinimalContact;
+export default Contact;

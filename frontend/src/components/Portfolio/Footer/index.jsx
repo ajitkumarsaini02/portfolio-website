@@ -3,7 +3,7 @@ import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { usePortfolio } from "../../../context/PortfolioContext";
 import { QUICK_LINKS, getConnectLinks } from "./footerConfig";
 
-const MinimalFooter = () => {
+const Footer = () => {
   const { portfolio } = usePortfolio();
   const { personalInfo } = portfolio;
   const connectLinks = getConnectLinks(personalInfo);
@@ -64,4 +64,4 @@ const MinimalFooter = () => {
   );
 };
 
-export default MinimalFooter;
+export default Footer;

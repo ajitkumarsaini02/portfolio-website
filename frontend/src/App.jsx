@@ -3,17 +3,17 @@ import { LiveStatsProvider } from "./context/LiveStatsContext";
 import { PortfolioProvider } from "./context/PortfolioContext";
 import { usePortfolioRouting } from "./hooks/usePortfolioRouting";
 import { useAnalyticsTracker } from "./hooks/useAnalyticsTracker";
-import MinimalNavbar from "./components/Minimal/MinimalNavbar";
-import MinimalHero from "./components/Minimal/MinimalHero";
-import MinimalAbout from "./components/Minimal/MinimalAbout";
-import MinimalServices from "./components/Minimal/MinimalServices";
-import MinimalProjects from "./components/Minimal/MinimalProjects";
-import MinimalExperience from "./components/Minimal/MinimalExperience";
-import MinimalCertifications from "./components/Minimal/MinimalCertifications";
-import MinimalWorkflow from "./components/Minimal/MinimalWorkflow";
-import MinimalFaq from "./components/Minimal/MinimalFaq";
-import MinimalContact from "./components/Minimal/MinimalContact";
-import MinimalFooter from "./components/Minimal/MinimalFooter";
+import Navbar from "./components/Portfolio/Navbar";
+import Hero from "./components/Portfolio/Hero";
+import About from "./components/Portfolio/About";
+import Services from "./components/Portfolio/Services";
+import Projects from "./components/Portfolio/Projects";
+import Experience from "./components/Portfolio/Experience";
+import Certifications from "./components/Portfolio/Certifications";
+import Workflow from "./components/Portfolio/Workflow";
+import Faq from "./components/Portfolio/Faq";
+import Contact from "./components/Portfolio/Contact";
+import Footer from "./components/Portfolio/Footer";
 import CertificationsPage from "./pages/CertificationsPage";
 import AdminDashboard from "./pages/AdminDashboard";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -44,7 +44,7 @@ const App = () => {
         {isAdminPage ? (
           <>
             <AdminDashboard onBackToHome={navigateToHome} bgTheme={bgTheme} onToggleTheme={toggleTheme} />
-            <MinimalFooter />
+            <Footer />
           </>
         ) : isCertificatesPage ? (
           <>
@@ -53,28 +53,28 @@ const App = () => {
               toggleTheme={toggleTheme}
               onBackToHome={navigateToHome}
             />
-            <MinimalFooter />
+            <Footer />
           </>
         ) : isNotFound ? (
           <>
             <NotFoundPage onBackToHome={navigateToHome} />
-            <MinimalFooter />
+            <Footer />
           </>
         ) : (
           <>
-            <MinimalNavbar bgTheme={bgTheme} onCycleTheme={toggleTheme} />
+            <Navbar bgTheme={bgTheme} onCycleTheme={toggleTheme} />
             <main>
-              <MinimalHero />
-              <MinimalAbout />
-              <MinimalServices />
-              <MinimalProjects />
-              <MinimalExperience />
-              <MinimalCertifications />
-              <MinimalWorkflow />
-              <MinimalFaq />
-              <MinimalContact />
+              <Hero />
+              <About />
+              <Services />
+              <Projects />
+              <Experience />
+              <Certifications />
+              <Workflow />
+              <Faq />
+              <Contact />
             </main>
-            <MinimalFooter />
+            <Footer />
           </>
         )}
       </div>

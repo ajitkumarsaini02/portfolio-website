@@ -4,7 +4,7 @@ import { GraduationCap } from "lucide-react";
 import { usePortfolio } from "../../../context/PortfolioContext";
 import ExperienceItem from "./ExperienceItem";
 
-const MinimalExperience = () => {
+const Experience = () => {
   const { portfolio } = usePortfolio();
   const { experience, education } = portfolio;
 
@@ -56,4 +56,4 @@ const MinimalExperience = () => {
   );
 };
 
-export default MinimalExperience;
+export default Experience;
