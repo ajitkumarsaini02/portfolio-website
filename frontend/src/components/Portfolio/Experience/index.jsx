@@ -37,9 +37,9 @@ const Experience = () => {
           <h2 className="mp-section-title">Experience</h2>
         </div>
 
-        <div className="mp-timeline">
+        <div className="mp-edu-list">
           {TIMELINE_ITEMS.map((item, idx) => (
-            <ExperienceItem key={`${item.title}-${idx}`} item={item} side={idx % 2 === 0 ? "left" : "right"} />
+            <ExperienceItem key={`${item.title}-${idx}`} item={item} index={idx} />
           ))}
         </div>
       </motion.div>

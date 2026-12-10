@@ -1,33 +1,19 @@
 import React from "react";
-import { Building2, Calendar, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-const ExperienceItem = ({ item, side }) => (
-  <div className={`mp-timeline-item mp-timeline-item--${side}`}>
-    <span className="mp-timeline-dot" aria-hidden="true" />
-    <div className="mp-timeline-card">
-      {item.badge && <span className="mp-timeline-badge">{item.badge}</span>}
-      <h3 className="mp-timeline-role">{item.title}</h3>
-      <div className="mp-timeline-meta">
-        <span className="mp-timeline-meta-item">
-          <Building2 size={12} />
-          <span>{item.org}</span>
-        </span>
-        <span className="mp-timeline-meta-item">
-          <Calendar size={12} />
-          <span>{item.period}</span>
-        </span>
-      </div>
-
-      {item.summary && <p className="mp-timeline-desc">{item.summary}</p>}
-
+const ExperienceItem = ({ item, index }) => (
+  <div className="mp-edu-row">
+    <span className="mp-edu-idx">{String(index + 1).padStart(2, "0")}</span>
+    <div className="mp-edu-main">
+      <h3 className="mp-edu-degree">{item.title}</h3>
+      <p className="mp-edu-inst">{item.org}</p>
       {item.bullets?.length > 0 && (
-        <ul className="mp-timeline-bullets">
+        <ul className="mp-timeline-bullets" style={{ marginTop: "8px" }}>
           {item.bullets.map((point, i) => (
             <li key={i}>{point}</li>
           ))}
         </ul>
       )}
-
       {item.links?.length > 0 && (
         <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", marginTop: "10px" }}>
           {item.links.map((lnk) => (
@@ -38,6 +24,10 @@ const ExperienceItem = ({ item, side }) => (
           ))}
         </div>
       )}
+    </div>
+    <div className="mp-edu-meta">
+      <span className="mp-edu-period">{item.period}</span>
+      {item.badge && <span className="mp-edu-score">{item.badge}</span>}
     </div>
   </div>
 );
