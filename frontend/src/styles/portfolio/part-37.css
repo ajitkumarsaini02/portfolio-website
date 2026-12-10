@@ -1,4 +1,4 @@
-/* Frosted Glassmorphism across cards & surfaces */
+/* Liquid-Glass Surfaces for Cards & Containers */
 .mp-service-card,
 .mp-project-card,
 .mp-timeline-card,
@@ -17,11 +17,23 @@
 .mp-about-skill-chip,
 .mp-social-btn,
 .mp-app .glass-card {
-  background: rgba(18, 18, 22, 0.56) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-  border-color: rgba(255, 255, 255, 0.11);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.025) 48%, rgba(16, 16, 22, 0.48) 100%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 14px 36px rgba(0, 0, 0, 0.34);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease, background 0.22s ease;
+}
+
+.mp-service-card:hover,
+.mp-project-card:hover,
+.mp-timeline-card:hover,
+.mp-post-card:hover,
+.mp-workflow-card:hover,
+.mp-faq-card:hover,
+.mp-about-profile-cell:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 18px 44px rgba(0, 0, 0, 0.42);
 }
 
 [data-bg-theme="light"] .mp-service-card,
@@ -42,9 +54,9 @@
 [data-bg-theme="light"] .mp-about-skill-chip,
 [data-bg-theme="light"] .mp-social-btn,
 [data-bg-theme="light"] .mp-app .glass-card {
-  background: rgba(255, 255, 255, 0.66) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  backdrop-filter: blur(14px) saturate(150%);
-  border-color: rgba(6, 78, 59, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 24px rgba(6, 78, 59, 0.07);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.54) 100%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 30px rgba(6, 78, 59, 0.08);
 }

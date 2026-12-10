@@ -1,0 +1,32 @@
+/* Liquid-Glass Navbar, Pills, Secondary Buttons & Modals */
+.mp-nav-links,
+.mp-hero-cta-secondary,
+.mp-jump-btn,
+.mp-theme-btn,
+.mp-pill-badge,
+.mp-filter-btn,
+.mp-admin-tabs,
+.mp-modal,
+.mp-jump-modal {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(20, 20, 26, 0.56) 100%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  backdrop-filter: blur(18px) saturate(175%);
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+[data-bg-theme="light"] .mp-nav-links,
+[data-bg-theme="light"] .mp-hero-cta-secondary,
+[data-bg-theme="light"] .mp-jump-btn,
+[data-bg-theme="light"] .mp-theme-btn,
+[data-bg-theme="light"] .mp-pill-badge,
+[data-bg-theme="light"] .mp-filter-btn,
+[data-bg-theme="light"] .mp-admin-tabs,
+[data-bg-theme="light"] .mp-modal,
+[data-bg-theme="light"] .mp-jump-modal {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(240, 247, 244, 0.62) 100%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  backdrop-filter: blur(18px) saturate(175%);
+  border-color: rgba(6, 78, 59, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 8px 24px rgba(6, 78, 59, 0.07);
+}
