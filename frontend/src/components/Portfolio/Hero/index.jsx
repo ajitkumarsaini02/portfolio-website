@@ -78,14 +78,6 @@ const Hero = () => {
               ))}
             </div>
           </div>
-
-          <div className="mp-portrait-card">
-            <div className="mp-portrait-img-wrap">
-              <img src={personalInfo.photoPath} alt={personalInfo.name} className="mp-portrait-img" />
-            </div>
-            <div className="mp-portrait-role">{personalInfo.name} / PRE-FINAL (3RD YR) B.TECH CSE ({personalInfo.cgpa})</div>
-            <div className="mp-portrait-sub">ABES ENGINEERING COLLEGE &bull; MERN &amp; DSA</div>
-          </div>
         </motion.div>
       </div>
     </section>
