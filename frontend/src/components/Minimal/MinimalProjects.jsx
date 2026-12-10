@@ -5,11 +5,16 @@ import { usePortfolio } from "../../context/PortfolioContext";
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-const FILTERS = [
-  { id: "all", label: "All Projects" },
-  { id: "fullstack", label: "Full-Stack" },
-  { id: "frontend", label: "Frontend" },
-];
+const CATEGORY_LABELS = {
+  fullstack: "Full-Stack",
+  frontend: "Frontend",
+  backend: "Backend / API",
+  "ai-ml": "AI / ML",
+  mobile: "Mobile App",
+  "dsa-systems": "DSA / Systems",
+  devops: "DevOps / Cloud",
+  "open-source": "Open Source",
+};
 
 const MinimalProjects = () => {
   const { portfolio } = usePortfolio();
@@ -17,6 +22,14 @@ const MinimalProjects = () => {
   const [filter, setFilter] = useState("all");
   const [selectedProject, setSelectedProject] = useState(null);
   const [uptimeMap, setUptimeMap] = useState({});
+
+  const FILTERS = [
+    { id: "all", label: "All Projects" },
+    ...Array.from(new Set(ALL_PROJECTS.map((p) => p.category).filter(Boolean))).map((cat) => ({
+      id: cat,
+      label: CATEGORY_LABELS[cat] || cat,
+    })),
+  ];
 
   useEffect(() => {
     fetch(`${API_BASE}/api/uptime`)

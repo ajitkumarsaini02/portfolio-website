@@ -198,6 +198,12 @@ const AdminPortfolioEditor = ({ token, apiBase }) => {
             >
               <option value="fullstack">Full-Stack</option>
               <option value="frontend">Frontend</option>
+              <option value="backend">Backend / API</option>
+              <option value="ai-ml">AI / ML</option>
+              <option value="mobile">Mobile App</option>
+              <option value="dsa-systems">DSA / Systems</option>
+              <option value="devops">DevOps / Cloud</option>
+              <option value="open-source">Open Source</option>
             </select>
           </div>
           <div className="mp-cms-field mp-cms-field--full">
