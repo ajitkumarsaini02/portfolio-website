@@ -11,9 +11,9 @@ const RINGS = [
 
 const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hoverBoost, isLight }) => {
   ctx.clearRect(0, 0, w, h);
-  const lineRgb = isLight ? "6, 78, 59" : "255, 255, 255";
-  const glassRgb = isLight ? "167, 243, 208" : "235, 245, 255";
-  const accentRgb = isLight ? "5, 150, 105" : "224, 90, 71";
+  const lineRgb = isLight ? "37, 99, 235" : "56, 189, 248";
+  const glassRgb = isLight ? "96, 165, 250" : "147, 197, 253";
+  const accentRgb = isLight ? "29, 78, 216" : "59, 130, 246";
   const scrollShift = (window.scrollY || 0) * 0.00045;
   const cx = (w > 860 ? w * 0.72 : w * 0.5) + mouseX * 30;
   const cy = h * 0.5 + mouseY * 24;
