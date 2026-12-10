@@ -11,3 +11,35 @@
   position: relative;
   z-index: 1;
 }
+
+.mp-hero-footer-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  gap: 28px 40px;
+  width: 100%;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--mp-border);
+}
+
+.mp-hero-footer-meta span {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--mp-text-muted);
+  margin-bottom: 4px;
+}
+
+.mp-hero-footer-meta strong {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--mp-text);
+}
+
+@media (max-width: 720px) {
+  .mp-hero-footer-meta {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

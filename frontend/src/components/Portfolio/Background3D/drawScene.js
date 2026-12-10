@@ -1,61 +1,69 @@
-import { ICO_VERTS, ICO_EDGES, OCTA_VERTS, OCTA_EDGES, createOrbitalRing, rotate3D, project3D } from "./geometry3d";
+import { buildGeodesicSphere, createOrbitalRing, rotate3D, project3D } from "./geometry3d";
 
-const RING_1 = createOrbitalRing(1.38, 56, 1.05, 0.35);
-const RING_2 = createOrbitalRing(1.62, 64, -0.75, -0.45);
-const STARS = Array.from({ length: 28 }, (_, i) => [
-  Math.sin(i * 12.9898) * 1.9,
-  Math.cos(i * 78.233) * 1.35,
-  Math.sin(i * 45.164) * 1.2,
-]);
+const SPHERE = buildGeodesicSphere();
+const RING_1 = createOrbitalRing(1.26, 72, 1.12, 0.28);
+const RING_2 = createOrbitalRing(1.38, 72, -0.82, -0.38);
+const LIGHT_DIR = [0.55, -0.65, 0.52];
 
-const drawWire = (ctx, verts, edges, cx, cy, scale, ax, ay, rgb, accentRgb, baseAlpha) => {
-  const proj = verts.map((v) => project3D(rotate3D(v, ax, ay), cx, cy, scale));
-  edges.forEach(([a, b]) => {
-    const p1 = proj[a], p2 = proj[b];
-    const depth = Math.max(0.15, ((p1.z + p2.z) * 0.5 + 1.2) / 2.4);
-    ctx.strokeStyle = `rgba(${rgb}, ${(baseAlpha * depth).toFixed(3)})`;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(p1.x, p1.y);
-    ctx.lineTo(p2.x, p2.y);
-    ctx.stroke();
-  });
-  proj.forEach((p) => {
-    ctx.fillStyle = `rgba(${accentRgb}, ${(baseAlpha * 1.45).toFixed(3)})`;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 1.9 * p.factor, 0, Math.PI * 2);
-    ctx.fill();
-  });
+const drawOrbitalArc = (ctx, ring, cx, cy, scale, ax, ay, color) => {
+  const proj = ring.map((v) => project3D(rotate3D(v, ax, ay), cx, cy, scale));
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  proj.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+  ctx.closePath();
+  ctx.stroke();
 };
 
 const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, isLight }) => {
   ctx.clearRect(0, 0, w, h);
   const lineRgb = isLight ? "6, 78, 59" : "255, 255, 255";
-  const accentRgb = isLight ? "5, 150, 105" : "224, 90, 71";
-  const scrollShift = (window.scrollY || 0) * 0.0007;
-  const cx = w > 860 ? w * 0.76 : w * 0.5;
+  const scrollShift = (window.scrollY || 0) * 0.0005;
+  const cx = w > 860 ? w * 0.74 : w * 0.5;
   const cy = h * 0.5;
-  const scale = Math.min(w, h) * (w > 860 ? 0.25 : 0.28);
-  const ax = angleX + mouseY + scrollShift;
-  const ay = angleY + mouseX;
+  const scale = Math.min(w, h) * (w > 860 ? 0.39 : 0.34);
+  const ax = angleX + mouseY * 0.6 + scrollShift;
+  const ay = angleY + mouseX * 0.6;
 
-  [RING_1, RING_2].forEach((ring, idx) => {
-    const proj = ring.map((v) => project3D(rotate3D(v, ax * 0.8, ay * (idx ? -0.9 : 1.1)), cx, cy, scale));
-    ctx.strokeStyle = `rgba(${lineRgb}, ${isLight ? 0.11 : 0.08})`;
-    ctx.lineWidth = 1;
+  drawOrbitalArc(ctx, RING_1, cx, cy, scale, ax * 0.7, ay * 0.9, `rgba(${lineRgb}, ${isLight ? 0.14 : 0.14})`);
+  drawOrbitalArc(ctx, RING_2, cx, cy, scale, -ax * 0.6, ay * 0.75, `rgba(${lineRgb}, ${isLight ? 0.08 : 0.07})`);
+
+  const rotated = SPHERE.verts.map((v) => rotate3D(v, ax, ay));
+  const projected = rotated.map((v) => project3D(v, cx, cy, scale));
+
+  const visibleFaces = SPHERE.faces
+    .map(([a, b, c]) => {
+      const va = rotated[a], vb = rotated[b], vc = rotated[c];
+      const ux = vb[0] - va[0], uy = vb[1] - va[1], uz = vb[2] - va[2];
+      const vx = vc[0] - va[0], vy = vc[1] - va[1], vz = vc[2] - va[2];
+      const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      const nLen = Math.hypot(nx, ny, nz) || 1;
+      const dotView = nz / nLen;
+      if (dotView <= -0.05) return null;
+      const dotLight = Math.max(0, (nx * LIGHT_DIR[0] + ny * LIGHT_DIR[1] + nz * LIGHT_DIR[2]) / nLen);
+      const zAvg = (va[2] + vb[2] + vc[2]) / 3;
+      return { a, b, c, zAvg, dotLight };
+    })
+    .filter(Boolean)
+    .sort((f1, f2) => f1.zAvg - f2.zAvg);
+
+  visibleFaces.forEach(({ a, b, c, dotLight }) => {
+    const pa = projected[a], pb = projected[b], pc = projected[c];
+    const spec = Math.pow(dotLight, 3.2);
+    const fillAlpha = isLight ? 0.015 + spec * 0.14 : 0.01 + spec * 0.24;
+    const edgeAlpha = isLight ? 0.08 + dotLight * 0.14 : 0.06 + dotLight * 0.16;
+
     ctx.beginPath();
-    proj.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+    ctx.moveTo(pa.x, pa.y);
+    ctx.lineTo(pb.x, pb.y);
+    ctx.lineTo(pc.x, pc.y);
     ctx.closePath();
+
+    ctx.fillStyle = `rgba(${lineRgb}, ${fillAlpha.toFixed(3)})`;
+    ctx.fill();
+    ctx.strokeStyle = `rgba(${lineRgb}, ${edgeAlpha.toFixed(3)})`;
+    ctx.lineWidth = 0.85;
     ctx.stroke();
-  });
-
-  drawWire(ctx, ICO_VERTS, ICO_EDGES, cx, cy, scale, ax, ay, lineRgb, accentRgb, isLight ? 0.22 : 0.18);
-  drawWire(ctx, OCTA_VERTS, OCTA_EDGES, cx, cy, scale, -ax * 1.2, -ay * 1.3, accentRgb, accentRgb, isLight ? 0.32 : 0.28);
-
-  STARS.forEach((s) => {
-    const p = project3D(rotate3D(s, ax * 0.3, ay * 0.4), w * 0.5, cy, Math.max(w, h) * 0.35);
-    ctx.fillStyle = `rgba(${lineRgb}, ${isLight ? 0.16 : 0.14})`;
-    ctx.fillRect(p.x, p.y, 1.8, 1.8);
   });
 };
 

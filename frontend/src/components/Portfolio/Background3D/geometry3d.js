@@ -5,32 +5,41 @@ const normalize = ([x, y, z]) => {
   return [x / len, y / len, z / len];
 };
 
-const ICO_VERTS = [
+const BASE_VERTS = [
   [-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0],
   [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI],
   [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1],
 ].map(normalize);
 
-const ICO_EDGES = [
-  [0, 11], [0, 5], [0, 1], [0, 7], [0, 10],
-  [1, 5], [5, 11], [11, 10], [10, 7], [7, 1],
-  [3, 9], [3, 4], [3, 2], [3, 6], [3, 8],
-  [4, 9], [9, 8], [8, 6], [6, 2], [2, 4],
-  [1, 9], [5, 4], [11, 2], [10, 6], [7, 8],
-  [9, 5], [4, 11], [2, 10], [6, 7], [8, 1],
+const BASE_FACES = [
+  [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+  [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+  [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+  [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
 ];
 
-const OCTA_VERTS = [
-  [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1],
-].map(([x, y, z]) => [x * 0.56, y * 0.56, z * 0.56]);
+// Subdivide once into an 80-face geodesic sphere
+const buildGeodesicSphere = () => {
+  const verts = [...BASE_VERTS];
+  const midCache = new Map();
+  const getMid = (i1, i2) => {
+    const key = i1 < i2 ? `${i1}_${i2}` : `${i2}_${i1}`;
+    if (midCache.has(key)) return midCache.get(key);
+    const v1 = verts[i1], v2 = verts[i2];
+    const idx = verts.length;
+    verts.push(normalize([(v1[0] + v2[0]) / 2, (v1[1] + v2[1]) / 2, (v1[2] + v2[2]) / 2]));
+    midCache.set(key, idx);
+    return idx;
+  };
+  const faces = [];
+  BASE_FACES.forEach(([a, b, c]) => {
+    const ab = getMid(a, b), bc = getMid(b, c), ca = getMid(c, a);
+    faces.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]);
+  });
+  return { verts, faces };
+};
 
-const OCTA_EDGES = [
-  [0, 2], [0, 3], [0, 4], [0, 5],
-  [1, 2], [1, 3], [1, 4], [1, 5],
-  [2, 4], [4, 3], [3, 5], [5, 2],
-];
-
-const createOrbitalRing = (radius, count = 48, tiltX = 0.5, tiltZ = 0.3) => {
+const createOrbitalRing = (radius, count = 72, tiltX = 0.5, tiltZ = 0.3) => {
   const pts = [];
   for (let i = 0; i < count; i++) {
     const a = (i / count) * Math.PI * 2;
@@ -48,14 +57,12 @@ const rotate3D = ([x, y, z], ax, ay) => {
   const x1 = x * cosY - z * sinY;
   const z1 = x * sinY + z * cosY;
   const cosX = Math.cos(ax), sinX = Math.sin(ax);
-  const y2 = y * cosX - z1 * sinX;
-  const z2 = y * sinX + z1 * cosX;
-  return [x1, y2, z2];
+  return [x1, y * cosX - z1 * sinX, y * sinX + z1 * cosX];
 };
 
-const project3D = ([x, y, z], cx, cy, scale, fov = 3.2) => {
+const project3D = ([x, y, z], cx, cy, scale, fov = 3.4) => {
   const factor = fov / (fov - z);
-  return { x: cx + x * scale * factor, y: cy + y * scale * factor, z, factor };
+  return { x: cx + x * scale * factor, y: cy + y * scale * factor, z };
 };
 
-export { ICO_VERTS, ICO_EDGES, OCTA_VERTS, OCTA_EDGES, createOrbitalRing, rotate3D, project3D };
+export { buildGeodesicSphere, createOrbitalRing, rotate3D, project3D };

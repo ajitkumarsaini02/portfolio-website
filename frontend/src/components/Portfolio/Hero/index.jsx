@@ -67,8 +67,6 @@ const Hero = () => {
               </a>
             </div>
 
-            <div className="mp-hero-meta">GHAZIABAD, IN &nbsp;/&nbsp; REMOTE WORLDWIDE &nbsp;/&nbsp; UTC+5:30</div>
-
             <div className="mp-social-row">
               {socials.map(({ label, href, icon: Icon }) => (
                 <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="mp-social-btn" aria-label={label}>
@@ -76,6 +74,12 @@ const Hero = () => {
                   <span className="mp-social-label">{label}</span>
                 </a>
               ))}
+            </div>
+
+            <div className="mp-hero-footer-meta">
+              <div><span>LOCATION</span><strong>Ghaziabad, India</strong></div>
+              <div><span>EDUCATION</span><strong>B.Tech CSE &middot; ABES Engineering College</strong></div>
+              <div><span>STATUS</span><strong>Pre-final (3rd Year) Undergraduate</strong></div>
             </div>
           </div>
         </motion.div>
