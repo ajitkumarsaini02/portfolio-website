@@ -1,6 +1,6 @@
 const MONITORED_PROJECTS = [
   { id: "codetrack", name: "CodeTrack", url: "https://codetrack-rho.vercel.app" },
-  { id: "portfolio", name: "Portfolio Website", url: "https://ajit-kumar-saini-portfolio.vercel.app" },
+  { id: "portfolio", name: "Portfolio Website", url: "https://ajitkumarsaini.vercel.app" },
 ];
 
 let uptimeCache = {

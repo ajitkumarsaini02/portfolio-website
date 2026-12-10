@@ -18,7 +18,7 @@ const portfolioSeed = {
       leetcode: "https://leetcode.com/u/ajitkumarsaini02",
       codechef: "https://www.codechef.com/users/ajitsaini94",
       codeforces: "https://codeforces.com/profile/ajitkumarsaini02",
-      portfolio: "https://ajit-kumar-saini-portfolio.vercel.app/",
+      portfolio: "https://ajitkumarsaini.vercel.app/",
       geeksforgeeks: "https://www.geeksforgeeks.org/profile/ajitkumarsaini02?tab=activity",
     },
   },
@@ -209,7 +209,7 @@ const portfolioSeed = {
       tech: ["React.js", "Vite", "Node.js", "MongoDB", "Framer Motion"],
       links: {
         github: "https://github.com/ajitkumarsaini02/portfolio-website",
-        demo: "https://ajit-kumar-saini-portfolio.vercel.app/",
+        demo: "https://ajitkumarsaini.vercel.app/",
       },
     },
     {

@@ -1,6 +1,6 @@
 # Ajit Kumar Saini — Developer Portfolio (React + Vite)
 
-[![Live Site](https://img.shields.io/badge/Live_Portfolio-Vercel-black?style=for-the-badge&logo=vercel)](https://ajit-kumar-saini-portfolio.vercel.app/)
+[![Live Site](https://img.shields.io/badge/Live_Portfolio-Vercel-black?style=for-the-badge&logo=vercel)](https://ajitkumarsaini.vercel.app/)
 [![React](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.js.org/)
 [![Vite](https://img.shields.io/badge/Vite_6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion/)
@@ -136,7 +136,7 @@ src/
 ## 👤 Author
 
 **Ajit Kumar Saini**
-- Portfolio: [ajit-kumar-saini-portfolio.vercel.app](https://ajit-kumar-saini-portfolio.vercel.app/)
+- Portfolio: [ajitkumarsaini.vercel.app](https://ajitkumarsaini.vercel.app/)
 - LinkedIn: [linkedin.com/in/ajit-kumar-saini](https://www.linkedin.com/in/ajit-kumar-saini/)
 - GitHub: [@ajitkumarsaini02](https://github.com/ajitkumarsaini02)
 - LeetCode: [@ajitkumarsaini02](https://leetcode.com/u/ajitkumarsaini02/)

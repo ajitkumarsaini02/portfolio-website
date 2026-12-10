@@ -16,7 +16,7 @@ const personalInfo = {
     leetcode: "https://leetcode.com/u/ajitkumarsaini02",
     codechef: "https://www.codechef.com/users/ajitsaini94",
     codeforces: "https://codeforces.com/profile/ajitkumarsaini02",
-    portfolio: "https://ajit-kumar-saini-portfolio.vercel.app/",
+    portfolio: "https://ajitkumarsaini.vercel.app/",
     geeksforgeeks: "https://www.geeksforgeeks.org/profile/ajitkumarsaini02?tab=activity",
   },
   roles: [

@@ -19,7 +19,7 @@ const sendReplyEmail = async ({ to, name, subject, replyText }) => {
 
   const safeName = escapeHtml(name || "there");
   const safeReply = escapeHtml(replyText).replace(/\n/g, "<br/>");
-  const portfolioUrl = process.env.CLIENT_URL || "https://ajit-kumar-saini-portfolio.vercel.app/";
+  const portfolioUrl = process.env.CLIENT_URL || "https://ajitkumarsaini.vercel.app/";
 
   const html = wrapEmailShell({
     badge: "DIRECT REPLY",

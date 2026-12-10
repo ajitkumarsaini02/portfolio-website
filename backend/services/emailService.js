@@ -79,7 +79,7 @@ const sendContactEmails = async ({ name, email, subject, message }) => {
   const safeMessage = escapeHtml(message).replace(/\n/g, "<br/>");
   const timestamp = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
   const replyUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(`Re: ${subject || "Portfolio Inquiry"}`)}`;
-  const portfolioUrl = process.env.CLIENT_URL || "https://ajit-kumar-saini-portfolio.vercel.app/";
+  const portfolioUrl = process.env.CLIENT_URL || "https://ajitkumarsaini.vercel.app/";
 
   const ownerHtml = wrapEmailShell({
     badge: "NEW INQUIRY",

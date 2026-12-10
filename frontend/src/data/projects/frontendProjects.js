@@ -36,7 +36,7 @@ const frontendProjects = [
     tech: ["React.js", "Vite", "Modern CSS", "HTML5 Canvas", "Lucide Icons"],
     links: {
       github: "https://github.com/ajitkumarsaini02/portfolio-website",
-      demo: "https://ajit-kumar-saini-portfolio.vercel.app/",
+      demo: "https://ajitkumarsaini.vercel.app/",
     },
   },
   {
