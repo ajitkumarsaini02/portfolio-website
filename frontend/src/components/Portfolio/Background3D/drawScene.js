@@ -26,7 +26,7 @@ const drawRing = (ctx, ring, cx, cy, scale, ax, ay, lineRgb, topAlpha, sideAlpha
 
 const drawBackground3DScene = (ctx, { w, h, angleX, angleY, mouseX, mouseY, hoverBoost, isLight }) => {
   ctx.clearRect(0, 0, w, h);
-  const lineRgb = isLight ? "6, 78, 59" : "255, 255, 255";
+  const lineRgb = isLight ? "18, 18, 22" : "255, 255, 255";
   const scrollShift = (window.scrollY || 0) * 0.0005;
   const isMobile = w <= 560, isTablet = w > 560 && w <= 960;
   const cx = (isMobile ? w * 0.5 : isTablet ? w * 0.68 : w * 0.72) + mouseX * (isMobile ? 8 : 18);

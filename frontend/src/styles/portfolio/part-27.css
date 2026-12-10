@@ -51,9 +51,9 @@
 }
 
 [data-bg-theme="light"] .mp-admin-login-grid {
-  background: linear-gradient(135deg, #064e3b 0%, #065f46 58%, #047857 100%);
-  border-color: rgba(6, 78, 59, 0.25);
-  box-shadow: 0 24px 60px rgba(6, 78, 59, 0.16);
+  background: linear-gradient(135deg, #111114 0%, #1a1a20 58%, #222229 100%);
+  border-color: rgba(15, 15, 18, 0.16);
+  box-shadow: 0 24px 60px rgba(15, 15, 18, 0.14);
 }
 
 .mp-admin-login-pill {
@@ -71,9 +71,9 @@
 }
 
 [data-bg-theme="light"] .mp-admin-login-pill {
-  background: rgba(255, 255, 255, 0.14);
-  color: #a7f3d0;
-  border-color: rgba(167, 243, 208, 0.35);
+  background: rgba(224, 90, 71, 0.16);
+  color: #fca599;
+  border-color: rgba(224, 90, 71, 0.35);
 }
 
 .mp-admin-login-title {

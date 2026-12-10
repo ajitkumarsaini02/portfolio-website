@@ -68,7 +68,7 @@
 }
 
 [data-bg-theme="light"] .mp-admin-login-submit {
-  background: #064e3b;
+  background: #111114;
 }
 
 .mp-admin-login-submit:hover:not(:disabled) {

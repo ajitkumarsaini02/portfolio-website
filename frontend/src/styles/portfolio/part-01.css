@@ -27,19 +27,19 @@
 
 [data-bg-theme="light"] {
   color-scheme: light;
-  --mp-bg: #f0f7f4;
+  --mp-bg: #f7f7f8;
   --mp-surface: #ffffff;
-  --mp-surface-elevated: #e4f1eb;
-  --mp-surface-hover: #d5eae0;
-  --mp-nav-bg: rgba(240, 247, 244, 0.9);
-  --mp-border: rgba(6, 78, 59, 0.12);
-  --mp-border-hover: rgba(5, 150, 105, 0.35);
-  --mp-text: #062c22;
-  --mp-text-secondary: #335c50;
-  --mp-text-muted: #5c8276;
-  --mp-accent: #059669;
-  --mp-accent-soft: rgba(5, 150, 105, 0.12);
-  --mp-btn-bg: #064e3b;
+  --mp-surface-elevated: #efeff2;
+  --mp-surface-hover: #e6e6eb;
+  --mp-nav-bg: rgba(247, 247, 248, 0.88);
+  --mp-border: rgba(15, 15, 18, 0.10);
+  --mp-border-hover: rgba(217, 74, 56, 0.42);
+  --mp-text: #0f0f12;
+  --mp-text-secondary: #52525b;
+  --mp-text-muted: #71717a;
+  --mp-accent: #d94a38;
+  --mp-accent-soft: rgba(217, 74, 56, 0.11);
+  --mp-btn-bg: #111114;
   --mp-btn-text: #ffffff;
 }
 
@@ -85,7 +85,7 @@ body {
 }
 
 [data-bg-theme="light"] .mp-nav-wrapper {
-  background: rgba(240, 247, 244, 0.86);
+  background: rgba(247, 247, 248, 0.86);
 }
 
 .mp-nav-wrapper.scrolled {

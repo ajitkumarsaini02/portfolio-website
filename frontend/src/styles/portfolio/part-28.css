@@ -1,5 +1,5 @@
 [data-bg-theme="light"] .mp-admin-login-title span {
-  color: #6ee7b7;
+  color: #e05a47;
 }
 
 .mp-admin-login-sub {
@@ -11,7 +11,7 @@
 }
 
 [data-bg-theme="light"] .mp-admin-login-sub {
-  color: rgba(236, 253, 245, 0.86);
+  color: rgba(244, 244, 245, 0.82);
 }
 
 .mp-admin-login-features {
@@ -33,7 +33,7 @@
 }
 
 [data-bg-theme="light"] .mp-admin-login-features li {
-  color: #ecfdf5;
+  color: #f4f4f5;
 }
 
 .mp-admin-login-feat-icon {
@@ -49,8 +49,8 @@
 }
 
 [data-bg-theme="light"] .mp-admin-login-feat-icon {
-  background: rgba(167, 243, 208, 0.16);
-  color: #6ee7b7;
+  background: rgba(224, 90, 71, 0.16);
+  color: #e05a47;
 }
 
 .mp-admin-login-note {
@@ -61,7 +61,7 @@
 }
 
 [data-bg-theme="light"] .mp-admin-login-note {
-  color: rgba(209, 250, 229, 0.72);
+  color: rgba(212, 212, 216, 0.72);
 }
 
 .mp-admin-login-card {
