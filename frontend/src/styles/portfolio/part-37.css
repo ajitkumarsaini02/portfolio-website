@@ -11,8 +11,8 @@
 .mp-workflow-card,
 .mp-faq-card,
 .mp-principle-card,
-.mp-about-metrics-strip,
-.mp-about-profiles-grid,
+.mp-about-metric-cell,
+.mp-about-profile-cell,
 .mp-about-portrait-frame,
 .mp-about-skill-chip,
 .mp-social-btn,
@@ -31,6 +31,7 @@
 .mp-post-card:hover,
 .mp-workflow-card:hover,
 .mp-faq-card:hover,
+.mp-about-metric-cell:hover,
 .mp-about-profile-cell:hover {
   border-color: rgba(255, 255, 255, 0.26);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 18px 44px rgba(0, 0, 0, 0.42);
@@ -48,8 +49,8 @@
 [data-bg-theme="light"] .mp-workflow-card,
 [data-bg-theme="light"] .mp-faq-card,
 [data-bg-theme="light"] .mp-principle-card,
-[data-bg-theme="light"] .mp-about-metrics-strip,
-[data-bg-theme="light"] .mp-about-profiles-grid,
+[data-bg-theme="light"] .mp-about-metric-cell,
+[data-bg-theme="light"] .mp-about-profile-cell,
 [data-bg-theme="light"] .mp-about-portrait-frame,
 [data-bg-theme="light"] .mp-about-skill-chip,
 [data-bg-theme="light"] .mp-social-btn,

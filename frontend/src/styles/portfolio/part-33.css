@@ -7,18 +7,13 @@
 .mp-about-metrics-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border: 1px solid var(--mp-border);
-  background: var(--mp-surface);
+  gap: 14px;
   margin-bottom: 40px;
 }
 
 .mp-about-metric-cell {
   padding: 20px 18px;
-  border-right: 1px solid var(--mp-border);
-}
-
-.mp-about-metric-cell:last-child {
-  border-right: none;
+  border-radius: 14px;
 }
 
 .mp-about-metric-label {
