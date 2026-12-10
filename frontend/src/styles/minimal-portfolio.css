@@ -2588,17 +2588,17 @@ body {
 
 .mp-admin-login-input-icon {
   position: absolute;
-  left: 13px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--mp-text-muted);
   pointer-events: none;
+  z-index: 1;
 }
 
-.mp-admin-login-input {
+.mp-app .form-input.mp-admin-login-input {
   width: 100%;
-  padding-left: 38px !important;
-  padding-right: 40px !important;
+  padding: 11px 42px 11px 40px !important;
 }
 
 .mp-admin-login-eye {
