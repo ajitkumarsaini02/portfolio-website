@@ -1,0 +1,28 @@
+.recruiter-cert-item span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+  .recruiter-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .recruiter-projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .recruiter-main {
+    padding-top: 92px;
+  }
+  .recruiter-hero-card,
+  .recruiter-stack-card {
+    padding: 18px;
+  }
+  .recruiter-kpi-grid,
+  .recruiter-certs-list {
+    grid-template-columns: 1fr;
+  }
+}
+

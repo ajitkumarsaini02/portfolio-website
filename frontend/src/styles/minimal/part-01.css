@@ -1,0 +1,95 @@
+/* =========================================================
+   MINIMALIST DARK DEVELOPER PORTFOLIO
+   Clean Framer-inspired dark aesthetic (#0b0b0b / #121212)
+   ========================================================= */
+
+:root,
+[data-bg-theme="dark"] {
+  --mp-bg: #0b0b0b;
+  --mp-surface: #121212;
+  --mp-surface-elevated: #191919;
+  --mp-surface-hover: #222222;
+  --mp-nav-bg: rgba(18, 18, 18, 0.86);
+  --mp-border: rgba(255, 255, 255, 0.08);
+  --mp-border-hover: rgba(224, 90, 71, 0.35);
+  --mp-text: #ffffff;
+  --mp-text-secondary: #a1a1aa;
+  --mp-text-muted: #71717a;
+  --mp-accent: #e05a47;
+  --mp-accent-soft: rgba(224, 90, 71, 0.14);
+  --mp-btn-bg: #ffffff;
+  --mp-btn-text: #0a0a0a;
+  --mp-white: #ffffff;
+  --mp-black: #0a0a0a;
+  --mp-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mp-max-w: 1140px;
+}
+
+[data-bg-theme="light"] {
+  color-scheme: light;
+  --mp-bg: #f0f7f4;
+  --mp-surface: #ffffff;
+  --mp-surface-elevated: #e4f1eb;
+  --mp-surface-hover: #d5eae0;
+  --mp-nav-bg: rgba(240, 247, 244, 0.9);
+  --mp-border: rgba(6, 78, 59, 0.12);
+  --mp-border-hover: rgba(5, 150, 105, 0.35);
+  --mp-text: #062c22;
+  --mp-text-secondary: #335c50;
+  --mp-text-muted: #5c8276;
+  --mp-accent: #059669;
+  --mp-accent-soft: rgba(5, 150, 105, 0.12);
+  --mp-btn-bg: #064e3b;
+  --mp-btn-text: #ffffff;
+}
+
+/* Override body for clean solid dark background */
+body {
+  background-color: var(--mp-bg) !important;
+  background-image: none !important;
+  color: var(--mp-text);
+  font-family: var(--mp-font);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mp-app {
+  min-height: 100vh;
+  background-color: var(--mp-bg);
+  color: var(--mp-text);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.mp-container {
+  width: 100%;
+  max-width: var(--mp-max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* =========================================================
+   TOP HEADER NAVBAR
+   ========================================================= */
+.mp-nav-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(11, 11, 11, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--mp-border);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+[data-bg-theme="light"] .mp-nav-wrapper {
+  background: rgba(240, 247, 244, 0.86);
+}
+
+.mp-nav-wrapper.scrolled {
+  background: var(--mp-nav-bg);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+

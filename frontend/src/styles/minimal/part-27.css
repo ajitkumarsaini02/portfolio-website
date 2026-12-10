@@ -1,0 +1,95 @@
+.mp-admin-login-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mp-admin-login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: var(--mp-text);
+  font-family: var(--font-mono, monospace);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mp-admin-login-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: var(--mp-accent-soft);
+  color: var(--mp-accent);
+  border: 1px solid var(--mp-border-hover);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mp-admin-login-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mp-admin-login-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+  padding: 36px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--mp-surface) 0%, var(--mp-surface-elevated) 100%);
+  border: 1px solid var(--mp-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+[data-bg-theme="light"] .mp-admin-login-grid {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 58%, #047857 100%);
+  border-color: rgba(6, 78, 59, 0.25);
+  box-shadow: 0 24px 60px rgba(6, 78, 59, 0.16);
+}
+
+.mp-admin-login-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  background: var(--mp-accent-soft);
+  color: var(--mp-accent);
+  border: 1px solid var(--mp-border-hover);
+  margin-bottom: 18px;
+}
+
+[data-bg-theme="light"] .mp-admin-login-pill {
+  background: rgba(255, 255, 255, 0.14);
+  color: #a7f3d0;
+  border-color: rgba(167, 243, 208, 0.35);
+}
+
+.mp-admin-login-title {
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: var(--mp-text);
+  margin: 0 0 14px;
+}
+
+.mp-admin-login-title span {
+  color: var(--mp-accent);
+}
+
+[data-bg-theme="light"] .mp-admin-login-title {
+  color: #ffffff;
+}
+

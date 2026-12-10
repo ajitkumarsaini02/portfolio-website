@@ -1,0 +1,94 @@
+[data-bg-theme="light"] .mp-timeline-dot {
+  background: #09090b;
+  box-shadow: 0 0 0 4px var(--mp-bg);
+}
+
+[data-bg-theme="light"] .mp-modal {
+  background: #ffffff;
+}
+
+[data-bg-theme="light"] .mp-mobile-menu {
+  background: #ffffff;
+}
+
+[data-bg-theme="light"] .mp-input:focus,
+[data-bg-theme="light"] .mp-textarea:focus {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.28);
+}
+
+.mp-app .btn-primary {
+  background: var(--mp-btn-bg) !important;
+  color: var(--mp-btn-text) !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  font-weight: 600;
+}
+
+.mp-app .btn-outline {
+  background: var(--mp-surface) !important;
+  color: var(--mp-text) !important;
+  border: 1px solid var(--mp-border) !important;
+  border-radius: 9999px !important;
+}
+
+.mp-app .btn-outline:hover {
+  border-color: var(--mp-border-hover) !important;
+  background: var(--mp-surface-elevated) !important;
+}
+
+/* =========================================================
+   ADMIN DASHBOARD TABS, CHARTS & CMS EDITOR
+   ========================================================= */
+.mp-admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-border);
+}
+
+.mp-admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--mp-text-secondary);
+  font-family: var(--mp-font);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.mp-admin-tab:hover {
+  color: var(--mp-text);
+  background: var(--mp-surface-elevated);
+}
+
+.mp-admin-tab.active {
+  background: var(--mp-btn-bg);
+  color: var(--mp-btn-text);
+  font-weight: 600;
+}
+
+.mp-admin-badge {
+  padding: 1px 7px;
+  border-radius: 9999px;
+  background: var(--mp-accent);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.mp-admin-tab.active .mp-admin-badge {
+  background: var(--mp-accent);
+  color: #ffffff;
+}
+

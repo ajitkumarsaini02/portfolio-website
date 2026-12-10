@@ -2,14 +2,8 @@ import React, { useState } from "react";
 import { Plus, Trash2, Award } from "lucide-react";
 
 const INITIAL_CERT = {
-  title: "",
-  issuer: "",
-  category: "Programming",
-  issueDate: "",
-  credentialId: "",
-  verificationUrl: "",
-  image: "",
-  description: "",
+  title: "", issuer: "", category: "Programming", issueDate: "",
+  credentialId: "", verificationUrl: "", image: "", description: "",
 };
 
 const AdminCertificationsManager = ({ certifications, setCertifications }) => {
@@ -35,10 +29,6 @@ const AdminCertificationsManager = ({ certifications, setCertifications }) => {
     };
     setCertifications((prev) => [item, ...prev]);
     setNewCert(INITIAL_CERT);
-  };
-
-  const handleRemoveCert = (id) => {
-    setCertifications((prev) => prev.filter((c) => c.id !== id));
   };
 
   return (
@@ -83,9 +73,7 @@ const AdminCertificationsManager = ({ certifications, setCertifications }) => {
           <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
             <input value={newCert.description} onChange={(e) => setNewCert((c) => ({ ...c, description: e.target.value }))} placeholder="Short summary of the certification" className="form-input" style={{ flex: 2, minWidth: "200px" }} />
             <input value={newCert.credentialId} onChange={(e) => setNewCert((c) => ({ ...c, credentialId: e.target.value }))} placeholder="Credential ID (optional)" className="form-input" style={{ flex: 1, minWidth: "140px" }} />
-            <button type="button" onClick={handleAddCert} className="btn btn-outline btn-sm">
-              <Plus size={14} /> Add Cert
-            </button>
+            <button type="button" onClick={handleAddCert} className="btn btn-outline btn-sm"><Plus size={14} /> Add Cert</button>
           </div>
         </div>
       </div>
@@ -95,11 +83,9 @@ const AdminCertificationsManager = ({ certifications, setCertifications }) => {
           <div key={cert.id} className="mp-cms-item-row">
             <div>
               <strong style={{ fontSize: "0.9rem" }}>{cert.title}</strong>
-              <p style={{ fontSize: "0.78rem", color: "var(--mp-text-muted)", margin: "2px 0 0" }}>
-                {cert.issuer} &middot; {cert.category} &middot; {cert.issueDate}
-              </p>
+              <p style={{ fontSize: "0.78rem", color: "var(--mp-text-muted)", margin: "2px 0 0" }}>{cert.issuer} &middot; {cert.category} &middot; {cert.issueDate}</p>
             </div>
-            <button type="button" onClick={() => handleRemoveCert(cert.id)} className="btn btn-outline btn-sm" style={{ color: "#f87171", borderColor: "rgba(248, 113, 113, 0.3)" }} aria-label={`Remove ${cert.title}`}>
+            <button type="button" onClick={() => setCertifications((prev) => prev.filter((c) => c.id !== cert.id))} className="btn btn-outline btn-sm" style={{ color: "#f87171", borderColor: "rgba(248, 113, 113, 0.3)" }} aria-label={`Remove ${cert.title}`}>
               <Trash2 size={14} />
             </button>
           </div>

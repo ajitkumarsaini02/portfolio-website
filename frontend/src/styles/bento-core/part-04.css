@@ -1,0 +1,68 @@
+.bento-photo-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  padding: 2px 4px;
+}
+
+.bento-hero-stats {
+  grid-column: span 8;
+  padding: 22px 26px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.bento-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 12px;
+  border-right: 1px solid var(--border);
+}
+.bento-stat-item:last-child {
+  border-right: none;
+}
+
+.bento-stat-val {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.bento-stat-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.bento-hero-focus {
+  grid-column: span 4;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.bento-focus-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  color: var(--primary);
+  letter-spacing: 0.06em;
+}
+
+.bento-focus-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.bento-focus-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+

@@ -1,0 +1,93 @@
+.mp-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.mp-modal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.mp-modal-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.mp-modal-btn--primary {
+  background: var(--mp-btn-bg);
+  color: var(--mp-btn-text);
+}
+
+.mp-modal-btn--secondary {
+  background: var(--mp-surface-elevated);
+  color: var(--mp-text);
+  border: 1px solid var(--mp-border);
+}
+
+/* =========================================================
+   COMPLETE DETAILS: SKILLS MATRIX, CODING PROFILES,
+   EXPERIENCE BULLETS, CONTACT INFO BAR
+   ========================================================= */
+.mp-skills-categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.mp-skill-cat-card {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-border);
+}
+
+.mp-skill-cat-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--mp-text);
+  margin-bottom: 12px;
+}
+
+.mp-skill-cat-title svg {
+  color: var(--mp-accent);
+}
+
+.mp-skill-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.mp-profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.mp-profile-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-border);
+  text-decoration: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+

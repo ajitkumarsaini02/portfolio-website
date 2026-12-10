@@ -1,0 +1,95 @@
+
+.mp-stat-card {
+  padding: 16px 14px;
+  border-radius: 12px;
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-border);
+  text-align: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.mp-stat-card:hover {
+  border-color: var(--mp-border-hover);
+  transform: translateY(-2px);
+}
+
+.mp-stat-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--mp-text);
+  letter-spacing: -0.02em;
+  margin-bottom: 2px;
+}
+
+.mp-stat-value span {
+  color: var(--mp-accent);
+}
+
+.mp-stat-label {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--mp-text-secondary);
+}
+
+.mp-stat-sub {
+  font-size: 0.68rem;
+  color: var(--mp-text-muted);
+  margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+  .mp-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.mp-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.mp-filter-btn {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-border);
+  color: var(--mp-text-secondary);
+  font-family: var(--mp-font);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.mp-filter-btn:hover {
+  color: var(--mp-text);
+  border-color: var(--mp-border-hover);
+}
+
+.mp-filter-btn.active {
+  background: var(--mp-btn-bg);
+  color: var(--mp-btn-text);
+  border-color: var(--mp-btn-bg);
+}
+
+.mp-project-card--clickable {
+  cursor: pointer;
+}
+
+/* Project Detail Modal */
+.mp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+

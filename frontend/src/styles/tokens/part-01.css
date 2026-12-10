@@ -1,0 +1,76 @@
+/* =========================================================
+   PORTFOLIO DESIGN SYSTEM — MODERN BENTO GRID
+   Palette: Forest Haven (Dark) + Meadow Green (Light)
+   ========================================================= */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-main: #0F2119;
+  --bg-surface: #132A20;
+  --bg-elevated: #214535;
+  --bg-card: #163125;
+  --bg-card-hover: #1C3D2F;
+  --bg-glass: rgba(15, 33, 25, 0.88);
+
+  --primary: #10B981;
+  --primary-hover: #059669;
+  --primary-dark: #059669;
+  --primary-contrast: #071710;
+  --secondary: #14B8A6;
+  --accent: #2DD4BF;
+  --terracotta: #C05621;
+
+  --text-main: #F8FAFC;
+  --text-sub: #E2E8F0;
+  --text-muted: #A7C0B5;
+  --text-dim: #739184;
+  --text-link: #2DD4BF;
+
+  --border: #284D3D;
+  --border-strong: #386953;
+  --border-focus: #10B981;
+  --border-color: var(--border);
+  --border-card: var(--border);
+  --border-subtle: rgba(40, 77, 61, 0.75);
+
+  --success: #16A34A;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: rgba(16, 185, 129, 0.32);
+  --warning: #C05621;
+  --info: #14B8A6;
+  --error: #EF4444;
+
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+  --shadow-accent: 0 6px 24px rgba(16, 185, 129, 0.24);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.38);
+
+  --transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  --cert-bg: #0F2119;
+  --cert-card-bg: #163125;
+  --cert-card-border: #284D3D;
+  --cert-card-border-hover: #10B981;
+  --cert-primary: #10B981;
+  --cert-secondary: #14B8A6;
+  --cert-text-main: #F8FAFC;
+  --cert-text-muted: #A7C0B5;
+  --cert-pill-bg: rgba(16, 185, 129, 0.14);
+  --cert-pill-border: rgba(16, 185, 129, 0.28);
+  --cert-modal-bg: #163125;
+  --cert-modal-overlay: rgba(10, 24, 18, 0.86);
+}
+

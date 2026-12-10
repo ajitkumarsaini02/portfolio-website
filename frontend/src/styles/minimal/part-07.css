@@ -1,0 +1,95 @@
+.mp-section-title {
+  font-family: var(--mp-font);
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--mp-text);
+}
+
+/* =========================================================
+   ABOUT SECTION
+   ========================================================= */
+.mp-about-text {
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--mp-text-secondary);
+  max-width: 820px;
+  margin: 0 auto 32px;
+}
+
+.mp-about-text strong {
+  color: var(--mp-text);
+  font-weight: 600;
+}
+
+.mp-tech-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.mp-tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-border);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--mp-text-secondary);
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.mp-tech-pill:hover {
+  border-color: var(--mp-border-hover);
+  color: var(--mp-text);
+  background: var(--mp-surface-elevated);
+}
+
+.mp-tech-pill svg {
+  color: var(--mp-text-secondary);
+}
+
+/* =========================================================
+   SERVICES / CAPABILITIES SECTION
+   ========================================================= */
+.mp-services-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.mp-service-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-border);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.mp-service-card:hover {
+  border-color: var(--mp-border-hover);
+  background: var(--mp-surface-elevated);
+}
+
+.mp-service-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--mp-surface-elevated);
+  border: 1px solid var(--mp-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mp-text);
+  flex-shrink: 0;
+}

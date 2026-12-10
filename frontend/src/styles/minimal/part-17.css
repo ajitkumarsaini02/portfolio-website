@@ -1,0 +1,92 @@
+.mp-modal {
+  width: 100%;
+  max-width: 620px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #121212;
+  border: 1px solid var(--mp-border-hover);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  position: relative;
+}
+
+.mp-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--mp-border);
+  color: var(--mp-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.mp-modal-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.mp-modal-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--mp-border);
+  margin-bottom: 18px;
+}
+
+.mp-modal-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--mp-accent-soft);
+  color: var(--mp-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.mp-modal-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--mp-text);
+  margin-bottom: 10px;
+}
+
+.mp-modal-desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--mp-text-secondary);
+  margin-bottom: 16px;
+}
+
+.mp-modal-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.mp-modal-bullets li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--mp-text-secondary);
+}
+
+.mp-modal-bullets li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--mp-accent);
+  font-weight: 700;
+}
+

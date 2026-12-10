@@ -1,0 +1,94 @@
+.mp-profile-link-card:hover {
+  border-color: var(--mp-border-hover);
+  background: var(--mp-surface-elevated);
+  transform: translateY(-2px);
+}
+
+.mp-profile-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--mp-text);
+}
+
+.mp-profile-stats {
+  font-size: 0.76rem;
+  color: var(--mp-text-secondary);
+  margin-top: 2px;
+}
+
+.mp-profile-arrow {
+  color: var(--mp-accent);
+  flex-shrink: 0;
+}
+
+.mp-timeline-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: var(--mp-accent-soft);
+  color: var(--mp-accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.mp-timeline-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.mp-timeline-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--mp-text-secondary);
+}
+
+.mp-timeline-bullets li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--mp-accent);
+}
+
+.mp-timeline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--mp-accent);
+  text-decoration: none;
+}
+
+.mp-timeline-link:hover {
+  text-decoration: underline;
+}
+
+.mp-contact-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto 20px;
+}
+
+.mp-contact-info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-border);
+  text-decoration: none;
+  color: var(--mp-text-secondary);
+  font-size: 0.8rem;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+

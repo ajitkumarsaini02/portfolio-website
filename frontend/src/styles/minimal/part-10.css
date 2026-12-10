@@ -1,0 +1,92 @@
+.mp-accent-link:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .mp-projects-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   EXPERIENCE ALTERNATING TIMELINE
+   ========================================================= */
+.mp-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 8px 0;
+}
+
+.mp-timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(-50%);
+}
+
+.mp-timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.mp-timeline-dot {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--mp-white);
+  box-shadow: 0 0 0 4px var(--mp-bg), 0 0 12px rgba(255, 255, 255, 0.35);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.mp-timeline-item--left .mp-timeline-card {
+  grid-column: 1;
+}
+
+.mp-timeline-item--right .mp-timeline-card {
+  grid-column: 2;
+}
+
+.mp-timeline-card {
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-border);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.mp-timeline-card:hover {
+  border-color: var(--mp-border-hover);
+  background: var(--mp-surface-elevated);
+}
+
+.mp-timeline-role {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--mp-text);
+  margin-bottom: 8px;
+}
+
+.mp-timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--mp-text-secondary);
+  margin-bottom: 10px;
+}
+

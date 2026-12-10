@@ -1,0 +1,91 @@
+@media (max-width: 820px) {
+  .mp-contact-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mp-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mp-input,
+.mp-textarea {
+  width: 100%;
+  background: var(--mp-surface-elevated);
+  border: 1px solid var(--mp-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-family: var(--mp-font);
+  font-size: 0.9rem;
+  color: var(--mp-text);
+  outline: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.mp-input::placeholder,
+.mp-textarea::placeholder {
+  color: var(--mp-text-muted);
+}
+
+.mp-input:focus,
+.mp-textarea:focus {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: #1a1a1a;
+}
+
+.mp-textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.mp-submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.mp-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mp-btn-bg);
+  color: var(--mp-btn-text);
+  border: none;
+  border-radius: 9999px;
+  padding: 10px 20px;
+  font-family: var(--mp-font);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.mp-submit-btn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.mp-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.mp-contact-status {
+  font-size: 0.85rem;
+  color: #4ade80;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.mp-footer {
+  border-top: 1px solid var(--mp-border);
+  padding: 52px 0 36px;
+  margin-top: 56px;
+  background: var(--mp-bg);
+}
+

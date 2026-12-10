@@ -1,0 +1,90 @@
+.mp-admin-login-card-head p {
+  font-size: 0.85rem;
+  color: var(--mp-text-muted);
+  margin: 0;
+}
+
+.mp-admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mp-admin-login-input-wrap {
+  position: relative;
+}
+
+.mp-admin-login-input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mp-text-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mp-app .form-input.mp-admin-login-input {
+  width: 100%;
+  padding: 11px 42px 11px 40px !important;
+}
+
+.mp-admin-login-eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--mp-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  padding: 2px;
+}
+
+.mp-admin-login-error {
+  color: #ef4444;
+  font-size: 0.8rem;
+  margin: 2px 0 4px;
+}
+
+.mp-admin-login-submit {
+  margin-top: 6px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: none;
+  background: var(--mp-accent);
+  color: #ffffff;
+  font-family: var(--mp-font);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+[data-bg-theme="light"] .mp-admin-login-submit {
+  background: #064e3b;
+}
+
+.mp-admin-login-submit:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.mp-admin-login-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.mp-admin-login-foot {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--mp-text-muted);
+}
+

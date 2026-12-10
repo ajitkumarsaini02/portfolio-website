@@ -1,0 +1,92 @@
+[data-bg-theme="light"] .mp-admin-login-title span {
+  color: #6ee7b7;
+}
+
+.mp-admin-login-sub {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--mp-text-secondary);
+  max-width: 460px;
+  margin: 0 0 24px;
+}
+
+[data-bg-theme="light"] .mp-admin-login-sub {
+  color: rgba(236, 253, 245, 0.86);
+}
+
+.mp-admin-login-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mp-admin-login-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--mp-text);
+}
+
+[data-bg-theme="light"] .mp-admin-login-features li {
+  color: #ecfdf5;
+}
+
+.mp-admin-login-feat-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mp-accent-soft);
+  color: var(--mp-accent);
+  flex-shrink: 0;
+}
+
+[data-bg-theme="light"] .mp-admin-login-feat-icon {
+  background: rgba(167, 243, 208, 0.16);
+  color: #6ee7b7;
+}
+
+.mp-admin-login-note {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  color: var(--mp-text-muted);
+  margin: 0;
+}
+
+[data-bg-theme="light"] .mp-admin-login-note {
+  color: rgba(209, 250, 229, 0.72);
+}
+
+.mp-admin-login-card {
+  background: var(--mp-bg);
+  border: 1px solid var(--mp-border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+[data-bg-theme="light"] .mp-admin-login-card {
+  background: #ffffff;
+  border-color: rgba(6, 78, 59, 0.12);
+  box-shadow: 0 20px 50px rgba(6, 44, 34, 0.22);
+}
+
+.mp-admin-login-card-head {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.mp-admin-login-card-head h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--mp-text);
+  margin: 0 0 6px;
+}
+

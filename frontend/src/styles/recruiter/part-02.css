@@ -1,0 +1,92 @@
+.recruiter-kpi-val {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.recruiter-kpi-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-sub);
+  margin-top: 2px;
+}
+
+.recruiter-kpi-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.recruiter-stack-card {
+  padding: 22px 24px;
+}
+
+.recruiter-section-heading {
+  font-size: 1.08rem;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recruiter-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recruiter-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.recruiter-project-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recruiter-project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.recruiter-project-top h4 {
+  font-size: 1.05rem;
+}
+
+.recruiter-project-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.recruiter-project-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.recruiter-certs-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.recruiter-cert-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.recruiter-cert-item strong {
+  font-size: 0.88rem;
+  color: var(--text-main);
+}

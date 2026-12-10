@@ -1,0 +1,86 @@
+/* =========================================================
+   BENTO RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .bento-hero-intro,
+  .bento-hero-photo,
+  .bento-hero-stats,
+  .bento-hero-focus,
+  .bento-about-main,
+  .bento-about-list {
+    grid-column: span 12;
+  }
+
+  .bento-hero-photo {
+    max-width: 420px;
+  }
+
+  .timeline-container,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .achievements-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profiles-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 66px;
+    left: 0;
+    right: 0;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    padding: 18px 24px;
+    gap: 8px;
+    display: none;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .mobile-only-resume {
+    display: block;
+    width: 100%;
+  }
+  .desktop-resume-btn {
+    display: none;
+  }
+  .mobile-toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 52px 0;
+  }
+  .bento-hero-section {
+    padding: 88px 0 36px;
+  }
+  .bento-hero-intro {
+    padding: 24px;
+  }
+  .bento-hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 18px;
+  }
+  .bento-stat-item {
+    border-right: none;
+    padding-right: 0;
+  }
+  .skills-grid,
+  .projects-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .profiles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+

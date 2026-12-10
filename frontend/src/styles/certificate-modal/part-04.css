@@ -1,0 +1,29 @@
+.cert-modal-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.cert-modal-skill-pill {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  background: rgba(139, 92, 246, 0.12);
+  color: var(--text-main);
+  border-radius: 8px;
+  border: 1px solid var(--cert-pill-border);
+}
+
+.cert-modal-footer-actions {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.cert-unverified-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+

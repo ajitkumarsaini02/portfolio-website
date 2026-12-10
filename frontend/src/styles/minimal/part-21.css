@@ -1,0 +1,78 @@
+.mp-uptime-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  color: #4ade80;
+  font-size: 0.68rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mp-uptime-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #22c55e;
+}
+
+.mp-contact-error {
+  font-size: 0.84rem;
+  color: #f87171;
+}
+
+.mp-footer-telemetry {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.74rem;
+  color: var(--mp-text-muted);
+}
+
+.mp-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =========================================================
+   UNIFIED THEME OVERRIDES FOR /admin & /certifications
+   ========================================================= */
+:root,
+[data-theme="dark"] {
+  --bg-main: #0b0b0b;
+  --bg-surface: #121212;
+  --bg-elevated: #191919;
+  --bg-card: #121212;
+  --bg-card-hover: #222222;
+  --primary: #e05a47;
+  --primary-hover: #c94b39;
+  --secondary: #e05a47;
+  --accent: #e05a47;
+  --text-main: #ffffff;
+  --text-sub: #e4e4e7;
+  --text-muted: #a1a1aa;
+  --text-dim: #71717a;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(224, 90, 71, 0.35);
+  --border-card: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --cert-bg: #0b0b0b;
+  --cert-card-bg: #121212;
+  --cert-card-border: rgba(255, 255, 255, 0.08);
+  --cert-card-border-hover: rgba(224, 90, 71, 0.35);
+  --cert-primary: #e05a47;
+  --cert-secondary: #e05a47;
+  --cert-text-main: #ffffff;
+  --cert-text-muted: #a1a1aa;
+  --cert-pill-bg: rgba(224, 90, 71, 0.14);
+  --cert-pill-border: rgba(224, 90, 71, 0.28);
+  --cert-modal-bg: #121212;
+  --cert-modal-overlay: rgba(0, 0, 0, 0.82);
+}
+

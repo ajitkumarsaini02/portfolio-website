@@ -1,0 +1,91 @@
+
+.cert-badge-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.cert-badge-thumbnail {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Modal Details Column */
+.cert-modal-details-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cert-detail-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cert-detail-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.cert-detail-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.cert-issuer-highlight {
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.cert-percentile-highlight {
+  color: #c084fc;
+  font-weight: 700;
+}
+
+.cert-modal-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--border-subtle);
+}
+
+.cert-modal-sim-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #f59e0b;
+}
+
+.cert-modal-sim-alert strong {
+  display: block;
+  font-size: 0.82rem;
+  margin-bottom: 2px;
+}
+
+.cert-modal-sim-alert p {
+  font-size: 0.78rem;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.cert-modal-description {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+

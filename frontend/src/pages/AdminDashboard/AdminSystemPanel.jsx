@@ -26,14 +26,12 @@ const AdminSystemPanel = ({ apiBase }) => {
   }, [apiBase]);
 
   useEffect(() => { loadSystem(); }, [loadSystem]);
-
   const handlePing = async () => {
     setPinging(true);
     const data = await fetch(`${apiBase}/api/uptime/ping`, { method: "POST" }).then((r) => r.json()).catch(() => null);
     if (data?.projects) setUptime(toArray(data.projects));
     setPinging(false);
   };
-
   const handleRefreshStats = async () => {
     setRefreshing(true);
     const data = await fetch(`${apiBase}/api/stats/refresh`, { method: "POST" }).then((r) => r.json()).catch(() => null);

@@ -1,0 +1,92 @@
+
+.mp-jump-btn:hover {
+  border-color: var(--mp-border-hover);
+  color: var(--mp-text);
+  background: var(--mp-surface-elevated);
+}
+
+.mp-jump-kbd {
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: var(--mp-surface-elevated);
+  border: 1px solid var(--mp-border);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  color: var(--mp-text-muted);
+}
+
+.mp-nav-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--mp-accent);
+  color: #ffffff;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mp-nav-resume:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(224, 90, 71, 0.28);
+}
+
+.mp-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 9999px;
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-border);
+  color: var(--mp-text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.mp-theme-btn:hover {
+  border-color: var(--mp-border-hover);
+  color: var(--mp-text);
+  background: var(--mp-surface-elevated);
+}
+
+.mp-mobile-toggle {
+  display: none;
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-border);
+  border-radius: 9999px;
+  color: var(--mp-text);
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .mp-nav-links,
+  .mp-jump-btn {
+    display: none;
+  }
+  .mp-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.mp-mobile-menu {
+  background: var(--mp-surface);
+  border-top: 1px solid var(--mp-border);
+  padding: 12px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+

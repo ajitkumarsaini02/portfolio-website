@@ -1,0 +1,93 @@
+.cert-view-all-text {
+  max-width: 600px;
+}
+
+.cert-view-all-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: var(--secondary);
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cert-view-all-text p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.cert-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+}
+
+/* Achievements Subsection */
+.cert-achievements-subsection {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border-color);
+}
+
+.cert-subsection-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 36px auto;
+}
+
+.cert-subsection-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  color: #f59e0b;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.cert-subsection-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.cert-subsection-subtitle {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.cert-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 960px) {
+  .cert-achievements-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cert-achievement-card {
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--cert-card-bg);
+  border: 1px solid var(--cert-card-border);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+

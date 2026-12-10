@@ -1,0 +1,91 @@
+/* ================= Recruiter Fast-Track Mode ================= */
+.recruiter-main {
+  padding: 112px 0 80px;
+  min-height: 85vh;
+  position: relative;
+  z-index: 2;
+}
+
+.recruiter-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.recruiter-hero-card {
+  padding: 28px;
+}
+
+.recruiter-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.recruiter-identity {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.recruiter-name {
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  margin-bottom: 4px;
+}
+
+.recruiter-role {
+  color: var(--secondary);
+  font-weight: 600;
+  font-size: 1.02rem;
+  margin-bottom: 10px;
+}
+
+.recruiter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+.recruiter-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.recruiter-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.recruiter-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.recruiter-kpi-card {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.recruiter-kpi-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(10, 147, 150, 0.16);
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+

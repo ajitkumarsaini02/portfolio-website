@@ -72,18 +72,7 @@ const AdminLogin = ({ onLogin, loading, error, onBackToHome, bgTheme = "dark", o
             <label htmlFor="admin-password" className="mp-cms-label">Admin Password</label>
             <div className="mp-admin-login-input-wrap">
               <Lock size={16} className="mp-admin-login-input-icon" />
-              <input
-                id="admin-password"
-                name="password"
-                type={showPassword ? "text" : "password"}
-                className="form-input mp-admin-login-input"
-                placeholder="Enter your security password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoFocus
-                required
-              />
+              <input id="admin-password" name="password" type={showPassword ? "text" : "password"} className="form-input mp-admin-login-input" placeholder="Enter your security password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} autoFocus required />
               <button type="button" onClick={() => setShowPassword((prev) => !prev)} className="mp-admin-login-eye" aria-label="Toggle password visibility">
                 {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
               </button>

@@ -1,0 +1,95 @@
+[data-theme="light"],
+[data-bg-theme="light"] {
+  --bg-main: #f0f7f4;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e4f1eb;
+  --bg-card: #ffffff;
+  --bg-card-hover: #d5eae0;
+  --primary: #059669;
+  --primary-hover: #047857;
+  --secondary: #059669;
+  --accent: #059669;
+  --text-main: #062c22;
+  --text-sub: #335c50;
+  --text-muted: #5c8276;
+  --text-dim: #5c8276;
+  --border: rgba(6, 78, 59, 0.12);
+  --border-strong: rgba(5, 150, 105, 0.35);
+  --border-card: rgba(6, 78, 59, 0.12);
+  --border-subtle: rgba(6, 78, 59, 0.08);
+  --input-bg: #e4f1eb;
+  --input-border: rgba(6, 78, 59, 0.16);
+  --cert-bg: #f0f7f4;
+  --cert-card-bg: #ffffff;
+  --cert-card-border: rgba(6, 78, 59, 0.12);
+  --cert-card-border-hover: rgba(5, 150, 105, 0.35);
+  --cert-primary: #059669;
+  --cert-secondary: #059669;
+  --cert-text-main: #062c22;
+  --cert-text-muted: #5c8276;
+  --cert-pill-bg: rgba(5, 150, 105, 0.12);
+  --cert-pill-border: rgba(5, 150, 105, 0.28);
+  --cert-modal-bg: #ffffff;
+  --cert-modal-overlay: rgba(6, 44, 34, 0.55);
+}
+
+[data-bg-theme="light"] .mp-app .glass-card {
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05) !important;
+}
+
+.mp-app .glass-card {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-border) !important;
+  box-shadow: none !important;
+}
+
+.mp-app .form-input {
+  background: var(--mp-surface-elevated) !important;
+  border: 1px solid var(--mp-border) !important;
+  color: var(--mp-text) !important;
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+}
+
+.mp-app .form-input:focus {
+  border-color: var(--mp-border-hover) !important;
+  outline: none;
+}
+
+[data-bg-theme="light"] .mp-nav-active-pill {
+  background: rgba(5, 150, 105, 0.12);
+}
+
+[data-bg-theme="light"] .mp-hero-blob {
+  background: rgba(5, 150, 105, 0.05);
+}
+
+[data-bg-theme="light"] .mp-hero-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 185, 129, 0.13) 0%,
+    rgba(20, 184, 166, 0.06) 45%,
+    transparent 75%
+  );
+}
+
+[data-bg-theme="light"] .mp-nav-resume:hover {
+  box-shadow: 0 6px 20px rgba(5, 150, 105, 0.25);
+}
+
+[data-bg-theme="light"] .mp-service-card,
+[data-bg-theme="light"] .mp-project-card,
+[data-bg-theme="light"] .mp-timeline-card,
+[data-bg-theme="light"] .mp-post-card,
+[data-bg-theme="light"] .mp-stat-card,
+[data-bg-theme="light"] .mp-skill-cat-card,
+[data-bg-theme="light"] .mp-profile-link-card,
+[data-bg-theme="light"] .mp-contact-card,
+[data-bg-theme="light"] .mp-contact-info-item {
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05);
+}
+
+[data-bg-theme="light"] .mp-timeline::before {
+  background: rgba(0, 0, 0, 0.12);
+}
+

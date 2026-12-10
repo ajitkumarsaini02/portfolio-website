@@ -1,0 +1,13 @@
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cert-card,
+  .cert-card-image,
+  .cert-card-preview-btn,
+  .cert-modal-container {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+

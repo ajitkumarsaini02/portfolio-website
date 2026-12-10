@@ -1,0 +1,92 @@
+.cert-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 16, 32, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.cert-card:hover .cert-card-overlay {
+  opacity: 1;
+}
+
+.cert-card-preview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.45);
+  transform: translateY(6px);
+  transition: transform 0.25s ease;
+}
+
+.cert-card:hover .cert-card-preview-btn {
+  transform: translateY(0);
+}
+
+/* Floating Badges on Card Media */
+.cert-card-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cert-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.02em;
+}
+
+.cert-pill-category {
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--secondary);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+[data-theme="light"] .cert-pill-category {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--secondary);
+  border: 1px solid rgba(8, 145, 178, 0.3);
+}
+
+.cert-pill-sim {
+  background: rgba(245, 158, 11, 0.18);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.cert-pill-percentile {
+  background: rgba(139, 92, 246, 0.2);
+  color: #c084fc;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+}
+
+[data-theme="light"] .cert-pill-percentile {
+  background: rgba(109, 40, 217, 0.12);
+  color: #6d28d9;
+  border: 1px solid rgba(109, 40, 217, 0.25);
+}
+
+/* Graceful Fallback Art for Unloaded or Pending Assets */
