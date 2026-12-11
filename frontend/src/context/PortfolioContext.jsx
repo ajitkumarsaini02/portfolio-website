@@ -37,13 +37,20 @@ const PortfolioProvider = ({ children }) => {
       .then((data) => {
         if (!active || !data?.success || !data?.portfolio) return;
         const p = data.portfolio;
+        const LINKEDIN_URL = "https://www.linkedin.com/in/ajit-kumar-saini/";
+        const personalInfo = p.personalInfo
+          ? { ...p.personalInfo, socials: { ...p.personalInfo.socials, linkedin: LINKEDIN_URL } }
+          : fallbackPersonal;
+        const codingProfiles = (p.codingProfiles?.length ? p.codingProfiles : fallbackProfiles).map((item) =>
+          item.name === "LinkedIn" ? { ...item, handle: "ajit-kumar-saini", url: LINKEDIN_URL } : item
+        );
         setPortfolio({
-          personalInfo: p.personalInfo || fallbackPersonal,
+          personalInfo,
           education: p.education?.length ? p.education : fallbackEducation,
           experience: p.experience?.length ? p.experience : fallbackExperience,
           skillCategories: p.skillCategories?.length ? p.skillCategories : fallbackSkills,
           projects: p.projects?.length ? p.projects : fallbackPortfolio.projects,
-          codingProfiles: p.codingProfiles?.length ? p.codingProfiles : fallbackProfiles,
+          codingProfiles,
           certifications: p.certifications?.length ? p.certifications : fallbackPortfolio.certifications,
         });
         setDbSource(data.source || "mongodb");
