@@ -26,7 +26,7 @@ const frontendProjects = [
     featured: false,
     category: "frontend",
     icon: "Sparkles",
-    image: "/assets/projects/portfolio.png?v=6",
+    image: "/assets/projects/portfolio-preview.jpg?v=6",
     description: "High-performance personal developer portfolio re-engineered into modern React with Vite, custom interactive canvas particles, live coding stats cards, and theme switching.",
     bullets: [
       "Engineered with modern React and Vite, featuring custom interactive canvas particle physics.",

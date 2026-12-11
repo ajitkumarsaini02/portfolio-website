@@ -23,7 +23,7 @@ const frontendSeedProjects = [
     featured: false,
     category: "frontend",
     icon: "Sparkles",
-    image: "/assets/projects/portfolio.png?v=6",
+    image: "/assets/projects/portfolio-preview.jpg?v=6",
     description: "High-performance personal developer portfolio re-engineered into modern React with Vite, custom interactive animations, live coding stats cards, and theme switching.",
     bullets: [
       "Engineered with modern React, Vite, and Express + MongoDB backend integration.",
