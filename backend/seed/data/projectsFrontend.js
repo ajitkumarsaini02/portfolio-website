@@ -6,7 +6,7 @@ const frontendSeedProjects = [
     featured: false,
     category: "frontend",
     icon: "CheckSquare",
-    image: "/assets/projects/taskmaster.png?v=5",
+    image: "/assets/projects/taskmaster.png?v=6",
     description: "A zero-backend productivity and task management web application that stores all state and preferences locally with high performance and zero external dependencies.",
     bullets: [
       "Implemented instant real-time filtering, keyword search, dark/light theme persistence, and priority sorting.",
@@ -23,7 +23,7 @@ const frontendSeedProjects = [
     featured: false,
     category: "frontend",
     icon: "Sparkles",
-    image: "/assets/projects/portfolio-preview.jpg",
+    image: "/assets/projects/portfolio.png?v=6",
     description: "High-performance personal developer portfolio re-engineered into modern React with Vite, custom interactive animations, live coding stats cards, and theme switching.",
     bullets: [
       "Engineered with modern React, Vite, and Express + MongoDB backend integration.",
@@ -40,7 +40,7 @@ const frontendSeedProjects = [
     featured: false,
     category: "frontend",
     icon: "Music",
-    image: "/assets/projects/echostream.png?v=5",
+    image: "/assets/projects/echostream.png?v=6",
     description: "Modern multimedia player web application featuring complete audio controls, track timeline seeking, playlist queueing, spectrum visualizer, and responsive UI design.",
     bullets: [
       "Engineered responsive player controls and spectrum visualizer utilizing HTML5 Web Audio API.",

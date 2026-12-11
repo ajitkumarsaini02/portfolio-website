@@ -6,7 +6,7 @@ const fullstackSeedProjects = [
     featured: true,
     category: "fullstack",
     icon: "Boxes",
-    image: "/assets/projects/retail-inventory.png?v=5",
+    image: "/assets/projects/retail-inventory.png?v=6",
     description: "An enterprise-grade Retail Inventory and Supply Chain ERP system featuring multi-hub warehouse telemetry, role-based access control, supplier procurement pipelines, and automated stock replenishment.",
     bullets: [
       "Engineered Spring Boot REST backend with stateless JWT Spring Security and granular Role-Based Access Control (Admin & Operator workspaces).",

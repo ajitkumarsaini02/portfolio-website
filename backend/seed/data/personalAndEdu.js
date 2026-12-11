@@ -12,7 +12,7 @@ const personalInfo = {
   photoPath: "/assets/photo.png",
   socials: {
     github: "https://github.com/ajitkumarsaini02",
-    linkedin: "https://www.linkedin.com/in/ajit-kumar-saini-74340932b/",
+    linkedin: "https://www.linkedin.com/in/ajit-kumar-saini/",
     leetcode: "https://leetcode.com/u/ajitkumarsaini02",
     codechef: "https://www.codechef.com/users/ajitsaini94",
     codeforces: "https://codeforces.com/profile/ajitkumarsaini02",

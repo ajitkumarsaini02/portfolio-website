@@ -55,7 +55,7 @@ const codingProfiles = [
   { name: "CodeChef", handle: "@ajitsaini94", stats: "2★ Coder • Rating 1525", url: "https://www.codechef.com/users/ajitsaini94", icon: "Crown" },
   { name: "Codeforces", handle: "@ajitkumarsaini02", stats: "Rating 1022 • 36 Solved", url: "https://codeforces.com/profile/ajitkumarsaini02", icon: "Terminal" },
   { name: "GeeksforGeeks", handle: "@ajitkumarsaini02", stats: "95 Solved • Active Practice", url: "https://www.geeksforgeeks.org/profile/ajitkumarsaini02?tab=activity", icon: "BookMarked" },
-  { name: "LinkedIn", handle: "ajit-kumar-saini-74340932b", stats: "Professional Network", url: "https://www.linkedin.com/in/ajit-kumar-saini-74340932b/", icon: "Linkedin" },
+  { name: "LinkedIn", handle: "ajit-kumar-saini", stats: "Professional Network", url: "https://www.linkedin.com/in/ajit-kumar-saini/", icon: "Linkedin" },
 ];
 
 export { skillCategories, codingProfiles };
