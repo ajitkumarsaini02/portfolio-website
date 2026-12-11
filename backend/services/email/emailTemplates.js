@@ -71,7 +71,7 @@ const buildSenderEmailHtml = ({ safeName, safeSubject, safeMessage, portfolioUrl
         <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;">
           <a href="${portfolioUrl}" style="color:#0d9488;text-decoration:none;margin-right:14px;">Portfolio ↗</a>
           <a href="https://github.com/ajitkumarsaini02" style="color:#0d9488;text-decoration:none;margin-right:14px;">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/ajit-kumar-saini-74340932b/" style="color:#0d9488;text-decoration:none;">LinkedIn ↗</a>
+          <a href="https://www.linkedin.com/in/ajit-kumar-saini/" style="color:#0d9488;text-decoration:none;">LinkedIn ↗</a>
         </div>
       </div>
     `,
