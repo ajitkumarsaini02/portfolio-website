@@ -35,6 +35,8 @@ const submitContact = async (req, res) => {
     return res.status(201).json({
       success: true,
       emailSent: emailResult?.mode === "sent",
+      emailMode: emailResult?.mode || "unknown",
+      emailError: emailResult?.error || null,
       message: "Thank you for reaching out! Your message has been received.",
       id: savedMessage?._id,
     });
