@@ -17,7 +17,7 @@ const sendContactEmails = async ({ name, email, subject, message }) => {
   const senderHtml = buildSenderEmailHtml({ safeName, safeSubject, safeMessage, portfolioUrl });
 
   try {
-    if (process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) {
+    if (process.env.GAS_MAIL_WEBHOOK || process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) {
       await sendViaHttpApi({ fromName: "ajit.dev Portfolio", fromEmail: senderAddr, to: receiver, replyTo: email, subject: `New Inquiry: ${subject || "Portfolio Contact"} — ${name}`, html: ownerHtml });
       await sendViaHttpApi({ fromName: "Ajit Kumar Saini", fromEmail: senderAddr, to: email, subject: "Message received — Ajit Kumar Saini", html: senderHtml });
       return { success: true, mode: "sent" };

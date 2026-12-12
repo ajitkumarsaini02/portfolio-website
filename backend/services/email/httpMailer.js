@@ -12,10 +12,7 @@ const sendViaBrevo = async ({ fromName, fromEmail, to, replyTo, subject, html })
       htmlContent: html,
     }),
   });
-  if (!res.ok) {
-    const errText = await res.text().catch(() => res.statusText);
-    throw new Error(`Brevo API error (${res.status}): ${errText}`);
-  }
+  if (!res.ok) throw new Error(`Brevo API error (${res.status}): ${await res.text().catch(() => res.statusText)}`);
   return { mode: "sent_brevo" };
 };
 
@@ -33,14 +30,24 @@ const sendViaResend = async ({ fromName, fromEmail, to, replyTo, subject, html }
       html,
     }),
   });
-  if (!res.ok) {
-    const errText = await res.text().catch(() => res.statusText);
-    throw new Error(`Resend API error (${res.status}): ${errText}`);
-  }
+  if (!res.ok) throw new Error(`Resend API error (${res.status}): ${await res.text().catch(() => res.statusText)}`);
   return { mode: "sent_resend" };
 };
 
+const sendViaGasWebhook = async ({ fromName, to, replyTo, subject, html }) => {
+  const url = process.env.GAS_MAIL_WEBHOOK;
+  if (!url) return null;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ fromName, to, replyTo, subject, html }),
+  });
+  if (!res.ok) throw new Error(`GAS webhook error (${res.status})`);
+  return { mode: "sent_gas" };
+};
+
 const sendViaHttpApi = async (payload) => {
+  if (process.env.GAS_MAIL_WEBHOOK) return sendViaGasWebhook(payload);
   if (process.env.BREVO_API_KEY) return sendViaBrevo(payload);
   if (process.env.RESEND_API_KEY) return sendViaResend(payload);
   return null;

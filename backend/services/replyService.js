@@ -26,7 +26,7 @@ const sendReplyEmail = async ({ to, name, subject, replyText }) => {
     footerNote: "RESPONSE VIA AJIT.DEV ADMIN CONSOLE",
   });
 
-  if (process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) {
+  if (process.env.GAS_MAIL_WEBHOOK || process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) {
     return sendViaHttpApi({ fromName: "Ajit Kumar Saini", fromEmail: user, to, subject: subject || "Response from Ajit Kumar Saini", html });
   }
 
