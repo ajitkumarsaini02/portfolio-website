@@ -1,15 +1,10 @@
 import { escapeHtml, createTransporter, wrapEmailShell } from "./email/emailShell.js";
 import { buildOwnerEmailHtml, buildSenderEmailHtml } from "./email/emailTemplates.js";
+import { sendViaHttpApi } from "./email/httpMailer.js";
 
 const sendContactEmails = async ({ name, email, subject, message }) => {
-  const transporter = createTransporter();
   const receiver = process.env.NOTIFY_EMAIL || process.env.SMTP_USER || "ajitkumarsaini02@gmail.com";
-
-  if (!transporter) {
-    console.log(`📨 [Email Demo Mode] ${name} (${email}): "${subject}" - ${message}`);
-    return { success: true, mode: "demo_logged" };
-  }
-
+  const senderAddr = process.env.SMTP_USER || receiver;
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const safeSubject = escapeHtml(subject || "Portfolio Inquiry");
@@ -22,21 +17,20 @@ const sendContactEmails = async ({ name, email, subject, message }) => {
   const senderHtml = buildSenderEmailHtml({ safeName, safeSubject, safeMessage, portfolioUrl });
 
   try {
-    await transporter.sendMail({
-      from: `"ajit.dev Portfolio" <${process.env.SMTP_USER}>`,
-      to: receiver,
-      replyTo: email,
-      subject: `New Inquiry: ${subject || "Portfolio Contact"} — ${name}`,
-      html: ownerHtml,
-    });
+    if (process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) {
+      await sendViaHttpApi({ fromName: "ajit.dev Portfolio", fromEmail: senderAddr, to: receiver, replyTo: email, subject: `New Inquiry: ${subject || "Portfolio Contact"} — ${name}`, html: ownerHtml });
+      await sendViaHttpApi({ fromName: "Ajit Kumar Saini", fromEmail: senderAddr, to: email, subject: "Message received — Ajit Kumar Saini", html: senderHtml });
+      return { success: true, mode: "sent" };
+    }
 
-    await transporter.sendMail({
-      from: `"Ajit Kumar Saini" <${process.env.SMTP_USER}>`,
-      to: email,
-      subject: `Message received — Ajit Kumar Saini`,
-      html: senderHtml,
-    });
+    const transporter = createTransporter();
+    if (!transporter) {
+      console.log(`📨 [Email Demo Mode] ${name} (${email}): "${subject}" - ${message}`);
+      return { success: true, mode: "demo_logged" };
+    }
 
+    await transporter.sendMail({ from: `"ajit.dev Portfolio" <${senderAddr}>`, to: receiver, replyTo: email, subject: `New Inquiry: ${subject || "Portfolio Contact"} — ${name}`, html: ownerHtml });
+    await transporter.sendMail({ from: `"Ajit Kumar Saini" <${senderAddr}>`, to: email, subject: "Message received — Ajit Kumar Saini", html: senderHtml });
     return { success: true, mode: "sent" };
   } catch (error) {
     console.error("❌ [Email Service] Send failed:", error.message);
