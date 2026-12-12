@@ -18,14 +18,15 @@ const createTransporter = () => {
   }
 
   return nodemailer.createTransport({
+    service: host?.includes("gmail") ? "gmail" : undefined,
     host,
-    port: Number(process.env.SMTP_PORT) || 587,
-    secure: Number(process.env.SMTP_PORT) === 465,
+    port: 465,
+    secure: true,
     family: 4,
     auth: { user, pass },
-    connectionTimeout: 12000,
-    greetingTimeout: 12000,
-    socketTimeout: 15000,
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 10000,
   });
 };
 
