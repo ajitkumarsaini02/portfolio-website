@@ -39,7 +39,7 @@ const fullstackSeedProjects = [
     featured: false,
     category: "fullstack",
     icon: "Cpu",
-    image: "/assets/projects/codetrack.png?v=5",
+    image: "/assets/projects/codetrack.png?v=6",
     description:
       "A comprehensive full-stack MERN dashboard that syncs user ratings, solved problem counts, and daily streaks across LeetCode, Codeforces, CodeChef, GFG, and GitHub in real time.",
     bullets: [
