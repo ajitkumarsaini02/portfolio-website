@@ -2,7 +2,12 @@ import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PRINCIPLES } from "./aboutConfig";
 
-const AboutSkillsAndProfiles = ({ highlights, skillCategories, codingProfiles, liveProfileStats }) => (
+const AboutSkillsAndProfiles = ({
+  highlights,
+  skillCategories,
+  codingProfiles,
+  liveProfileStats,
+}) => (
   <>
     <div className="mp-about-subhead">
       <span className="mp-about-eyebrow">PROOF OF PRACTICE</span>
@@ -27,12 +32,16 @@ const AboutSkillsAndProfiles = ({ highlights, skillCategories, codingProfiles, l
       {skillCategories.map((cat, idx) => (
         <div key={cat.category} className="mp-about-skill-row">
           <div className="mp-about-skill-cat">
-            <span className="mp-about-row-idx">{String(idx + 1).padStart(2, "0")}</span>
+            <span className="mp-about-row-idx">
+              {String(idx + 1).padStart(2, "0")}
+            </span>
             <span>{cat.category.toUpperCase()}</span>
           </div>
           <div className="mp-about-skill-list">
             {cat.skills.map((skill) => (
-              <span key={skill.name} className="mp-about-skill-chip">{skill.name}</span>
+              <span key={skill.name} className="mp-about-skill-chip">
+                {skill.name}
+              </span>
             ))}
           </div>
         </div>
@@ -44,12 +53,20 @@ const AboutSkillsAndProfiles = ({ highlights, skillCategories, codingProfiles, l
     </div>
     <div className="mp-about-profiles-grid">
       {codingProfiles.map((profile) => (
-        <a key={profile.name} href={profile.url} target="_blank" rel="noopener noreferrer" className="mp-about-profile-cell">
+        <a
+          key={profile.name}
+          href={profile.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mp-about-profile-cell"
+        >
           <div className="mp-about-profile-top">
             <span className="mp-about-profile-title">{profile.name}</span>
             <span className="mp-about-profile-handle">{profile.handle}</span>
           </div>
-          <div className="mp-about-profile-stat">{liveProfileStats[profile.name] || profile.stats}</div>
+          <div className="mp-about-profile-stat">
+            {liveProfileStats[profile.name] || profile.stats}
+          </div>
           <div className="mp-about-profile-cta">
             <span>{profile.name.toUpperCase()} PROFILE</span>
             <ArrowUpRight size={13} />

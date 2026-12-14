@@ -1,6 +1,9 @@
 import express from "express";
 import rateLimit from "express-rate-limit";
-import { submitContact, getAllContacts } from "../controllers/contactController.js";
+import {
+  submitContact,
+  getAllContacts,
+} from "../controllers/contactController.js";
 
 const router = express.Router();
 
@@ -9,7 +12,8 @@ const contactLimiter = rateLimit({
   max: 5,
   message: {
     success: false,
-    message: "Too many contact requests from this IP, please try again after 15 minutes.",
+    message:
+      "Too many contact requests from this IP, please try again after 15 minutes.",
   },
   standardHeaders: true,
   legacyHeaders: false,

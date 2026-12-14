@@ -15,9 +15,23 @@ const ExperienceItem = ({ item, index }) => (
         </ul>
       )}
       {item.links?.length > 0 && (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", marginTop: "10px" }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "14px",
+            marginTop: "10px",
+          }}
+        >
           {item.links.map((lnk) => (
-            <a key={lnk.label} href={lnk.href} target="_blank" rel="noopener noreferrer" className="mp-timeline-link" style={{ marginTop: 0 }}>
+            <a
+              key={lnk.label}
+              href={lnk.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mp-timeline-link"
+              style={{ marginTop: 0 }}
+            >
               <span>{lnk.label}</span>
               <ArrowUpRight size={13} />
             </a>

@@ -1,5 +1,7 @@
 @keyframes mpBlink {
-  to { visibility: hidden; }
+  to {
+    visibility: hidden;
+  }
 }
 
 .mp-hero-subtitle {
@@ -29,7 +31,9 @@
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
 }
 
 .mp-hero-cta-primary:hover {
@@ -49,7 +53,10 @@
   font-size: 0.88rem;
   font-weight: 500;
   text-decoration: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .mp-hero-cta-secondary:hover {
@@ -84,7 +91,11 @@
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .mp-social-btn:hover {

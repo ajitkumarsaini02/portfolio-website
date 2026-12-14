@@ -4,10 +4,17 @@ const parseLiveStats = (statsData, githubData, cfDirectData) => {
   let parsed = { ...fallbackStats };
 
   if (statsData && Array.isArray(statsData.profiles)) {
-    const lc = statsData.profiles.find((p) => p.platform === "leetcode") || fallbackStats.leetcode;
-    const cc = statsData.profiles.find((p) => p.platform === "codechef") || fallbackStats.codechef;
-    const gfg = statsData.profiles.find((p) => p.platform === "gfg") || fallbackStats.gfg;
-    const cf = statsData.profiles.find((p) => p.platform === "codeforces") || fallbackStats.codeforces;
+    const lc =
+      statsData.profiles.find((p) => p.platform === "leetcode") ||
+      fallbackStats.leetcode;
+    const cc =
+      statsData.profiles.find((p) => p.platform === "codechef") ||
+      fallbackStats.codechef;
+    const gfg =
+      statsData.profiles.find((p) => p.platform === "gfg") || fallbackStats.gfg;
+    const cf =
+      statsData.profiles.find((p) => p.platform === "codeforces") ||
+      fallbackStats.codeforces;
 
     const total =
       (lc.totalSolved || fallbackStats.leetcode.totalSolved) +
@@ -24,14 +31,18 @@ const parseLiveStats = (statsData, githubData, cfDirectData) => {
         mediumSolved: lc.mediumSolved || fallbackStats.leetcode.mediumSolved,
         hardSolved: lc.hardSolved || fallbackStats.leetcode.hardSolved,
         maxRating: lc.maxRating || fallbackStats.leetcode.maxRating,
-        contestsParticipated: lc.contestsParticipated || fallbackStats.leetcode.contestsParticipated,
+        contestsParticipated:
+          lc.contestsParticipated ||
+          fallbackStats.leetcode.contestsParticipated,
         globalRank: lc.globalRank || fallbackStats.leetcode.globalRank,
       },
       codechef: {
         totalSolved: cc.totalSolved || fallbackStats.codechef.totalSolved,
         rating: cc.rating || fallbackStats.codechef.rating,
         maxRating: cc.maxRating || fallbackStats.codechef.maxRating,
-        contestsParticipated: cc.contestsParticipated || fallbackStats.codechef.contestsParticipated,
+        contestsParticipated:
+          cc.contestsParticipated ||
+          fallbackStats.codechef.contestsParticipated,
         stars: cc.stars || fallbackStats.codechef.stars,
         globalRank: cc.globalRank || fallbackStats.codechef.globalRank,
         countryRank: cc.countryRank || fallbackStats.codechef.countryRank,
@@ -44,9 +55,15 @@ const parseLiveStats = (statsData, githubData, cfDirectData) => {
       },
       codeforces: {
         totalSolved: cf.totalSolved || fallbackStats.codeforces.totalSolved,
-        rating: cfDirectData?.rating || cf.rating || fallbackStats.codeforces.rating,
-        maxRating: cfDirectData?.maxRating || cf.maxRating || fallbackStats.codeforces.maxRating,
-        contestsParticipated: cf.contestsParticipated || fallbackStats.codeforces.contestsParticipated,
+        rating:
+          cfDirectData?.rating || cf.rating || fallbackStats.codeforces.rating,
+        maxRating:
+          cfDirectData?.maxRating ||
+          cf.maxRating ||
+          fallbackStats.codeforces.maxRating,
+        contestsParticipated:
+          cf.contestsParticipated ||
+          fallbackStats.codeforces.contestsParticipated,
         easy: cf.questionsByType?.easy || fallbackStats.codeforces.easy,
         medium: cf.questionsByType?.medium || fallbackStats.codeforces.medium,
       },

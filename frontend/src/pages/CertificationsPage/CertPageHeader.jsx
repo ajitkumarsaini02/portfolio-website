@@ -15,16 +15,21 @@ const CertPageHeader = ({ totalCount }) => {
           <ShieldCheck size={16} /> Official Repository
         </span>
         <h1 className="cert-page-title">
-          Certifications &amp; <span className="gradient-text">Verified Credentials</span>
+          Certifications &amp;{" "}
+          <span className="gradient-text">Verified Credentials</span>
         </h1>
         <p className="cert-page-subtitle">
-          A curated catalog of verified industry credentials, cloud accreditations, software engineering simulations, and official course completions.
+          A curated catalog of verified industry credentials, cloud
+          accreditations, software engineering simulations, and official course
+          completions.
         </p>
 
         <div className="cert-page-stats-strip">
           <div className="cert-stat-badge">
             <Award size={15} style={{ color: "var(--primary)" }} />
-            <span><strong>{totalCount}</strong> Verified Records</span>
+            <span>
+              <strong>{totalCount}</strong> Verified Records
+            </span>
           </div>
           <div className="cert-stat-badge">
             <Sparkles size={15} style={{ color: "#F59E0B" }} />

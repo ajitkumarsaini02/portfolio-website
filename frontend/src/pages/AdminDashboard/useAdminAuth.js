@@ -3,7 +3,9 @@ import { useState, useEffect } from "react";
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const useAdminAuth = () => {
-  const [token, setToken] = useState(() => sessionStorage.getItem("admin_portfolio_token") || "");
+  const [token, setToken] = useState(
+    () => sessionStorage.getItem("admin_portfolio_token") || "",
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -37,7 +39,14 @@ const useAdminAuth = () => {
     sessionStorage.removeItem("admin_portfolio_token");
   };
 
-  return { token, isAuthenticated: Boolean(token), loading, error, login, logout };
+  return {
+    token,
+    isAuthenticated: Boolean(token),
+    loading,
+    error,
+    login,
+    logout,
+  };
 };
 
 export { useAdminAuth };

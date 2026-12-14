@@ -3,9 +3,12 @@ import { Mail, Phone, MapPin, Copy, Check, ArrowUpRight } from "lucide-react";
 
 const ContactInfoCard = ({ personalInfo, copied, onCopyEmail }) => (
   <div className="mp-contact-left-card">
-    <h3 className="mp-contact-heading">Let&rsquo;s find the useful next step.</h3>
+    <h3 className="mp-contact-heading">
+      Let&rsquo;s find the useful next step.
+    </h3>
     <p className="mp-contact-copy">
-      Open to software engineering internships, focused freelance work, and full-stack roles.
+      Open to software engineering internships, focused freelance work, and
+      full-stack roles.
     </p>
 
     <div className="mp-contact-btn-row">
@@ -18,14 +21,27 @@ const ContactInfoCard = ({ personalInfo, copied, onCopyEmail }) => (
         <span>Send an email</span>
         <ArrowUpRight size={15} />
       </a>
-      <button type="button" onClick={onCopyEmail} className="mp-hero-cta-secondary">
-        {copied ? <Check size={14} style={{ color: "#4ade80" }} /> : <Copy size={14} />}
+      <button
+        type="button"
+        onClick={onCopyEmail}
+        className="mp-hero-cta-secondary"
+      >
+        {copied ? (
+          <Check size={14} style={{ color: "#4ade80" }} />
+        ) : (
+          <Copy size={14} />
+        )}
         <span>{copied ? "Copied!" : "Copy email"}</span>
       </button>
     </div>
 
     <div className="mp-contact-meta-list">
-      <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}&su=Portfolio+Inquiry`} target="_blank" rel="noopener noreferrer" className="mp-contact-info-item">
+      <a
+        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}&su=Portfolio+Inquiry`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mp-contact-info-item"
+      >
         <Mail size={15} />
         <span>{personalInfo.email}</span>
       </a>

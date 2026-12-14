@@ -1,5 +1,11 @@
 import React from "react";
-import { Calendar, Clock, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
+import {
+  Calendar,
+  Clock,
+  ShieldCheck,
+  Sparkles,
+  CheckCircle2,
+} from "lucide-react";
 
 const ModalMetaGrid = ({ cert }) => {
   return (
@@ -47,7 +53,9 @@ const ModalMetaGrid = ({ cert }) => {
           <span className="cert-detail-label">Credential / Certificate ID</span>
           <div className="cert-detail-value">
             <ShieldCheck size={15} style={{ color: "var(--primary)" }} />
-            <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.84rem" }}>
+            <span
+              style={{ fontFamily: "var(--font-mono)", fontSize: "0.84rem" }}
+            >
               {cert.credentialId}
             </span>
           </div>

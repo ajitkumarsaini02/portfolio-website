@@ -1,5 +1,13 @@
 import React, { useState } from "react";
-import { Eye, Sparkles, Cloud, Terminal, TrendingUp, Award, ShieldCheck } from "lucide-react";
+import {
+  Eye,
+  Sparkles,
+  Cloud,
+  Terminal,
+  TrendingUp,
+  Award,
+  ShieldCheck,
+} from "lucide-react";
 
 const getCategoryIcon = (category) => {
   switch (category) {
@@ -68,13 +76,19 @@ const CardMedia = ({ cert, onSelect }) => {
         </span>
 
         {cert.isJobSimulation && (
-          <span className="cert-pill cert-pill-sim" title="Virtual Job Simulation Experience">
+          <span
+            className="cert-pill cert-pill-sim"
+            title="Virtual Job Simulation Experience"
+          >
             Job Simulation
           </span>
         )}
 
         {cert.percentile && (
-          <span className="cert-pill cert-pill-percentile" title="National Percentile">
+          <span
+            className="cert-pill cert-pill-percentile"
+            title="National Percentile"
+          >
             <Sparkles size={12} /> {cert.percentile}
           </span>
         )}

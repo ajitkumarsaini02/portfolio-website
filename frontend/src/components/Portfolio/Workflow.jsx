@@ -71,7 +71,10 @@ const Workflow = () => {
             <Layers size={13} />
             <span>Idea To Release</span>
           </div>
-          <h2 className="mp-section-title" style={{ fontSize: "clamp(1.5rem, 3vw, 1.9rem)" }}>
+          <h2
+            className="mp-section-title"
+            style={{ fontSize: "clamp(1.5rem, 3vw, 1.9rem)" }}
+          >
             A clear path from idea to release.
           </h2>
         </div>

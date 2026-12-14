@@ -1,7 +1,8 @@
 const personalInfo = {
   name: "Ajit Kumar Saini",
   role: "Full-Stack Developer (MERN) & Competitive Programmer",
-  tagline: "Building scalable full-stack web applications & solving complex DSA challenges.",
+  tagline:
+    "Building scalable full-stack web applications & solving complex DSA challenges.",
   location: "Ghaziabad, Uttar Pradesh, India",
   college: "ABES Engineering College, Ghaziabad (AKTU)",
   degree: "B.Tech in Computer Science & Engineering",
@@ -17,7 +18,8 @@ const personalInfo = {
     codechef: "https://www.codechef.com/users/ajitsaini94",
     codeforces: "https://codeforces.com/profile/ajitkumarsaini02",
     portfolio: "https://ajitkumarsaini.vercel.app/",
-    geeksforgeeks: "https://www.geeksforgeeks.org/profile/ajitkumarsaini02?tab=activity",
+    geeksforgeeks:
+      "https://www.geeksforgeeks.org/profile/ajitkumarsaini02?tab=activity",
   },
   roles: [
     "Full-Stack MERN Developer",
@@ -33,10 +35,35 @@ const personalInfo = {
 };
 
 const stats = [
-  { label: "LeetCode Problems", value: 711, suffix: "+", icon: "Code", highlight: "Contest Rating 1664" },
-  { label: "CodeChef Rating", value: 1455, suffix: "", icon: "Crown", highlight: "2★ Coder (Peak 1461)" },
-  { label: "B.Tech CGPA", value: 8.48, isFloat: true, suffix: "/10", icon: "GraduationCap", highlight: "Pre-final (3rd Year) • ABES" },
-  { label: "Open Source PRs", value: 20, suffix: "+", icon: "GitPullRequest", highlight: "GSSoC 2026 Contributor" },
+  {
+    label: "LeetCode Problems",
+    value: 711,
+    suffix: "+",
+    icon: "Code",
+    highlight: "Contest Rating 1664",
+  },
+  {
+    label: "CodeChef Rating",
+    value: 1455,
+    suffix: "",
+    icon: "Crown",
+    highlight: "2★ Coder (Peak 1461)",
+  },
+  {
+    label: "B.Tech CGPA",
+    value: 8.48,
+    isFloat: true,
+    suffix: "/10",
+    icon: "GraduationCap",
+    highlight: "Pre-final (3rd Year) • ABES",
+  },
+  {
+    label: "Open Source PRs",
+    value: 20,
+    suffix: "+",
+    icon: "GitPullRequest",
+    highlight: "GSSoC 2026 Contributor",
+  },
 ];
 
 const education = [
@@ -45,7 +72,8 @@ const education = [
     institution: "ABES Engineering College, Ghaziabad (AKTU)",
     period: "2024 — Present",
     score: "Pre-final (3rd Year) • CGPA: 8.48 / 10",
-    details: "Key focus on Full Stack Development, Data Structures & Algorithms, Database Systems, and Operating Systems.",
+    details:
+      "Key focus on Full Stack Development, Data Structures & Algorithms, Database Systems, and Operating Systems.",
   },
   {
     degree: "Senior Secondary (Class 12 – UP Board)",
@@ -59,7 +87,8 @@ const education = [
     institution: "L.F. Academy Inter College, Sambhal",
     period: "Completed Jul 2021",
     score: "Percentage: 79.16%",
-    details: "Strong foundational academics with distinction in Science and Mathematics.",
+    details:
+      "Strong foundational academics with distinction in Science and Mathematics.",
   },
 ];
 

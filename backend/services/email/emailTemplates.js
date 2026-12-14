@@ -1,6 +1,14 @@
 import { wrapEmailShell } from "./emailShell.js";
 
-const buildOwnerEmailHtml = ({ safeName, safeEmail, safeSubject, safeMessage, timestamp, replyUrl, portfolioUrl }) =>
+const buildOwnerEmailHtml = ({
+  safeName,
+  safeEmail,
+  safeSubject,
+  safeMessage,
+  timestamp,
+  replyUrl,
+  portfolioUrl,
+}) =>
   wrapEmailShell({
     badge: "NEW INQUIRY",
     heading: `New message from ${safeName}`,
@@ -51,7 +59,12 @@ const buildOwnerEmailHtml = ({ safeName, safeEmail, safeSubject, safeMessage, ti
     footerNote: "PORTFOLIO CONTACT DISPATCH · AJIT.DEV",
   });
 
-const buildSenderEmailHtml = ({ safeName, safeSubject, safeMessage, portfolioUrl }) =>
+const buildSenderEmailHtml = ({
+  safeName,
+  safeSubject,
+  safeMessage,
+  portfolioUrl,
+}) =>
   wrapEmailShell({
     badge: "MESSAGE RECEIVED",
     heading: `Hi ${safeName}, thanks for reaching out!`,

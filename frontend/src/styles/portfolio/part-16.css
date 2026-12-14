@@ -1,11 +1,12 @@
-
 .mp-stat-card {
   padding: 16px 14px;
   border-radius: 12px;
   background: var(--mp-surface);
   border: 1px solid var(--mp-border);
   text-align: center;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .mp-stat-card:hover {
@@ -92,4 +93,3 @@
   justify-content: center;
   padding: 20px;
 }
-

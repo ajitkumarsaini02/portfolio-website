@@ -30,7 +30,11 @@ const CertificateModal = ({ cert, onClose }) => {
 
   return (
     <AnimatePresence>
-      <div className="cert-modal-backdrop" onClick={onClose} role="presentation">
+      <div
+        className="cert-modal-backdrop"
+        onClick={onClose}
+        role="presentation"
+      >
         <motion.div
           className={`cert-modal-container ${isFullscreen ? "fullscreen" : ""}`}
           onClick={(e) => e.stopPropagation()}

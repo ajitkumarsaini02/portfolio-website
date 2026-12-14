@@ -1,5 +1,13 @@
 import React from "react";
-import { ShieldCheck, CheckCircle2, Calendar, Clock, AlertCircle, Eye, ExternalLink } from "lucide-react";
+import {
+  ShieldCheck,
+  CheckCircle2,
+  Calendar,
+  Clock,
+  AlertCircle,
+  Eye,
+  ExternalLink,
+} from "lucide-react";
 
 const CardBody = ({ cert, onSelect }) => {
   return (
@@ -12,7 +20,11 @@ const CardBody = ({ cert, onSelect }) => {
         <span className="cert-type-pill">{cert.credentialType}</span>
       </div>
 
-      <h3 className="cert-card-title" onClick={() => onSelect(cert)} title={cert.title}>
+      <h3
+        className="cert-card-title"
+        onClick={() => onSelect(cert)}
+        title={cert.title}
+      >
         {cert.title}
       </h3>
 
@@ -29,7 +41,10 @@ const CardBody = ({ cert, onSelect }) => {
             <Calendar size={13} /> {cert.issueDate}
           </span>
         ) : (
-          <span className="cert-timeline-item cert-timeline-verified" title="Verified Cohort Completion">
+          <span
+            className="cert-timeline-item cert-timeline-verified"
+            title="Verified Cohort Completion"
+          >
             <CheckCircle2 size={13} /> Verified Completion
           </span>
         )}

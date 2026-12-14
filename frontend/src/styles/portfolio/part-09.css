@@ -37,7 +37,9 @@
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  transition: color 0.18s ease, border-color 0.18s ease;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .mp-project-icon-link:hover {
@@ -89,4 +91,3 @@
   gap: 4px;
   transition: opacity 0.18s ease;
 }
-

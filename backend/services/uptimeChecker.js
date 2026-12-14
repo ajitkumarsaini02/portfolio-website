@@ -1,6 +1,14 @@
 const MONITORED_PROJECTS = [
-  { id: "codetrack", name: "CodeTrack", url: "https://codetrack-rho.vercel.app" },
-  { id: "portfolio", name: "Portfolio Website", url: "https://ajitkumarsaini.vercel.app" },
+  {
+    id: "codetrack",
+    name: "CodeTrack",
+    url: "https://codetrack-rho.vercel.app",
+  },
+  {
+    id: "portfolio",
+    name: "Portfolio Website",
+    url: "https://ajitkumarsaini.vercel.app",
+  },
 ];
 
 let uptimeCache = {
@@ -38,7 +46,7 @@ const pingProjects = async () => {
           lastChecked: new Date().toISOString(),
         };
       }
-    })
+    }),
   );
 
   uptimeCache = {

@@ -11,7 +11,11 @@ const CertToolbar = ({
 }) => {
   return (
     <section className="cert-toolbar-section">
-      <div className="cert-category-tabs" role="tablist" aria-label="Certificate Categories">
+      <div
+        className="cert-category-tabs"
+        role="tablist"
+        aria-label="Certificate Categories"
+      >
         {certificateCategories.map((cat) => {
           const isActive = selectedCategory === cat.id;
           const count = categoryCounts[cat.id] || 0;

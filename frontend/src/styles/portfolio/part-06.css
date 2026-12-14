@@ -1,4 +1,3 @@
-
 /* Right Column: Framed Portrait Card */
 .mp-portrait-card {
   padding: 16px;
@@ -92,4 +91,3 @@
   color: var(--mp-accent);
   flex-shrink: 0;
 }
-

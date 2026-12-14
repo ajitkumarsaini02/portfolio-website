@@ -31,7 +31,8 @@ const About = () => {
             </h2>
           </div>
           <p className="mp-about-sub">
-            The engineer behind the projects, algorithms, and full-stack systems.
+            The engineer behind the projects, algorithms, and full-stack
+            systems.
           </p>
         </div>
 

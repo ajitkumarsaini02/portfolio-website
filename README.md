@@ -98,26 +98,32 @@ src/
 ## 💻 Local Development
 
 1. **Clone the repository**:
+
    ```bash
    git clone https://github.com/ajitkumarsaini02/portfolio-website.git
    cd portfolio-website
    ```
 
 2. **Install dependencies**:
+
    ```bash
    npm install
    ```
 
 3. **Start local development server**:
+
    ```bash
    npm run dev
    ```
+
    Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 4. **Build for production**:
+
    ```bash
    npm run build
    ```
+
    Production assets are generated in the `dist/` directory.
 
 5. **Preview production build locally**:
@@ -136,6 +142,7 @@ src/
 ## 👤 Author
 
 **Ajit Kumar Saini**
+
 - Portfolio: [ajitkumarsaini.vercel.app](https://ajitkumarsaini.vercel.app/)
 - LinkedIn: [linkedin.com/in/ajit-kumar-saini](https://www.linkedin.com/in/ajit-kumar-saini/)
 - GitHub: [@ajitkumarsaini02](https://github.com/ajitkumarsaini02)

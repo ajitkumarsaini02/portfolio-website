@@ -4,7 +4,12 @@
   height: 38px;
   padding: 0 10px;
   overflow: hidden;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, padding 0.26s ease, transform 0.18s ease;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    padding 0.26s ease,
+    transform 0.18s ease;
 }
 
 .mp-social-label {
@@ -17,7 +22,10 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: max-width 0.28s ease, opacity 0.2s ease, margin-left 0.26s ease;
+  transition:
+    max-width 0.28s ease,
+    opacity 0.2s ease,
+    margin-left 0.26s ease;
 }
 
 .mp-social-btn:hover,

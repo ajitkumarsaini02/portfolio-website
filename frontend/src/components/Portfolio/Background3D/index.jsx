@@ -8,10 +8,19 @@ const Background3D = ({ bgTheme = "dark" }) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    const reduced = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    )?.matches;
     let rafId = 0;
-    let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0, hoverBoost = 0;
-    let angleY = 0.4, angleX = 0.25, velX = 0, velY = 0;
+    let mouseX = 0,
+      mouseY = 0,
+      targetX = 0,
+      targetY = 0,
+      hoverBoost = 0;
+    let angleY = 0.4,
+      angleX = 0.25,
+      velX = 0,
+      velY = 0;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -34,7 +43,8 @@ const Background3D = ({ bgTheme = "dark" }) => {
     window.addEventListener("mousemove", onMouseMove, { passive: true });
 
     const render = () => {
-      const w = window.innerWidth, h = window.innerHeight;
+      const w = window.innerWidth,
+        h = window.innerHeight;
       mouseX += (targetX - mouseX) * 0.08;
       mouseY += (targetY - mouseY) * 0.08;
       velX *= 0.92;
@@ -51,7 +61,14 @@ const Background3D = ({ bgTheme = "dark" }) => {
       }
 
       drawBackground3DScene(ctx, {
-        w, h, angleX, angleY, mouseX, mouseY, hoverBoost, isLight: bgTheme === "light",
+        w,
+        h,
+        angleX,
+        angleY,
+        mouseX,
+        mouseY,
+        hoverBoost,
+        isLight: bgTheme === "light",
       });
       if (!reduced) rafId = requestAnimationFrame(render);
     };

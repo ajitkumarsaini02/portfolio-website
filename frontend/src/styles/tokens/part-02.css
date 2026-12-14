@@ -1,40 +1,40 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg-main: #FAFAF9;
-  --bg-surface: #FFFFFF;
-  --bg-elevated: #E8F5E9;
-  --bg-card: #F7FAFC;
-  --bg-card-hover: #FFFFFF;
+  --bg-main: #fafaf9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e8f5e9;
+  --bg-card: #f7fafc;
+  --bg-card-hover: #ffffff;
   --bg-glass: rgba(255, 255, 255, 0.9);
 
-  --primary: #0F766E;
+  --primary: #0f766e;
   --primary-hover: #047857;
   --primary-dark: #047857;
-  --primary-contrast: #FFFFFF;
-  --secondary: #14B8A6;
-  --accent: #99F6E4;
-  --terracotta: #B45309;
+  --primary-contrast: #ffffff;
+  --secondary: #14b8a6;
+  --accent: #99f6e4;
+  --terracotta: #b45309;
 
-  --text-main: #1F2937;
+  --text-main: #1f2937;
   --text-sub: #374151;
-  --text-muted: #6B7280;
-  --text-dim: #9CA3AF;
-  --text-link: #0F766E;
+  --text-muted: #6b7280;
+  --text-dim: #9ca3af;
+  --text-link: #0f766e;
 
-  --border: #E5E7EB;
-  --border-strong: #CBD5E1;
-  --border-focus: #0F766E;
+  --border: #e5e7eb;
+  --border-strong: #cbd5e1;
+  --border-focus: #0f766e;
   --border-color: var(--border);
   --border-card: var(--border);
-  --border-subtle: #F3F4F6;
+  --border-subtle: #f3f4f6;
 
-  --success: #22C556;
+  --success: #22c556;
   --success-bg: rgba(34, 197, 86, 0.12);
   --success-border: rgba(34, 197, 86, 0.28);
-  --warning: #B45309;
-  --info: #0F766E;
-  --error: #DC2626;
+  --warning: #b45309;
+  --info: #0f766e;
+  --error: #dc2626;
 
   --shadow-sm: 0 2px 8px rgba(31, 41, 55, 0.04);
   --shadow-md: 0 10px 28px rgba(31, 41, 55, 0.06);
@@ -42,17 +42,16 @@
   --shadow-accent: 0 6px 20px rgba(15, 118, 110, 0.2);
   --shadow-card: 0 4px 20px rgba(31, 41, 55, 0.04);
 
-  --cert-bg: #FAFAF9;
-  --cert-card-bg: #F7FAFC;
-  --cert-card-border: #E5E7EB;
-  --cert-card-border-hover: #0F766E;
-  --cert-primary: #0F766E;
-  --cert-secondary: #14B8A6;
-  --cert-text-main: #1F2937;
-  --cert-text-muted: #6B7280;
+  --cert-bg: #fafaf9;
+  --cert-card-bg: #f7fafc;
+  --cert-card-border: #e5e7eb;
+  --cert-card-border-hover: #0f766e;
+  --cert-primary: #0f766e;
+  --cert-secondary: #14b8a6;
+  --cert-text-main: #1f2937;
+  --cert-text-muted: #6b7280;
   --cert-pill-bg: rgba(15, 118, 110, 0.09);
   --cert-pill-border: rgba(15, 118, 110, 0.22);
-  --cert-modal-bg: #FFFFFF;
+  --cert-modal-bg: #ffffff;
   --cert-modal-overlay: rgba(31, 41, 55, 0.6);
 }
-

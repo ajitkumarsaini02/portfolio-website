@@ -21,7 +21,9 @@
   font-size: 0.9rem;
   color: var(--mp-text);
   outline: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
 }
 
 .mp-input::placeholder,
@@ -61,7 +63,9 @@
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
 }
 
 .mp-submit-btn:hover:not(:disabled) {
@@ -88,4 +92,3 @@
   margin-top: 56px;
   background: var(--mp-bg);
 }
-

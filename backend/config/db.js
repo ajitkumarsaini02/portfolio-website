@@ -6,7 +6,9 @@ const connectDB = async () => {
   const uri = process.env.MONGODB_URI;
 
   if (!uri || uri.includes("<username>")) {
-    console.warn("⚠️  [DB] MONGODB_URI not configured in .env. Running in memory-only mode.");
+    console.warn(
+      "⚠️  [DB] MONGODB_URI not configured in .env. Running in memory-only mode.",
+    );
     return false;
   }
 

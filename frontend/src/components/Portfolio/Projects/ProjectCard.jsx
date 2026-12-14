@@ -2,9 +2,17 @@ import React from "react";
 import { Github, ExternalLink } from "lucide-react";
 
 const ProjectCard = ({ project, uptime, onSelect }) => (
-  <article className="mp-project-card mp-project-card--clickable" onClick={() => onSelect(project)}>
+  <article
+    className="mp-project-card mp-project-card--clickable"
+    onClick={() => onSelect(project)}
+  >
     <div className="mp-project-thumb-wrap">
-      <img src={project.image} alt={project.title} className="mp-project-thumb" loading="lazy" />
+      <img
+        src={project.image}
+        alt={project.title}
+        className="mp-project-thumb"
+        loading="lazy"
+      />
     </div>
 
     <div className="mp-project-body">
@@ -18,12 +26,26 @@ const ProjectCard = ({ project, uptime, onSelect }) => (
             </span>
           )}
           {project.links?.github && (
-            <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="mp-project-icon-link" aria-label={`${project.title} GitHub repository`} title="Source Code">
+            <a
+              href={project.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mp-project-icon-link"
+              aria-label={`${project.title} GitHub repository`}
+              title="Source Code"
+            >
               <Github size={14} />
             </a>
           )}
           {project.links?.demo && (
-            <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="mp-project-icon-link" aria-label={`${project.title} live demo`} title="Live Demo">
+            <a
+              href={project.links.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mp-project-icon-link"
+              aria-label={`${project.title} live demo`}
+              title="Live Demo"
+            >
               <ExternalLink size={14} />
             </a>
           )}
@@ -34,7 +56,9 @@ const ProjectCard = ({ project, uptime, onSelect }) => (
 
       <div className="mp-project-tags">
         {project.tech.slice(0, 4).map((tech) => (
-          <span key={tech} className="mp-tag">{tech}</span>
+          <span key={tech} className="mp-tag">
+            {tech}
+          </span>
         ))}
       </div>
     </div>

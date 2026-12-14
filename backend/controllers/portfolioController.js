@@ -19,7 +19,9 @@ const ensurePortfolioSeeded = async () => {
 const getPortfolioData = async (req, res) => {
   try {
     if (!getDbStatus()) {
-      return res.status(200).json({ success: true, source: "fallback", portfolio: portfolioSeed });
+      return res
+        .status(200)
+        .json({ success: true, source: "fallback", portfolio: portfolioSeed });
     }
     let doc = await Portfolio.findOne({ slug: "main" }).lean();
     if (!doc) {
@@ -38,12 +40,14 @@ const getPortfolioData = async (req, res) => {
 const updatePortfolioData = async (req, res) => {
   try {
     if (!getDbStatus()) {
-      return res.status(503).json({ success: false, message: "Database not connected" });
+      return res
+        .status(503)
+        .json({ success: false, message: "Database not connected" });
     }
     const updated = await Portfolio.findOneAndUpdate(
       { slug: "main" },
       { $set: req.body },
-      { new: true, upsert: true }
+      { new: true, upsert: true },
     );
     return res.status(200).json({ success: true, portfolio: updated });
   } catch (error) {

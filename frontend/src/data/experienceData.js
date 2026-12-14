@@ -5,7 +5,8 @@ const experience = [
     period: "Sep 2026 — Nov 2026",
     type: "Remote Internship",
     badge: "Enterprise ERP",
-    github: "https://github.com/ajitkumarsaini02/retail-inventory-management-system",
+    github:
+      "https://github.com/ajitkumarsaini02/retail-inventory-management-system",
     certificate: "/assets/certificates/hcltech-retail-inventory-internship.pdf",
     certificateId: "HCL-ABES-00453",
     points: [

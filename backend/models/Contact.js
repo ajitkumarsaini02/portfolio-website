@@ -50,7 +50,7 @@ const contactSchema = new mongoose.Schema(
       maxLength: 500,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 const Contact = mongoose.model("Contact", contactSchema);

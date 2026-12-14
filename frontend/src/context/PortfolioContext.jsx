@@ -1,5 +1,8 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { personalInfo as fallbackPersonal, education as fallbackEducation } from "../data/personalData";
+import {
+  personalInfo as fallbackPersonal,
+  education as fallbackEducation,
+} from "../data/personalData";
 import { experience as fallbackExperience } from "../data/experienceData";
 import { skillCategories as fallbackSkills } from "../data/skillsData";
 import { fullstackProjects } from "../data/projects/fullstackProjects";
@@ -39,19 +42,32 @@ const PortfolioProvider = ({ children }) => {
         const p = data.portfolio;
         const LINKEDIN_URL = "https://www.linkedin.com/in/ajit-kumar-saini/";
         const personalInfo = p.personalInfo
-          ? { ...p.personalInfo, socials: { ...p.personalInfo.socials, linkedin: LINKEDIN_URL } }
+          ? {
+              ...p.personalInfo,
+              socials: { ...p.personalInfo.socials, linkedin: LINKEDIN_URL },
+            }
           : fallbackPersonal;
-        const codingProfiles = (p.codingProfiles?.length ? p.codingProfiles : fallbackProfiles).map((item) =>
-          item.name === "LinkedIn" ? { ...item, handle: "ajit-kumar-saini", url: LINKEDIN_URL } : item
+        const codingProfiles = (
+          p.codingProfiles?.length ? p.codingProfiles : fallbackProfiles
+        ).map((item) =>
+          item.name === "LinkedIn"
+            ? { ...item, handle: "ajit-kumar-saini", url: LINKEDIN_URL }
+            : item,
         );
         setPortfolio({
           personalInfo,
           education: p.education?.length ? p.education : fallbackEducation,
           experience: p.experience?.length ? p.experience : fallbackExperience,
-          skillCategories: p.skillCategories?.length ? p.skillCategories : fallbackSkills,
-          projects: p.projects?.length ? p.projects : fallbackPortfolio.projects,
+          skillCategories: p.skillCategories?.length
+            ? p.skillCategories
+            : fallbackSkills,
+          projects: p.projects?.length
+            ? p.projects
+            : fallbackPortfolio.projects,
           codingProfiles,
-          certifications: p.certifications?.length ? p.certifications : fallbackPortfolio.certifications,
+          certifications: p.certifications?.length
+            ? p.certifications
+            : fallbackPortfolio.certifications,
         });
         setDbSource(data.source || "mongodb");
         setLoaded(true);

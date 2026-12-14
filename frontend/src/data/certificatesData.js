@@ -2,11 +2,7 @@ import { cloudCerts } from "./certificates/cloudCerts";
 import { analyticsCerts } from "./certificates/analyticsCerts";
 import { webAndAiCerts } from "./certificates/webAndAiCerts";
 
-const certificatesData = [
-  ...cloudCerts,
-  ...analyticsCerts,
-  ...webAndAiCerts,
-];
+const certificatesData = [...cloudCerts, ...analyticsCerts, ...webAndAiCerts];
 
 const certificateCategories = [
   { id: "all", label: "All Credentials" },

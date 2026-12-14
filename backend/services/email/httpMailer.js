@@ -1,4 +1,11 @@
-const sendViaBrevo = async ({ fromName, fromEmail, to, replyTo, subject, html }) => {
+const sendViaBrevo = async ({
+  fromName,
+  fromEmail,
+  to,
+  replyTo,
+  subject,
+  html,
+}) => {
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) return null;
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -12,16 +19,29 @@ const sendViaBrevo = async ({ fromName, fromEmail, to, replyTo, subject, html })
       htmlContent: html,
     }),
   });
-  if (!res.ok) throw new Error(`Brevo API error (${res.status}): ${await res.text().catch(() => res.statusText)}`);
+  if (!res.ok)
+    throw new Error(
+      `Brevo API error (${res.status}): ${await res.text().catch(() => res.statusText)}`,
+    );
   return { mode: "sent_brevo" };
 };
 
-const sendViaResend = async ({ fromName, fromEmail, to, replyTo, subject, html }) => {
+const sendViaResend = async ({
+  fromName,
+  fromEmail,
+  to,
+  replyTo,
+  subject,
+  html,
+}) => {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return null;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+    },
     body: JSON.stringify({
       from: `${fromName} <${process.env.RESEND_FROM || fromEmail}>`,
       to: [to],
@@ -30,7 +50,10 @@ const sendViaResend = async ({ fromName, fromEmail, to, replyTo, subject, html }
       html,
     }),
   });
-  if (!res.ok) throw new Error(`Resend API error (${res.status}): ${await res.text().catch(() => res.statusText)}`);
+  if (!res.ok)
+    throw new Error(
+      `Resend API error (${res.status}): ${await res.text().catch(() => res.statusText)}`,
+    );
   return { mode: "sent_resend" };
 };
 

@@ -14,7 +14,10 @@ const getConnectLinks = (personalInfo) =>
     { label: "LeetCode", href: personalInfo.socials?.leetcode },
     { label: "CodeChef", href: personalInfo.socials?.codechef },
     { label: "Codeforces", href: personalInfo.socials?.codeforces },
-    { label: "Email", href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}&su=Portfolio+Inquiry` },
+    {
+      label: "Email",
+      href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}&su=Portfolio+Inquiry`,
+    },
   ].filter((item) => item.href);
 
 export { QUICK_LINKS, getConnectLinks };

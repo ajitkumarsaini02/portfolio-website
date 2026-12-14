@@ -66,7 +66,9 @@ const ModalDetails = ({ cert }) => {
         ) : (
           <div className="cert-unverified-note">
             <ShieldCheck size={15} />
-            <span>Verified via official academic &amp; institutional record</span>
+            <span>
+              Verified via official academic &amp; institutional record
+            </span>
           </div>
         )}
       </div>

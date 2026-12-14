@@ -15,7 +15,9 @@ const Projects = () => {
 
   const FILTERS = [
     { id: "all", label: "All Projects" },
-    ...Array.from(new Set(ALL_PROJECTS.map((p) => p.category).filter(Boolean))).map((cat) => ({
+    ...Array.from(
+      new Set(ALL_PROJECTS.map((p) => p.category).filter(Boolean)),
+    ).map((cat) => ({
       id: cat,
       label: CATEGORY_LABELS[cat] || cat,
     })),
@@ -30,7 +32,10 @@ const Projects = () => {
       .catch(() => {});
   }, []);
 
-  const visibleProjects = filter === "all" ? ALL_PROJECTS : ALL_PROJECTS.filter((p) => p.category === filter);
+  const visibleProjects =
+    filter === "all"
+      ? ALL_PROJECTS
+      : ALL_PROJECTS.filter((p) => p.category === filter);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -42,17 +47,35 @@ const Projects = () => {
 
   return (
     <section id="projects" className="mp-section">
-      <motion.div className="mp-container" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.5 }}>
+      <motion.div
+        className="mp-container"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.5 }}
+      >
         <div className="mp-section-header">
           <div className="mp-pill-badge">
-            <Briefcase size={13} /><span>Explore My Latest Completed Projects</span>
+            <Briefcase size={13} />
+            <span>Explore My Latest Completed Projects</span>
           </div>
           <h2 className="mp-section-title">My Projects</h2>
         </div>
 
-        <div className="mp-filter-row" role="tablist" aria-label="Filter projects">
+        <div
+          className="mp-filter-row"
+          role="tablist"
+          aria-label="Filter projects"
+        >
           {FILTERS.map((f) => (
-            <button key={f.id} type="button" role="tab" aria-selected={filter === f.id} className={`mp-filter-btn ${filter === f.id ? "active" : ""}`} onClick={() => setFilter(f.id)}>
+            <button
+              key={f.id}
+              type="button"
+              role="tab"
+              aria-selected={filter === f.id}
+              className={`mp-filter-btn ${filter === f.id ? "active" : ""}`}
+              onClick={() => setFilter(f.id)}
+            >
               {f.label}
             </button>
           ))}
@@ -60,19 +83,33 @@ const Projects = () => {
 
         <div className="mp-projects-list">
           {visibleProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} uptime={uptimeMap[project.id]} onSelect={setSelectedProject} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              uptime={uptimeMap[project.id]}
+              onSelect={setSelectedProject}
+            />
           ))}
         </div>
 
         <p className="mp-section-cta">
           Want to see more projects?{" "}
-          <a href={personalInfo.socials.github} target="_blank" rel="noopener noreferrer" className="mp-accent-link">
-            <span>Visit my GitHub</span><ArrowUpRight size={14} />
+          <a
+            href={personalInfo.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mp-accent-link"
+          >
+            <span>Visit my GitHub</span>
+            <ArrowUpRight size={14} />
           </a>
         </p>
       </motion.div>
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 };

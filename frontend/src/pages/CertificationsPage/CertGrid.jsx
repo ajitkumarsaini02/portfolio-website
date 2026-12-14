@@ -29,7 +29,10 @@ const CertGrid = ({
           <div className="cert-empty-state glass-card">
             <Filter size={36} className="cert-empty-icon" />
             <h3>No matching certificates found</h3>
-            <p>Try resetting the search query or selecting a different category filter.</p>
+            <p>
+              Try resetting the search query or selecting a different category
+              filter.
+            </p>
             <button
               type="button"
               className="btn btn-outline"
@@ -48,7 +51,8 @@ const CertGrid = ({
         <div className="cert-banner-text">
           <h4>Verified Certificate Archive</h4>
           <p>
-            All {totalCount} credentials feature genuine certificate documents and official verification links where available.
+            All {totalCount} credentials feature genuine certificate documents
+            and official verification links where available.
           </p>
         </div>
       </section>

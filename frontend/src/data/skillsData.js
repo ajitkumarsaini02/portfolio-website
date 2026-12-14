@@ -27,7 +27,11 @@ const skillCategories = [
     category: "Core Computer Science",
     icon: "Binary",
     skills: [
-      { name: "Data Structures & Algorithms (DSA)", level: 92, tag: "Problem Solving" },
+      {
+        name: "Data Structures & Algorithms (DSA)",
+        level: 92,
+        tag: "Problem Solving",
+      },
       { name: "Object-Oriented Programming (OOP)", level: 90, tag: "Paradigm" },
       { name: "Database Management Systems (DBMS)", level: 86, tag: "Data" },
       { name: "Operating Systems (OS)", level: 85, tag: "Core" },

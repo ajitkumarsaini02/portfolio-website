@@ -13,7 +13,14 @@ import AdminReplyModal from "./AdminReplyModal";
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const AdminDashboard = ({ onBackToHome, bgTheme = "dark", onToggleTheme }) => {
-  const { token, isAuthenticated, loading: authLoading, error: authError, login, logout } = useAdminAuth();
+  const {
+    token,
+    isAuthenticated,
+    loading: authLoading,
+    error: authError,
+    login,
+    logout,
+  } = useAdminAuth();
   const [activeTab, setActiveTab] = useState("overview");
   const [messages, setMessages] = useState([]);
   const [analytics, setAnalytics] = useState(null);
@@ -26,7 +33,9 @@ const AdminDashboard = ({ onBackToHome, bgTheme = "dark", onToggleTheme }) => {
     setLoading(true);
     try {
       const [mRes, aRes] = await Promise.all([
-        fetch(`${API_BASE}/api/admin/messages?status=${filter}`, { headers: { Authorization: `Bearer ${token}` } }),
+        fetch(`${API_BASE}/api/admin/messages?status=${filter}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        }),
         fetch(`${API_BASE}/api/analytics/summary`),
       ]);
       const [mJson, aJson] = await Promise.all([mRes.json(), aRes.json()]);
@@ -37,22 +46,38 @@ const AdminDashboard = ({ onBackToHome, bgTheme = "dark", onToggleTheme }) => {
     }
   }, [token, filter]);
 
-  useEffect(() => { fetchData(); }, [fetchData]);
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
 
   const mutateMessage = async (path, method, body) => {
     await fetch(`${API_BASE}${path}`, {
       method,
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       ...(body ? { body: JSON.stringify(body) } : {}),
     }).catch(() => {});
     fetchData();
   };
 
   if (!isAuthenticated) {
-    return <AdminLogin onLogin={login} loading={authLoading} error={authError} onBackToHome={onBackToHome} bgTheme={bgTheme} onToggleTheme={onToggleTheme} />;
+    return (
+      <AdminLogin
+        onLogin={login}
+        loading={authLoading}
+        error={authError}
+        onBackToHome={onBackToHome}
+        bgTheme={bgTheme}
+        onToggleTheme={onToggleTheme}
+      />
+    );
   }
 
-  const unreadCount = analytics?.unreadMessages ?? messages.filter((m) => m.status === "unread").length;
+  const unreadCount =
+    analytics?.unreadMessages ??
+    messages.filter((m) => m.status === "unread").length;
   const tabs = [
     { id: "overview", label: "Overview", icon: BarChart3 },
     { id: "inbox", label: "Inquiries Inbox", icon: Inbox, badge: unreadCount },
@@ -61,31 +86,78 @@ const AdminDashboard = ({ onBackToHome, bgTheme = "dark", onToggleTheme }) => {
   ];
 
   const msgProps = {
-    messages, filter, setFilter, loading, onOpenReply: setActiveReply,
-    onUpdateStatus: (id, status) => mutateMessage(`/api/admin/messages/${id}`, "PATCH", { status }),
-    onUpdateMeta: (id, meta) => mutateMessage(`/api/admin/messages/${id}/meta`, "PATCH", meta),
-    onDelete: (id) => window.confirm("Delete this message?") && mutateMessage(`/api/admin/messages/${id}`, "DELETE"),
+    messages,
+    filter,
+    setFilter,
+    loading,
+    onOpenReply: setActiveReply,
+    onUpdateStatus: (id, status) =>
+      mutateMessage(`/api/admin/messages/${id}`, "PATCH", { status }),
+    onUpdateMeta: (id, meta) =>
+      mutateMessage(`/api/admin/messages/${id}/meta`, "PATCH", meta),
+    onDelete: (id) =>
+      window.confirm("Delete this message?") &&
+      mutateMessage(`/api/admin/messages/${id}`, "DELETE"),
   };
 
   return (
-    <div style={{ maxWidth: "1140px", margin: "0 auto", padding: "40px 24px 80px" }}>
-      <AdminHeader onBackToHome={onBackToHome} bgTheme={bgTheme} onToggleTheme={onToggleTheme} fetchData={fetchData} loading={loading} logout={logout} />
+    <div
+      style={{
+        maxWidth: "1140px",
+        margin: "0 auto",
+        padding: "40px 24px 80px",
+      }}
+    >
+      <AdminHeader
+        onBackToHome={onBackToHome}
+        bgTheme={bgTheme}
+        onToggleTheme={onToggleTheme}
+        fetchData={fetchData}
+        loading={loading}
+        logout={logout}
+      />
       <AdminStatsBar stats={analytics} />
 
       <div className="mp-admin-tabs" role="tablist" aria-label="Admin sections">
         {tabs.map(({ id, label, icon: Icon, badge }) => (
-          <button key={id} type="button" role="tab" aria-selected={activeTab === id} className={`mp-admin-tab ${activeTab === id ? "active" : ""}`} onClick={() => setActiveTab(id)}>
-            <Icon size={15} /><span>{label}</span>
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === id}
+            className={`mp-admin-tab ${activeTab === id ? "active" : ""}`}
+            onClick={() => setActiveTab(id)}
+          >
+            <Icon size={15} />
+            <span>{label}</span>
             {badge > 0 && <span className="mp-admin-badge">{badge}</span>}
           </button>
         ))}
       </div>
 
-      {activeTab === "overview" && (<><AdminAnalyticsPanel analytics={analytics} /><AdminMessagesTable {...msgProps} /></>)}
+      {activeTab === "overview" && (
+        <>
+          <AdminAnalyticsPanel analytics={analytics} />
+          <AdminMessagesTable {...msgProps} />
+        </>
+      )}
       {activeTab === "inbox" && <AdminMessagesTable {...msgProps} />}
-      {activeTab === "cms" && <AdminPortfolioEditor token={token} apiBase={API_BASE} />}
+      {activeTab === "cms" && (
+        <AdminPortfolioEditor token={token} apiBase={API_BASE} />
+      )}
       {activeTab === "system" && <AdminSystemPanel apiBase={API_BASE} />}
-      {activeReply && <AdminReplyModal message={activeReply} token={token} apiBase={API_BASE} onClose={() => setActiveReply(null)} onSuccess={() => { setActiveReply(null); fetchData(); }} />}
+      {activeReply && (
+        <AdminReplyModal
+          message={activeReply}
+          token={token}
+          apiBase={API_BASE}
+          onClose={() => setActiveReply(null)}
+          onSuccess={() => {
+            setActiveReply(null);
+            fetchData();
+          }}
+        />
+      )}
     </div>
   );
 };

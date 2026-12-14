@@ -27,7 +27,9 @@ const Education = () => {
         <div className="mp-edu-list">
           {education.map((edu, idx) => (
             <div key={`${edu.degree}-${idx}`} className="mp-edu-row">
-              <span className="mp-edu-idx">{String(idx + 1).padStart(2, "0")}</span>
+              <span className="mp-edu-idx">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
               <div className="mp-edu-main">
                 <h3 className="mp-edu-degree">{edu.degree}</h3>
                 <p className="mp-edu-inst">{edu.institution}</p>

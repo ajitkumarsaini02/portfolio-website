@@ -25,7 +25,8 @@ const App = () => {
     const saved = localStorage.getItem("portfolio-bg-theme");
     return saved === "light" ? "light" : "dark";
   });
-  const { isCertificatesPage, isAdminPage, isNotFound, navigateToHome } = usePortfolioRouting();
+  const { isCertificatesPage, isAdminPage, isNotFound, navigateToHome } =
+    usePortfolioRouting();
 
   useAnalyticsTracker();
 
@@ -43,46 +44,50 @@ const App = () => {
     <PortfolioProvider>
       <LiveStatsProvider>
         <div className="mp-app">
-        <Background3D bgTheme={bgTheme} />
-        {isAdminPage ? (
-          <>
-            <AdminDashboard onBackToHome={navigateToHome} bgTheme={bgTheme} onToggleTheme={toggleTheme} />
-            <Footer />
-          </>
-        ) : isCertificatesPage ? (
-          <>
-            <CertificationsPage
-              theme={bgTheme === "light" ? "light" : "dark"}
-              toggleTheme={toggleTheme}
-              onBackToHome={navigateToHome}
-            />
-            <Footer />
-          </>
-        ) : isNotFound ? (
-          <>
-            <NotFoundPage onBackToHome={navigateToHome} />
-            <Footer />
-          </>
-        ) : (
-          <>
-            <Navbar bgTheme={bgTheme} onCycleTheme={toggleTheme} />
-            <main>
-              <Hero />
-              <About />
-              <Services />
-              <Projects />
-              <Experience />
-              <Education />
-              <Certifications />
-              <Workflow />
-              <Faq />
-              <Contact />
-            </main>
-            <Footer />
-          </>
-        )}
-      </div>
-    </LiveStatsProvider>
+          <Background3D bgTheme={bgTheme} />
+          {isAdminPage ? (
+            <>
+              <AdminDashboard
+                onBackToHome={navigateToHome}
+                bgTheme={bgTheme}
+                onToggleTheme={toggleTheme}
+              />
+              <Footer />
+            </>
+          ) : isCertificatesPage ? (
+            <>
+              <CertificationsPage
+                theme={bgTheme === "light" ? "light" : "dark"}
+                toggleTheme={toggleTheme}
+                onBackToHome={navigateToHome}
+              />
+              <Footer />
+            </>
+          ) : isNotFound ? (
+            <>
+              <NotFoundPage onBackToHome={navigateToHome} />
+              <Footer />
+            </>
+          ) : (
+            <>
+              <Navbar bgTheme={bgTheme} onCycleTheme={toggleTheme} />
+              <main>
+                <Hero />
+                <About />
+                <Services />
+                <Projects />
+                <Experience />
+                <Education />
+                <Certifications />
+                <Workflow />
+                <Faq />
+                <Contact />
+              </main>
+              <Footer />
+            </>
+          )}
+        </div>
+      </LiveStatsProvider>
     </PortfolioProvider>
   );
 };

@@ -21,7 +21,10 @@ const ModalMedia = ({ cert }) => {
             <p className="cert-modal-fallback-desc">{cert.title}</p>
             <div className="cert-modal-asset-notice">
               <Info size={16} />
-              <span>Asset mapping: Place certificate file at <code>{cert.image}</code></span>
+              <span>
+                Asset mapping: Place certificate file at{" "}
+                <code>{cert.image}</code>
+              </span>
             </div>
           </div>
         )}

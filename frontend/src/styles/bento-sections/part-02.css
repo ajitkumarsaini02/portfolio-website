@@ -87,7 +87,9 @@
   background: var(--bg-card);
   border: 1px solid var(--border);
   overflow: hidden;
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast);
 }
 .project-card:hover {
   transform: translateY(-3px);

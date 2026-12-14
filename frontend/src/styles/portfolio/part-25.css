@@ -28,7 +28,9 @@
   border-radius: 14px;
   background: var(--mp-surface);
   border: 1px solid var(--mp-border);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .mp-workflow-card:hover {
@@ -78,4 +80,3 @@
 .mp-faq-card:hover {
   border-color: var(--mp-border-hover);
 }
-

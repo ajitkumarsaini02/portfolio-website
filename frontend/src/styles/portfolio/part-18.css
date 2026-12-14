@@ -14,7 +14,9 @@
   font-size: 0.84rem;
   font-weight: 600;
   text-decoration: none;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
 }
 
 .mp-modal-btn:hover {
@@ -88,6 +90,8 @@
   background: var(--mp-surface);
   border: 1px solid var(--mp-border);
   text-decoration: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease;
 }
-

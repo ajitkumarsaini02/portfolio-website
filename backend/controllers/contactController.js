@@ -9,11 +9,21 @@ const submitContact = async (req, res) => {
     const { name, email, subject, message } = req.body || {};
 
     if (!name?.trim() || !email?.trim() || !message?.trim()) {
-      return res.status(400).json({ success: false, message: "Name, email, and message are required." });
+      return res
+        .status(400)
+        .json({
+          success: false,
+          message: "Name, email, and message are required.",
+        });
     }
 
     if (!isValidEmail(email)) {
-      return res.status(400).json({ success: false, message: "Please provide a valid email address." });
+      return res
+        .status(400)
+        .json({
+          success: false,
+          message: "Please provide a valid email address.",
+        });
     }
 
     const contactData = {
@@ -42,17 +52,26 @@ const submitContact = async (req, res) => {
     });
   } catch (error) {
     console.error("❌ [ContactController] Submission failed:", error);
-    return res.status(500).json({ success: false, message: "Failed to send message. Please try again." });
+    return res
+      .status(500)
+      .json({
+        success: false,
+        message: "Failed to send message. Please try again.",
+      });
   }
 };
 
 const getAllContacts = async (req, res) => {
   try {
     if (!getDbStatus()) {
-      return res.status(200).json({ success: true, contacts: [], mode: "memory_only" });
+      return res
+        .status(200)
+        .json({ success: true, contacts: [], mode: "memory_only" });
     }
     const contacts = await Contact.find().sort({ createdAt: -1 }).limit(50);
-    return res.status(200).json({ success: true, total: contacts.length, contacts });
+    return res
+      .status(200)
+      .json({ success: true, total: contacts.length, contacts });
   } catch (error) {
     return res.status(500).json({ success: false, error: error.message });
   }

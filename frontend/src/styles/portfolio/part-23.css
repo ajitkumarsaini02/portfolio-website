@@ -64,7 +64,9 @@
   font-size: 0.84rem;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
 }
 
 .mp-admin-tab:hover {
@@ -91,4 +93,3 @@
   background: var(--mp-accent);
   color: #ffffff;
 }
-

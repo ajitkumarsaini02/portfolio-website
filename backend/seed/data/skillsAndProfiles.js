@@ -27,7 +27,11 @@ const skillCategories = [
     category: "Core Computer Science",
     icon: "Binary",
     skills: [
-      { name: "Data Structures & Algorithms (DSA)", level: 92, tag: "Problem Solving" },
+      {
+        name: "Data Structures & Algorithms (DSA)",
+        level: 92,
+        tag: "Problem Solving",
+      },
       { name: "Object-Oriented Programming (OOP)", level: 90, tag: "Paradigm" },
       { name: "Database Management Systems (DBMS)", level: 86, tag: "Data" },
       { name: "Operating Systems (OS)", level: 85, tag: "Core" },
@@ -50,12 +54,48 @@ const skillCategories = [
 ];
 
 const codingProfiles = [
-  { name: "LeetCode", handle: "@ajitkumarsaini02", stats: "746 Solved • Rating 1750", url: "https://leetcode.com/u/ajitkumarsaini02", icon: "Code" },
-  { name: "GitHub", handle: "@ajitkumarsaini02", stats: "23 Repos • 20+ Merged PRs", url: "https://github.com/ajitkumarsaini02", icon: "GitBranch" },
-  { name: "CodeChef", handle: "@ajitsaini94", stats: "2★ Coder • Rating 1525", url: "https://www.codechef.com/users/ajitsaini94", icon: "Crown" },
-  { name: "Codeforces", handle: "@ajitkumarsaini02", stats: "Rating 1022 • 36 Solved", url: "https://codeforces.com/profile/ajitkumarsaini02", icon: "Terminal" },
-  { name: "GeeksforGeeks", handle: "@ajitkumarsaini02", stats: "95 Solved • Active Practice", url: "https://www.geeksforgeeks.org/profile/ajitkumarsaini02?tab=activity", icon: "BookMarked" },
-  { name: "LinkedIn", handle: "ajit-kumar-saini", stats: "Professional Network", url: "https://www.linkedin.com/in/ajit-kumar-saini/", icon: "Linkedin" },
+  {
+    name: "LeetCode",
+    handle: "@ajitkumarsaini02",
+    stats: "746 Solved • Rating 1750",
+    url: "https://leetcode.com/u/ajitkumarsaini02",
+    icon: "Code",
+  },
+  {
+    name: "GitHub",
+    handle: "@ajitkumarsaini02",
+    stats: "23 Repos • 20+ Merged PRs",
+    url: "https://github.com/ajitkumarsaini02",
+    icon: "GitBranch",
+  },
+  {
+    name: "CodeChef",
+    handle: "@ajitsaini94",
+    stats: "2★ Coder • Rating 1525",
+    url: "https://www.codechef.com/users/ajitsaini94",
+    icon: "Crown",
+  },
+  {
+    name: "Codeforces",
+    handle: "@ajitkumarsaini02",
+    stats: "Rating 1022 • 36 Solved",
+    url: "https://codeforces.com/profile/ajitkumarsaini02",
+    icon: "Terminal",
+  },
+  {
+    name: "GeeksforGeeks",
+    handle: "@ajitkumarsaini02",
+    stats: "95 Solved • Active Practice",
+    url: "https://www.geeksforgeeks.org/profile/ajitkumarsaini02?tab=activity",
+    icon: "BookMarked",
+  },
+  {
+    name: "LinkedIn",
+    handle: "ajit-kumar-saini",
+    stats: "Professional Network",
+    url: "https://www.linkedin.com/in/ajit-kumar-saini/",
+    icon: "Linkedin",
+  },
 ];
 
 export { skillCategories, codingProfiles };

@@ -45,7 +45,11 @@
   align-items: center;
   padding: 36px;
   border-radius: 24px;
-  background: linear-gradient(135deg, var(--mp-surface) 0%, var(--mp-surface-elevated) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--mp-surface) 0%,
+    var(--mp-surface-elevated) 100%
+  );
   border: 1px solid var(--mp-border);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
@@ -92,4 +96,3 @@
 [data-bg-theme="light"] .mp-admin-login-title {
   color: #ffffff;
 }
-

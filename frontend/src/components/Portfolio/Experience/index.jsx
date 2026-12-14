@@ -15,7 +15,14 @@ const Experience = () => {
     period: exp.period,
     bullets: exp.points,
     links: [
-      exp.github ? { label: exp.certificateId ? `GitHub Repo • ID: ${exp.certificateId}` : "View Repository", href: exp.github } : null,
+      exp.github
+        ? {
+            label: exp.certificateId
+              ? `GitHub Repo • ID: ${exp.certificateId}`
+              : "View Repository",
+            href: exp.github,
+          }
+        : null,
       exp.certificate ? { label: "Certificate", href: exp.certificate } : null,
     ].filter(Boolean),
   }));
@@ -39,7 +46,11 @@ const Experience = () => {
 
         <div className="mp-edu-list">
           {TIMELINE_ITEMS.map((item, idx) => (
-            <ExperienceItem key={`${item.title}-${idx}`} item={item} index={idx} />
+            <ExperienceItem
+              key={`${item.title}-${idx}`}
+              item={item}
+              index={idx}
+            />
           ))}
         </div>
       </motion.div>

@@ -11,7 +11,9 @@ const escapeHtml = (str = "") =>
 const createTransporter = () => {
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS ? process.env.SMTP_PASS.replace(/\s+/g, "") : "";
+  const pass = process.env.SMTP_PASS
+    ? process.env.SMTP_PASS.replace(/\s+/g, "")
+    : "";
 
   if (!host || !user || !pass || pass === "your_gmail_app_password") {
     return null;

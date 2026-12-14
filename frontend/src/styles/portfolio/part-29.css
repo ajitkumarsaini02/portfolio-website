@@ -64,7 +64,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
 }
 
 [data-bg-theme="light"] .mp-admin-login-submit {
@@ -87,4 +89,3 @@
   font-size: 0.76rem;
   color: var(--mp-text-muted);
 }
-

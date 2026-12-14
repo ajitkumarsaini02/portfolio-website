@@ -1,11 +1,19 @@
-import { wrapEmailShell, escapeHtml, createTransporter } from "./email/emailShell.js";
+import {
+  wrapEmailShell,
+  escapeHtml,
+  createTransporter,
+} from "./email/emailShell.js";
 import { sendViaHttpApi } from "./email/httpMailer.js";
 
 const sendReplyEmail = async ({ to, name, subject, replyText }) => {
-  const user = process.env.SMTP_USER || process.env.NOTIFY_EMAIL || "ajitkumarsaini02@gmail.com";
+  const user =
+    process.env.SMTP_USER ||
+    process.env.NOTIFY_EMAIL ||
+    "ajitkumarsaini02@gmail.com";
   const safeName = escapeHtml(name || "there");
   const safeReply = escapeHtml(replyText).replace(/\n/g, "<br/>");
-  const portfolioUrl = process.env.CLIENT_URL || "https://ajitkumarsaini.vercel.app/";
+  const portfolioUrl =
+    process.env.CLIENT_URL || "https://ajitkumarsaini.vercel.app/";
 
   const html = wrapEmailShell({
     badge: "DIRECT REPLY",
@@ -26,13 +34,28 @@ const sendReplyEmail = async ({ to, name, subject, replyText }) => {
     footerNote: "RESPONSE VIA AJIT.DEV ADMIN CONSOLE",
   });
 
-  if (process.env.GAS_MAIL_WEBHOOK || process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) {
-    return sendViaHttpApi({ fromName: "Ajit Kumar Saini", fromEmail: user, to, subject: subject || "Response from Ajit Kumar Saini", html });
+  if (
+    process.env.GAS_MAIL_WEBHOOK ||
+    process.env.BREVO_API_KEY ||
+    process.env.RESEND_API_KEY
+  ) {
+    return sendViaHttpApi({
+      fromName: "Ajit Kumar Saini",
+      fromEmail: user,
+      to,
+      subject: subject || "Response from Ajit Kumar Saini",
+      html,
+    });
   }
 
   const transporter = createTransporter();
   if (!transporter) throw new Error("SMTP credentials not configured.");
-  return transporter.sendMail({ from: `"Ajit Kumar Saini" <${user}>`, to, subject: subject || "Response from Ajit Kumar Saini", html });
+  return transporter.sendMail({
+    from: `"Ajit Kumar Saini" <${user}>`,
+    to,
+    subject: subject || "Response from Ajit Kumar Saini",
+    html,
+  });
 };
 
 export { sendReplyEmail };

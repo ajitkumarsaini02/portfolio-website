@@ -37,7 +37,7 @@ const portfolioSchema = new mongoose.Schema(
       default: [],
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 const Portfolio = mongoose.model("Portfolio", portfolioSchema);

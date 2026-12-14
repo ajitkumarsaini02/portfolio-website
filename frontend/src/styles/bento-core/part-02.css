@@ -74,7 +74,13 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-  background: radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.1), transparent 55%), var(--bg-card);
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(16, 185, 129, 0.1),
+      transparent 55%
+    ),
+    var(--bg-card);
 }
 
 .bento-status-row {
@@ -84,4 +90,3 @@
   flex-wrap: wrap;
   gap: 12px;
 }
-

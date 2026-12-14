@@ -8,10 +8,21 @@ const useNavbarEffects = ({ setScrolled, setActive, setJumpOpen }) => {
       const scrollPos = window.scrollY + 240;
       for (const sectionId of SCROLL_SECTIONS) {
         const el = document.getElementById(sectionId);
-        if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
-          setActive(sectionId === "services" ? "about" : sectionId === "workflow" ? "certifications" : sectionId);
+        if (
+          el &&
+          scrollPos >= el.offsetTop &&
+          scrollPos < el.offsetTop + el.offsetHeight
+        ) {
+          setActive(
+            sectionId === "services"
+              ? "about"
+              : sectionId === "workflow"
+                ? "certifications"
+                : sectionId,
+          );
           const targetPath = sectionId === "hero" ? "/" : `/${sectionId}`;
-          if (window.location.pathname !== targetPath) window.history.replaceState(null, "", targetPath);
+          if (window.location.pathname !== targetPath)
+            window.history.replaceState(null, "", targetPath);
           break;
         }
       }

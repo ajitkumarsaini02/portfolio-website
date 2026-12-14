@@ -1,5 +1,8 @@
 import React, { useState, useMemo } from "react";
-import { certificatesData, certificateCategories } from "../../data/certificatesData";
+import {
+  certificatesData,
+  certificateCategories,
+} from "../../data/certificatesData";
 import CertificateModal from "../../components/CertificateModal";
 import CertPageNav from "./CertPageNav";
 import CertPageHeader from "./CertPageHeader";
@@ -48,14 +51,20 @@ const CertificationsPage = ({ theme, toggleTheme, onBackToHome }) => {
     const counts = { all: certificatesData.length };
     certificateCategories.forEach((cat) => {
       if (cat.id === "all") return;
-      counts[cat.id] = certificatesData.filter((c) => c.category === cat.id).length;
+      counts[cat.id] = certificatesData.filter(
+        (c) => c.category === cat.id,
+      ).length;
     });
     return counts;
   }, []);
 
   return (
     <div className="cert-page-wrapper">
-      <CertPageNav handleBack={handleBack} theme={theme} toggleTheme={toggleTheme} />
+      <CertPageNav
+        handleBack={handleBack}
+        theme={theme}
+        toggleTheme={toggleTheme}
+      />
       <main className="cert-page-main container">
         <CertPageHeader totalCount={certificatesData.length} />
         <CertToolbar

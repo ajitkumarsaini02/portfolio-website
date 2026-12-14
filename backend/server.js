@@ -24,13 +24,18 @@ const PORT = process.env.PORT || 5000;
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || origin.includes("localhost") || origin.endsWith(".vercel.app") || origin === process.env.CLIENT_URL) {
+      if (
+        !origin ||
+        origin.includes("localhost") ||
+        origin.endsWith(".vercel.app") ||
+        origin === process.env.CLIENT_URL
+      ) {
         return callback(null, true);
       }
       return callback(null, true);
     },
     credentials: true,
-  })
+  }),
 );
 app.use(express.json({ limit: "1mb" }));
 
@@ -50,7 +55,14 @@ app.get("/", (req, res) => {
 });
 
 app.get("/api/health", (req, res) => {
-  res.status(200).json({ status: "OK", service: "portfolio-backend", uptime: process.uptime(), dbConnected: getDbStatus() });
+  res
+    .status(200)
+    .json({
+      status: "OK",
+      service: "portfolio-backend",
+      uptime: process.uptime(),
+      dbConnected: getDbStatus(),
+    });
 });
 
 app.use("/api/contact", contactRoutes);
@@ -62,7 +74,9 @@ app.use("/api/portfolio", portfolioRoutes);
 
 app.use((err, req, res, next) => {
   if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
-    return res.status(400).json({ success: false, message: "Invalid JSON payload" });
+    return res
+      .status(400)
+      .json({ success: false, message: "Invalid JSON payload" });
   }
   console.error("❌ Unhandled server error:", err);
   res.status(500).json({ success: false, message: "Internal server error" });
@@ -71,7 +85,9 @@ app.use((err, req, res, next) => {
 const startServer = async () => {
   await connectDB();
   await ensurePortfolioSeeded();
-  fetchUnifiedStats(true).catch((e) => console.warn("Cache warm-up:", e.message));
+  fetchUnifiedStats(true).catch((e) =>
+    console.warn("Cache warm-up:", e.message),
+  );
   pingProjects().catch((e) => console.warn("Initial uptime ping:", e.message));
 
   // Cron: Stats every 30m, Uptime ping every 15m

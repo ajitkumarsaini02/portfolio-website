@@ -29,14 +29,24 @@ const THEME_META = {
   light: { label: "Light", icon: Sun },
 };
 
-const getJumpOptions = ({ navigateToSection, bgTheme, onCycleTheme, refreshStats, resumePath, setJumpOpen }) => [
+const getJumpOptions = ({
+  navigateToSection,
+  bgTheme,
+  onCycleTheme,
+  refreshStats,
+  resumePath,
+  setJumpOpen,
+}) => [
   { label: "Home / Hero", action: () => navigateToSection("hero") },
   { label: "About & Tech Stack", action: () => navigateToSection("about") },
   { label: "Services", action: () => navigateToSection("services") },
   { label: "Projects", action: () => navigateToSection("projects") },
   { label: "Experience", action: () => navigateToSection("experience") },
   { label: "Education", action: () => navigateToSection("education") },
-  { label: "Certifications", action: () => navigateToSection("certifications") },
+  {
+    label: "Certifications",
+    action: () => navigateToSection("certifications"),
+  },
   { label: "Workflow & Process", action: () => navigateToSection("workflow") },
   { label: "FAQ", action: () => navigateToSection("faq") },
   { label: "Contact", action: () => navigateToSection("contact") },

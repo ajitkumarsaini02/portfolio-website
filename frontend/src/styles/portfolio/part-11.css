@@ -52,7 +52,10 @@
   border: 1px solid var(--mp-border);
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .mp-post-card:hover {
@@ -92,4 +95,3 @@
   color: var(--mp-text-secondary);
   margin-bottom: 6px;
 }
-

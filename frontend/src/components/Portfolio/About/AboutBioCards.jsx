@@ -10,17 +10,21 @@ const AboutBioCards = ({ personalInfo, stats }) => {
         <span className="mp-about-eyebrow">INTRODUCTION</span>
         <h3 className="mp-about-name">{personalInfo.name}</h3>
         <p className="mp-about-para">
-          I&rsquo;m a pre-final (3rd year) <strong>{personalInfo.degree}</strong> undergraduate
-          (CGPA <strong>{personalInfo.cgpa}</strong>) at <strong>{personalInfo.college}</strong>,
-          focused on engineering scalable <strong>MERN</strong> &amp; <strong>Spring Boot</strong>{" "}
-          web applications with clean architecture.
+          I&rsquo;m a pre-final (3rd year){" "}
+          <strong>{personalInfo.degree}</strong> undergraduate (CGPA{" "}
+          <strong>{personalInfo.cgpa}</strong>) at{" "}
+          <strong>{personalInfo.college}</strong>, focused on engineering
+          scalable <strong>MERN</strong> &amp; <strong>Spring Boot</strong> web
+          applications with clean architecture.
         </p>
         <p className="mp-about-para">
-          My flagship build is <strong>CodeTrack</strong> — a JWT-secured DSA tracker syncing 5
-          coding platforms in real time. I&rsquo;ve solved <strong>{lcSolved}+ LeetCode</strong>{" "}
-          problems (Rating {lcRating}, 100 Days Streak), reached <strong>2&#9733; on CodeChef</strong>,
-          merged <strong>20+ PRs</strong> in <strong>GSSoC 2026</strong>, and am actively seeking{" "}
-          <strong>Software Engineering Internships</strong> &amp; full-stack roles.
+          My flagship build is <strong>CodeTrack</strong> — a JWT-secured DSA
+          tracker syncing 5 coding platforms in real time. I&rsquo;ve solved{" "}
+          <strong>{lcSolved}+ LeetCode</strong> problems (Rating {lcRating}, 100
+          Days Streak), reached <strong>2&#9733; on CodeChef</strong>, merged{" "}
+          <strong>20+ PRs</strong> in <strong>GSSoC 2026</strong>, and am
+          actively seeking <strong>Software Engineering Internships</strong>{" "}
+          &amp; full-stack roles.
         </p>
       </div>
 

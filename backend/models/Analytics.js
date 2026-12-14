@@ -25,7 +25,7 @@ const analyticsSchema = new mongoose.Schema(
       default: "/",
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 const Analytics = mongoose.model("Analytics", analyticsSchema);

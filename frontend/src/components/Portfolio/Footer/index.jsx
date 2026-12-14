@@ -18,17 +18,23 @@ const Footer = () => {
         <div className="mp-footer-grid">
           <div className="mp-footer-brand">
             <div className="mp-footer-brand-head">
-              <span className="mp-nav-logo" aria-hidden="true">A</span>
+              <span className="mp-nav-logo" aria-hidden="true">
+                A
+              </span>
               <span className="mp-footer-name">{personalInfo.name}</span>
             </div>
-            <p className="mp-footer-bio">{personalInfo.role}. {personalInfo.tagline}</p>
+            <p className="mp-footer-bio">
+              {personalInfo.role}. {personalInfo.tagline}
+            </p>
           </div>
 
           <div>
             <h4 className="mp-footer-col-title">Navigation</h4>
             <ul className="mp-footer-links">
               {QUICK_LINKS.map((link) => (
-                <li key={link.label}><a href={link.href}>{link.label}</a></li>
+                <li key={link.label}>
+                  <a href={link.href}>{link.label}</a>
+                </li>
               ))}
             </ul>
           </div>
@@ -49,13 +55,27 @@ const Footer = () => {
         </div>
 
         <div className="mp-footer-inner">
-          <p className="mp-footer-copy">&copy; {new Date().getFullYear()} {personalInfo.name}. All rights reserved.</p>
+          <p className="mp-footer-copy">
+            &copy; {new Date().getFullYear()} {personalInfo.name}. All rights
+            reserved.
+          </p>
           <div className="mp-footer-actions">
-            <a href={personalInfo.resumePath} target="_blank" rel="noopener noreferrer" className="mp-footer-pill">
-              <span>Resume</span><ArrowUpRight size={13} />
+            <a
+              href={personalInfo.resumePath}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mp-footer-pill"
+            >
+              <span>Resume</span>
+              <ArrowUpRight size={13} />
             </a>
-            <button type="button" onClick={scrollToTop} className="mp-footer-pill">
-              <span>Back to top</span><ArrowUp size={13} />
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="mp-footer-pill"
+            >
+              <span>Back to top</span>
+              <ArrowUp size={13} />
             </button>
           </div>
         </div>

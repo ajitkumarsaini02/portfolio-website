@@ -28,7 +28,9 @@ const recordResumeDownload = async (req, res) => {
         userAgent: req.headers["user-agent"] || "unknown",
       });
     }
-    return res.status(200).json({ success: true, message: "Resume download recorded." });
+    return res
+      .status(200)
+      .json({ success: true, message: "Resume download recorded." });
   } catch {
     return res.status(200).json({ success: true, fallback: true });
   }
@@ -37,19 +39,57 @@ const recordResumeDownload = async (req, res) => {
 const getAnalyticsSummary = async (req, res) => {
   try {
     if (!getDbStatus()) {
-      return res.status(200).json({ success: true, totalVisits: 0, resumeDownloads: 0, totalMessages: 0, unreadMessages: 0, resumeSources: [], pageViews: [], dailyActivity: [] });
+      return res
+        .status(200)
+        .json({
+          success: true,
+          totalVisits: 0,
+          resumeDownloads: 0,
+          totalMessages: 0,
+          unreadMessages: 0,
+          resumeSources: [],
+          pageViews: [],
+          dailyActivity: [],
+        });
     }
     const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-    const [totalVisits, resumeDownloads, totalMessages, unreadMessages, resumeSources, pageViews, dailyActivity] = await Promise.all([
+    const [
+      totalVisits,
+      resumeDownloads,
+      totalMessages,
+      unreadMessages,
+      resumeSources,
+      pageViews,
+      dailyActivity,
+    ] = await Promise.all([
       Analytics.countDocuments({ type: "visit" }),
       Analytics.countDocuments({ type: "resume_download" }),
       Contact.countDocuments(),
       Contact.countDocuments({ status: "unread" }),
-      Analytics.aggregate([{ $match: { type: "resume_download" } }, { $group: { _id: "$target", count: { $sum: 1 } } }, { $sort: { count: -1 } }]),
-      Analytics.aggregate([{ $match: { type: "visit" } }, { $group: { _id: "$path", count: { $sum: 1 } } }, { $sort: { count: -1 } }, { $limit: 5 }]),
+      Analytics.aggregate([
+        { $match: { type: "resume_download" } },
+        { $group: { _id: "$target", count: { $sum: 1 } } },
+        { $sort: { count: -1 } },
+      ]),
+      Analytics.aggregate([
+        { $match: { type: "visit" } },
+        { $group: { _id: "$path", count: { $sum: 1 } } },
+        { $sort: { count: -1 } },
+        { $limit: 5 },
+      ]),
       Analytics.aggregate([
         { $match: { createdAt: { $gte: since } } },
-        { $group: { _id: { date: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } }, type: "$type" }, count: { $sum: 1 } } },
+        {
+          $group: {
+            _id: {
+              date: {
+                $dateToString: { format: "%Y-%m-%d", date: "$createdAt" },
+              },
+              type: "$type",
+            },
+            count: { $sum: 1 },
+          },
+        },
         { $sort: { "_id.date": 1 } },
       ]),
     ]);

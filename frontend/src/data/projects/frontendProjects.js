@@ -7,7 +7,8 @@ const frontendProjects = [
     category: "frontend",
     icon: "CheckSquare",
     image: "/assets/projects/taskmaster.png?v=6",
-    description: "A zero-backend productivity and task management web application that stores all state and preferences locally with high performance and zero external dependencies.",
+    description:
+      "A zero-backend productivity and task management web application that stores all state and preferences locally with high performance and zero external dependencies.",
     bullets: [
       "Implemented instant real-time filtering, keyword search, dark/light theme persistence, and priority sorting.",
       "Engineered zero-backend modular architecture with LocalStorage persistence and clean separation of concerns.",
@@ -27,7 +28,8 @@ const frontendProjects = [
     category: "frontend",
     icon: "Sparkles",
     image: "/assets/projects/portfolio-preview.jpg?v=6",
-    description: "High-performance personal developer portfolio re-engineered into modern React with Vite, custom interactive canvas particles, live coding stats cards, and theme switching.",
+    description:
+      "High-performance personal developer portfolio re-engineered into modern React with Vite, custom interactive canvas particles, live coding stats cards, and theme switching.",
     bullets: [
       "Engineered with modern React and Vite, featuring custom interactive canvas particle physics.",
       "Integrated live coding metrics API syncing real-time LeetCode, Codeforces, and CodeChef statistics.",
@@ -47,7 +49,8 @@ const frontendProjects = [
     category: "frontend",
     icon: "Music",
     image: "/assets/projects/echostream.png?v=6",
-    description: "Modern multimedia player web application featuring complete audio controls, track timeline seeking, playlist queueing, spectrum visualizer, and responsive UI design.",
+    description:
+      "Modern multimedia player web application featuring complete audio controls, track timeline seeking, playlist queueing, spectrum visualizer, and responsive UI design.",
     bullets: [
       "Engineered responsive player controls and spectrum visualizer utilizing HTML5 Web Audio API.",
       "Includes playlist state management, volume slider, track timeline scrubber, and keyboard shortcuts.",
@@ -67,13 +70,19 @@ const frontendProjects = [
     category: "frontend",
     icon: "Headphones",
     image: "/assets/projects/spotify.png?v=5",
-    description: "A responsive Spotify web player frontend clone replicating Spotify's desktop streaming interface, playlist navigation, search, and audio playback controls.",
+    description:
+      "A responsive Spotify web player frontend clone replicating Spotify's desktop streaming interface, playlist navigation, search, and audio playback controls.",
     bullets: [
       "Replicated pixel-perfect Spotify dark-theme UI with library sidebar, search, and browse categories.",
       "Implemented seamless audio playback engine with track seeker, volume control, play/pause state, and track queue.",
       "Optimized for smooth 60fps performance and cross-browser responsiveness.",
     ],
-    tech: ["JavaScript (ES6+)", "HTML5 Audio", "CSS3 Flexbox/Grid", "Responsive UI"],
+    tech: [
+      "JavaScript (ES6+)",
+      "HTML5 Audio",
+      "CSS3 Flexbox/Grid",
+      "Responsive UI",
+    ],
     links: {
       github: "https://github.com/ajitkumarsaini02/Spotify-Clone",
       demo: "https://spotify-music-cl.netlify.app/",

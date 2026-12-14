@@ -89,6 +89,7 @@
   text-decoration: none;
   color: var(--mp-text-secondary);
   font-size: 0.8rem;
-  transition: border-color 0.18s ease, color 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease;
 }
-

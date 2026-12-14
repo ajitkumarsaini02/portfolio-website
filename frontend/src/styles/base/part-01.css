@@ -26,14 +26,24 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.16), transparent 65%),
+    radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(16, 185, 129, 0.16),
+      transparent 65%
+    ),
     radial-gradient(rgba(148, 210, 189, 0.06) 1px, transparent 1px);
-  background-size: 100% 100%, 28px 28px;
+  background-size:
+    100% 100%,
+    28px 28px;
 }
 
 [data-theme="light"] body {
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(15, 118, 110, 0.1), transparent 65%),
+    radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(15, 118, 110, 0.1),
+      transparent 65%
+    ),
     radial-gradient(rgba(9, 9, 11, 0.055) 1px, transparent 1px);
 }
 
@@ -44,7 +54,12 @@ body {
   min-height: 100vh;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   letter-spacing: -0.03em;
   font-weight: 700;
@@ -52,7 +67,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .gradient-text {
-  background: linear-gradient(120deg, var(--text-main) 20%, var(--primary) 100%);
+  background: linear-gradient(
+    120deg,
+    var(--text-main) 20%,
+    var(--primary) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -79,4 +98,3 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 32px;
   gap: 8px;
 }
-

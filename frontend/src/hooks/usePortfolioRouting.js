@@ -3,7 +3,8 @@ import { sectionIds, scrollToSection, resolveTargetId } from "./routingUtils";
 
 const normalizeRoute = (rawPath) => {
   const clean = (rawPath || "/").replace(/\/+$/, "").toLowerCase() || "/";
-  if (clean === "/certificates" || clean === "/certifications") return "/certificates";
+  if (clean === "/certificates" || clean === "/certifications")
+    return "/certificates";
   if (clean === "/admin") return "/admin";
   if (clean === "/") return "/";
   const section = clean.slice(1);
@@ -12,7 +13,9 @@ const normalizeRoute = (rawPath) => {
 };
 
 const usePortfolioRouting = () => {
-  const [currentPath, setCurrentPath] = useState(() => normalizeRoute(window.location.pathname));
+  const [currentPath, setCurrentPath] = useState(() =>
+    normalizeRoute(window.location.pathname),
+  );
 
   useEffect(() => {
     const handlePopState = () => {
@@ -44,7 +47,11 @@ const usePortfolioRouting = () => {
       const targetId = resolveTargetId(href);
       if (targetId) {
         e.preventDefault();
-        window.history.pushState({}, "", targetId === "hero" ? "/" : `/${targetId}`);
+        window.history.pushState(
+          {},
+          "",
+          targetId === "hero" ? "/" : `/${targetId}`,
+        );
         setCurrentPath("/");
         scrollToSection(targetId);
       }

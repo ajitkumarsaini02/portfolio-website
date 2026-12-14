@@ -89,6 +89,7 @@
   text-decoration: none;
   cursor: pointer;
   font-family: var(--mp-font);
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
 }
-
